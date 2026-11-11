@@ -22,7 +22,7 @@ static RE_DRM_UNITS: Lazy<Regex> = lazy_regex!(r"(\d+)");
 static GFX_NS_DRM_FIELDS: Lazy<HashMap<&str, Vec<&str>>> = Lazy::new(|| {
     HashMap::from_iter([
         ("amdgpu", vec!["drm-engine-compute", "drm-engine-gfx"]),
-        ("i915", vec!["drm-engine-render"]),
+        ("i915", vec!["drm-engine-render", "drm-engine-compute"]),
         ("v3d", vec!["drm-engine-render"]),
     ])
 });
@@ -232,6 +232,7 @@ fn extract_gpu_usage_from_fdinfo(fdinfo: &Fdinfo) -> Result<(GpuIdentifier, GpuU
         "i915" => GpuUsageStats::I915Stats {
             gfx_ns: drm_field(driver, &GFX_NS_DRM_FIELDS, fdinfo, &RE_DRM_TIME),
             video_ns: drm_field(driver, &ENC_NS_DRM_FIELDS, fdinfo, &RE_DRM_TIME),
+            mem_bytes: drm_mem_bytes(driver, fdinfo),
         },
         "v3d" => GpuUsageStats::V3dStats {
             gfx_ns: drm_field(driver, &GFX_NS_DRM_FIELDS, fdinfo, &RE_DRM_TIME),

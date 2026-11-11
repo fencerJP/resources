@@ -37,6 +37,7 @@ pub enum GpuUsageStats {
     I915Stats {
         gfx_ns: u64,
         video_ns: u64,
+        mem_bytes: u64,
     },
     NvidiaStats {
         gfx_percentage: IntegerPercentage,
@@ -70,7 +71,7 @@ impl GpuUsageStats {
             (Self::AmdgpuStats { gfx_ns: a, .. }, Self::AmdgpuStats { gfx_ns: b, .. })
             | (Self::I915Stats { gfx_ns: a, .. }, Self::I915Stats { gfx_ns: b, .. })
             | (Self::V3dStats { gfx_ns: a, .. }, Self::V3dStats { gfx_ns: b, .. }) => {
-                ns_delta_to_usage_fraction(*a, *b, time_delta_ms)
+                ns_delta_to_usage_fraction(*a, *b, time_delta_ms).map(|f| f.min(1.0))
             }
             (Self::NvidiaStats { gfx_percentage, .. }, Self::NvidiaStats { .. }) => {
                 Some(gfx_percentage.fraction())
@@ -164,8 +165,8 @@ impl GpuUsageStats {
             Self::AmdgpuStats { mem_bytes, .. }
             | Self::NvidiaStats { mem_bytes, .. }
             | Self::V3dStats { mem_bytes, .. }
-            | Self::XeStats { mem_bytes, .. } => Some(*mem_bytes),
-            Self::I915Stats { .. } => None,
+            | Self::XeStats { mem_bytes, .. }
+            | Self::I915Stats { mem_bytes, .. } => Some(*mem_bytes),
         }
     }
 
@@ -195,14 +196,17 @@ impl GpuUsageStats {
                 Self::I915Stats {
                     gfx_ns: a_gfx,
                     video_ns: a_video,
+                    mem_bytes: a_mem,
                 },
                 Self::I915Stats {
                     gfx_ns: b_gfx,
                     video_ns: b_video,
+                    mem_bytes: b_mem,
                 },
             ) => Self::I915Stats {
                 gfx_ns: *a_gfx.max(b_gfx),
                 video_ns: *a_video.max(b_video),
+                mem_bytes: *a_mem.max(b_mem),
             },
             (
                 Self::NvidiaStats {
