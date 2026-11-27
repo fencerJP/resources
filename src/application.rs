@@ -299,7 +299,7 @@ impl Application {
         about.present(Some(&self.main_window()));
     }
 
-    pub fn run(&self) {
+    pub fn run(&self, gapplication_service: bool) {
         trace!("Starting the application");
         info!("Resources ({APP_ID})");
         info!("Version: {VERSION} ({DEVLOPMENT_BUILD})");
@@ -322,7 +322,13 @@ impl Application {
             );
         }
 
-        ApplicationExtManual::run_with_args::<&str>(self, &[]);
+        let args = if gapplication_service {
+            &["resources", "--gapplication-service"][..]
+        } else {
+            &["resources"][..]
+        };
+
+        ApplicationExtManual::run_with_args(self, args);
     }
 
     pub fn try_default() -> Option<Self> {
