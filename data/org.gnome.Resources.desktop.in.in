@@ -9,5 +9,6 @@ Categories=System;
 Keywords=System;Resources;Monitor;Processes;Usage;Task;Manager;CPU;RAM;Memory;GPU;Performance;Power;Battery;
 # Translators: Do NOT translate or transliterate this text (this is an icon file name)!
 Icon=@icon@
+DBusActivatable=true
 StartupNotify=true
 X-Purism-FormFactor=Workstation;Mobile;

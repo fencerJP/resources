@@ -62,6 +62,9 @@ pub struct Args {
     /// "battery-$MANUFACTURER$-$MODEL_NAME$-$DEVICE_NAME$"
     #[arg(short = 't', long)]
     pub open_tab_id: Option<String>,
+
+    #[arg(long, hide = true)]
+    gapplication_service: bool,
 }
 
 pub fn main() {
@@ -102,5 +105,5 @@ pub fn main() {
     gio::resources_register(&res);
 
     let app = Application::new();
-    app.run();
+    app.run(ARGS.gapplication_service);
 }
