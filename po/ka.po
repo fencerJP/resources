@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: resources\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/Incubator/resources/issues/\n"
-"POT-Creation-Date: 2026-10-16 17:39+0000\n"
-"PO-Revision-Date: 2026-10-20 06:39+0200\n"
+"POT-Creation-Date: 2026-11-28 00:29+0000\n"
+"PO-Revision-Date: 2026-11-28 05:05+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <(nothing)>\n"
 "Language: ka\n"
@@ -17,7 +17,7 @@ msgstr ""
 "X-Generator: Poedit 3.10\n"
 
 #: data/org.gnome.Resources.desktop.in.in:2 data/org.gnome.Resources.metainfo.xml.in.in:4 data/resources/ui/window.ui:22
-#: src/application.rs:284
+#: src/application.rs:296
 msgid "Resources"
 msgstr "Resources"
 
@@ -49,15 +49,15 @@ msgstr "CPU"
 #: data/org.gnome.Resources.metainfo.xml.in.in:25 data/resources/ui/dialogs/app_dialog.ui:82
 #: data/resources/ui/dialogs/process_dialog.ui:64 data/resources/ui/dialogs/settings_dialog.ui:118
 #: data/resources/ui/dialogs/settings_dialog.ui:210 data/resources/ui/window.ui:175 data/resources/ui/window.ui:182
-#: src/ui/pages/applications/mod.rs:427 src/ui/pages/memory.rs:166 src/ui/pages/memory.rs:252
-#: src/ui/pages/processes/mod.rs:532
+#: src/ui/pages/applications/mod.rs:417 src/ui/pages/memory.rs:166 src/ui/pages/memory.rs:252
+#: src/ui/pages/processes/mod.rs:503
 msgid "Memory"
 msgstr "მეხსიერება"
 
 #: data/org.gnome.Resources.metainfo.xml.in.in:26 data/resources/ui/dialogs/app_dialog.ui:140
 #: data/resources/ui/dialogs/process_dialog.ui:118 data/resources/ui/dialogs/settings_dialog.ui:148
-#: data/resources/ui/dialogs/settings_dialog.ui:240 src/ui/pages/applications/mod.rs:517 src/ui/pages/gpu.rs:124
-#: src/ui/pages/processes/mod.rs:628 src/ui/window.rs:473
+#: data/resources/ui/dialogs/settings_dialog.ui:240 src/ui/pages/applications/mod.rs:507 src/ui/pages/gpu.rs:124
+#: src/ui/pages/processes/mod.rs:599 src/ui/window.rs:485
 msgid "GPU"
 msgstr "GPU"
 
@@ -127,56 +127,56 @@ msgstr "გამოყენება"
 
 #: data/resources/ui/dialogs/app_dialog.ui:73 data/resources/ui/dialogs/process_dialog.ui:55
 #: data/resources/ui/dialogs/settings_dialog.ui:123 data/resources/ui/dialogs/settings_dialog.ui:215
-#: data/resources/ui/window.ui:144 data/resources/ui/window.ui:151 src/ui/pages/applications/mod.rs:441
-#: src/ui/pages/cpu.rs:131 src/ui/pages/processes/mod.rs:547 src/ui/window.rs:286
+#: data/resources/ui/window.ui:144 data/resources/ui/window.ui:151 src/ui/pages/applications/mod.rs:431
+#: src/ui/pages/cpu.rs:131 src/ui/pages/processes/mod.rs:518 src/ui/window.rs:286
 msgid "Processor"
 msgstr "პროცესორი"
 
 #: data/resources/ui/dialogs/app_dialog.ui:91 data/resources/ui/dialogs/process_dialog.ui:73
 #: data/resources/ui/dialogs/settings_dialog.ui:168 data/resources/ui/dialogs/settings_dialog.ui:280
-#: src/ui/pages/applications/mod.rs:573 src/ui/pages/memory.rs:258 src/ui/pages/processes/mod.rs:756
+#: src/ui/pages/applications/mod.rs:563 src/ui/pages/memory.rs:258 src/ui/pages/processes/mod.rs:727
 msgid "Swap"
 msgstr "სვაპი"
 
 #: data/resources/ui/dialogs/app_dialog.ui:100 data/resources/ui/dialogs/process_dialog.ui:78
 #: data/resources/ui/dialogs/settings_dialog.ui:128 data/resources/ui/dialogs/settings_dialog.ui:220
-#: src/ui/pages/applications/mod.rs:461 src/ui/pages/processes/mod.rs:568
+#: src/ui/pages/applications/mod.rs:451 src/ui/pages/processes/mod.rs:539
 msgid "Drive Read"
 msgstr "დისკიდან წაკითხვა"
 
 #: data/resources/ui/dialogs/app_dialog.ui:109 data/resources/ui/dialogs/process_dialog.ui:87
 #: data/resources/ui/dialogs/settings_dialog.ui:133 data/resources/ui/dialogs/settings_dialog.ui:225
-#: src/ui/pages/applications/mod.rs:475 src/ui/pages/processes/mod.rs:583
+#: src/ui/pages/applications/mod.rs:465 src/ui/pages/processes/mod.rs:554
 msgid "Drive Read Total"
 msgstr "დისკიდან წაკითხვები სულ"
 
 #: data/resources/ui/dialogs/app_dialog.ui:118 data/resources/ui/dialogs/process_dialog.ui:96
 #: data/resources/ui/dialogs/settings_dialog.ui:138 data/resources/ui/dialogs/settings_dialog.ui:230
-#: src/ui/pages/applications/mod.rs:489 src/ui/pages/processes/mod.rs:598
+#: src/ui/pages/applications/mod.rs:479 src/ui/pages/processes/mod.rs:569
 msgid "Drive Write"
 msgstr "დისკზე ჩაწერა"
 
 #: data/resources/ui/dialogs/app_dialog.ui:127 data/resources/ui/dialogs/process_dialog.ui:105
 #: data/resources/ui/dialogs/settings_dialog.ui:143 data/resources/ui/dialogs/settings_dialog.ui:235
-#: src/ui/pages/applications/mod.rs:503 src/ui/pages/processes/mod.rs:613
+#: src/ui/pages/applications/mod.rs:493 src/ui/pages/processes/mod.rs:584
 msgid "Drive Write Total"
 msgstr "დისკზე ჩაწერები სულ"
 
 #: data/resources/ui/dialogs/app_dialog.ui:149 data/resources/ui/dialogs/process_dialog.ui:127
 #: data/resources/ui/dialogs/settings_dialog.ui:153 data/resources/ui/dialogs/settings_dialog.ui:245
-#: src/ui/pages/applications/mod.rs:531 src/ui/pages/processes/mod.rs:643
+#: src/ui/pages/applications/mod.rs:521 src/ui/pages/processes/mod.rs:614
 msgid "Video Memory"
 msgstr "ვიდეომეხსიერება"
 
 #: data/resources/ui/dialogs/app_dialog.ui:158 data/resources/ui/dialogs/process_dialog.ui:136
 #: data/resources/ui/dialogs/settings_dialog.ui:158 data/resources/ui/dialogs/settings_dialog.ui:250
-#: src/ui/pages/applications/mod.rs:545 src/ui/pages/processes/mod.rs:658
+#: src/ui/pages/applications/mod.rs:535 src/ui/pages/processes/mod.rs:629
 msgid "Video Encoder"
 msgstr "ვიდეო ენკოდერი"
 
 #: data/resources/ui/dialogs/app_dialog.ui:167 data/resources/ui/dialogs/process_dialog.ui:145
 #: data/resources/ui/dialogs/settings_dialog.ui:163 data/resources/ui/dialogs/settings_dialog.ui:255
-#: src/ui/pages/applications/mod.rs:559 src/ui/pages/processes/mod.rs:673
+#: src/ui/pages/applications/mod.rs:549 src/ui/pages/processes/mod.rs:644
 msgid "Video Decoder"
 msgstr "ვიდეოდეკოდერი"
 
@@ -209,32 +209,32 @@ msgid "Process Information"
 msgstr "პროცესის ინფორმაცია"
 
 #: data/resources/ui/dialogs/process_dialog.ui:154 data/resources/ui/dialogs/settings_dialog.ui:260
-#: src/ui/pages/processes/mod.rs:688
+#: src/ui/pages/processes/mod.rs:659
 msgid "Total CPU Time"
 msgstr "სულ CPI-ის დრო"
 
 #: data/resources/ui/dialogs/process_dialog.ui:163 data/resources/ui/dialogs/settings_dialog.ui:265
-#: src/ui/pages/processes/mod.rs:702
+#: src/ui/pages/processes/mod.rs:673
 msgid "User CPU Time"
 msgstr "მომხმარებლის CPU დრო"
 
 #: data/resources/ui/dialogs/process_dialog.ui:172 data/resources/ui/dialogs/settings_dialog.ui:270
-#: src/ui/pages/processes/mod.rs:716
+#: src/ui/pages/processes/mod.rs:687
 msgid "System CPU Time"
 msgstr "სისტემის CPU დრო"
 
 #: data/resources/ui/dialogs/process_dialog.ui:186 data/resources/ui/dialogs/settings_dialog.ui:200
-#: src/ui/pages/processes/mod.rs:504
+#: src/ui/pages/processes/mod.rs:475
 msgid "Process ID"
 msgstr "პროცესის ID"
 
 #: data/resources/ui/dialogs/process_dialog.ui:204 data/resources/ui/dialogs/settings_dialog.ui:290
-#: src/ui/pages/processes/mod.rs:786
+#: src/ui/pages/processes/mod.rs:757
 msgid "Commandline"
 msgstr "ბრძანებისსტრიქონი"
 
 #: data/resources/ui/dialogs/process_dialog.ui:213 data/resources/ui/dialogs/settings_dialog.ui:205
-#: src/ui/pages/processes/mod.rs:518
+#: src/ui/pages/processes/mod.rs:489
 msgid "User"
 msgstr "მომხმარებელი"
 
@@ -260,7 +260,7 @@ msgid "The priority of a process is given by its niceness. A lower niceness valu
 msgstr "პროცესის პრიორიტეტი, რომელიც მას nice-ის მნიშვნელობით ენიჭება. რაც დაბალია მნიშვნელობა, მით მაღალია პრიორიტეტი."
 
 #: data/resources/ui/dialogs/process_options_dialog.ui:86 data/resources/ui/dialogs/settings_dialog.ui:275
-#: src/ui/pages/processes/mod.rs:730
+#: src/ui/pages/processes/mod.rs:701
 msgid "Priority"
 msgstr "პრიორიტეტი"
 
@@ -403,7 +403,7 @@ msgid "If enabled, the total usage of all cores will be divided by the amount of
 msgstr "თუ ჩართულია, ყველა ბირთვის საერთო დატვირთვა ბირთვების რაოდენობაზე გაიყოფა"
 
 #: data/resources/ui/dialogs/settings_dialog.ui:112 data/resources/ui/window.ui:64 data/resources/ui/window.ui:71
-#: src/ui/pages/applications/mod.rs:140
+#: src/ui/pages/applications/mod.rs:138
 msgid "Apps"
 msgstr "აპები"
 
@@ -412,12 +412,12 @@ msgid "Information Columns"
 msgstr "ინფორმაციის სვეტები"
 
 #: data/resources/ui/dialogs/settings_dialog.ui:173 data/resources/ui/dialogs/settings_dialog.ui:285
-#: src/ui/pages/applications/mod.rs:587 src/ui/pages/processes/mod.rs:771
+#: src/ui/pages/applications/mod.rs:577 src/ui/pages/processes/mod.rs:742
 msgid "Combined Memory"
 msgstr "კომბინირებული მეხსიერება"
 
 #: data/resources/ui/dialogs/settings_dialog.ui:183 data/resources/ui/window.ui:104 data/resources/ui/window.ui:111
-#: src/ui/pages/processes/mod.rs:182
+#: src/ui/pages/processes/mod.rs:180
 msgid "Processes"
 msgstr "პროცესები"
 
@@ -459,22 +459,22 @@ msgid "Virtual network interfaces are for example bridges or VPN tunnels"
 msgstr "ვირტუალური ქსელური ინტერფეისებია, მაგალითად, ხიდები, ან VPN გვირაბები"
 
 #: data/resources/ui/pages/applications.ui:6 data/resources/ui/pages/applications.ui:26
-#: src/ui/pages/applications/mod.rs:1014
+#: src/ui/pages/applications/mod.rs:1043
 msgid "Kill App"
 msgstr "აპლიკაციის მოკვლა"
 
 #: data/resources/ui/pages/applications.ui:10 data/resources/ui/pages/applications.ui:30
-#: src/ui/pages/applications/mod.rs:1013
+#: src/ui/pages/applications/mod.rs:1042
 msgid "Halt App"
 msgstr "აპლიკაციის შეჩერება"
 
 #: data/resources/ui/pages/applications.ui:14 data/resources/ui/pages/applications.ui:34
-#: src/ui/pages/applications/mod.rs:1015
+#: src/ui/pages/applications/mod.rs:1044
 msgid "Continue App"
 msgstr "აპლიკაციის გაგრძელება"
 
 #: data/resources/ui/pages/applications.ui:22 data/resources/ui/pages/applications.ui:101
-#: src/ui/pages/applications/mod.rs:1012
+#: src/ui/pages/applications/mod.rs:1041
 msgid "End App"
 msgstr "აპლიკაციის დასრულება"
 
@@ -674,15 +674,15 @@ msgstr "წარმადობა"
 msgid "Memory Frequency"
 msgstr "მეხსიერების სიხშირე"
 
-#: data/resources/ui/pages/processes.ui:6 data/resources/ui/pages/processes.ui:42 src/ui/pages/processes/mod.rs:1334
+#: data/resources/ui/pages/processes.ui:6 data/resources/ui/pages/processes.ui:42 src/ui/pages/processes/mod.rs:1344
 msgid "Kill Process"
 msgstr "პროცესის მოკვლა"
 
-#: data/resources/ui/pages/processes.ui:10 data/resources/ui/pages/processes.ui:46 src/ui/pages/processes/mod.rs:1333
+#: data/resources/ui/pages/processes.ui:10 data/resources/ui/pages/processes.ui:46 src/ui/pages/processes/mod.rs:1343
 msgid "Halt Process"
 msgstr "პროცესის შეჩერება"
 
-#: data/resources/ui/pages/processes.ui:14 data/resources/ui/pages/processes.ui:50 src/ui/pages/processes/mod.rs:1335
+#: data/resources/ui/pages/processes.ui:14 data/resources/ui/pages/processes.ui:50 src/ui/pages/processes/mod.rs:1345
 msgid "Continue Process"
 msgstr "პროცესის გაგრძელება"
 
@@ -698,12 +698,12 @@ msgstr "პროცესის შეჩერება"
 msgid "Continue Processes"
 msgstr "პროცესების გაგრძელება"
 
-#: data/resources/ui/pages/processes.ui:38 data/resources/ui/pages/processes.ui:162 src/ui/pages/processes/mod.rs:821
-#: src/ui/pages/processes/mod.rs:1332
+#: data/resources/ui/pages/processes.ui:38 data/resources/ui/pages/processes.ui:162 src/ui/pages/processes/mod.rs:792
+#: src/ui/pages/processes/mod.rs:1342
 msgid "End Process"
 msgstr "პროცესის დასრულება"
 
-#: data/resources/ui/pages/processes.ui:70 src/ui/pages/processes/mod.rs:825
+#: data/resources/ui/pages/processes.ui:70 src/ui/pages/processes/mod.rs:796
 msgid "End Processes"
 msgstr "პროცესის დასრულება"
 
@@ -736,42 +736,47 @@ msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "გვერდითი პანელის გადართვა"
 
-#: data/resources/ui/shortcuts.ui:35
+#: data/resources/ui/shortcuts.ui:33
+msgctxt "shortcut window"
+msgid "Open Context Menu"
+msgstr "კონტექსტური მენიუს გახსნა"
+
+#: data/resources/ui/shortcuts.ui:41
 msgctxt "shortcut window"
 msgid "Apps/Processes"
 msgstr "აპები/პროცესები"
 
-#: data/resources/ui/shortcuts.ui:38
+#: data/resources/ui/shortcuts.ui:44
 msgctxt "shortcut window"
 msgid "Toggle Search Field"
 msgstr "ძებნის ველის გადართვა"
 
-#: data/resources/ui/shortcuts.ui:44
+#: data/resources/ui/shortcuts.ui:50
 msgctxt "shortcut window"
 msgid "End App/Process"
 msgstr "აპის/პროცესის დასრულება"
 
-#: data/resources/ui/shortcuts.ui:50
+#: data/resources/ui/shortcuts.ui:56
 msgctxt "shortcut window"
 msgid "Kill App/Process"
 msgstr "აპის/პროცესის მოკვლა"
 
-#: data/resources/ui/shortcuts.ui:56
+#: data/resources/ui/shortcuts.ui:62
 msgctxt "shortcut window"
 msgid "Halt App/Process"
 msgstr "აპის/პროცესის შეჩერება"
 
-#: data/resources/ui/shortcuts.ui:62
+#: data/resources/ui/shortcuts.ui:68
 msgctxt "shortcut window"
 msgid "Continue App/Process"
 msgstr "აპის/პროცესის გაგრძელება"
 
-#: data/resources/ui/shortcuts.ui:68
+#: data/resources/ui/shortcuts.ui:74
 msgctxt "shortcut window"
 msgid "Show Information for App/Process"
 msgstr "აპის/პროცესის შესახებ ინფორმაციის ჩვენება"
 
-#: data/resources/ui/shortcuts.ui:74
+#: data/resources/ui/shortcuts.ui:80
 msgctxt "shortcut window"
 msgid "Show Process Options"
 msgstr "პროცესის პარამეტრების ჩვენება"
@@ -802,7 +807,7 @@ msgstr "ძებნის ველის გადართვა"
 
 #. Translator credits. Replace "translator-credits" with your name/username, and optionally an email or URL.
 #. One name per line, please do not remove previous names.
-#: src/application.rs:297
+#: src/application.rs:309
 msgid "translator-credits"
 msgstr "ეკატერინე პაპავა"
 
@@ -867,7 +872,7 @@ msgstr "დატენვადი ტუტე მანგანუმის"
 #: src/ui/dialogs/app_dialog.rs:155 src/ui/dialogs/process_dialog.rs:133 src/ui/dialogs/process_dialog.rs:137
 #: src/ui/dialogs/process_dialog.rs:146 src/ui/dialogs/process_dialog.rs:148 src/ui/dialogs/process_dialog.rs:171
 #: src/ui/dialogs/process_dialog.rs:178 src/ui/dialogs/process_dialog.rs:185 src/ui/dialogs/process_dialog.rs:192
-#: src/ui/pages/applications/mod.rs:466 src/ui/pages/applications/mod.rs:494 src/ui/pages/battery.rs:208
+#: src/ui/pages/applications/mod.rs:456 src/ui/pages/applications/mod.rs:484 src/ui/pages/battery.rs:208
 #: src/ui/pages/battery.rs:228 src/ui/pages/battery.rs:234 src/ui/pages/battery.rs:237 src/ui/pages/battery.rs:272
 #: src/ui/pages/cpu.rs:246 src/ui/pages/cpu.rs:261 src/ui/pages/cpu.rs:281 src/ui/pages/cpu.rs:287
 #: src/ui/pages/cpu.rs:293 src/ui/pages/cpu.rs:299 src/ui/pages/cpu.rs:303 src/ui/pages/cpu.rs:306
@@ -877,9 +882,9 @@ msgstr "დატენვადი ტუტე მანგანუმის"
 #: src/ui/pages/memory.rs:299 src/ui/pages/memory.rs:300 src/ui/pages/memory.rs:328 src/ui/pages/network.rs:253
 #: src/ui/pages/network.rs:260 src/ui/pages/network.rs:267 src/ui/pages/network.rs:273 src/ui/pages/network.rs:276
 #: src/ui/pages/network.rs:286 src/ui/pages/network.rs:295 src/ui/pages/network.rs:304 src/ui/pages/network.rs:383
-#: src/ui/pages/network.rs:397 src/ui/pages/processes/mod.rs:574 src/ui/pages/processes/mod.rs:589
-#: src/ui/pages/processes/mod.rs:604 src/ui/pages/processes/mod.rs:619 src/ui/pages/processes/mod.rs:743
-#: src/ui/pages/processes/mod.rs:745 src/utils/units.rs:354
+#: src/ui/pages/network.rs:397 src/ui/pages/processes/mod.rs:545 src/ui/pages/processes/mod.rs:560
+#: src/ui/pages/processes/mod.rs:575 src/ui/pages/processes/mod.rs:590 src/ui/pages/processes/mod.rs:714
+#: src/ui/pages/processes/mod.rs:716 src/utils/units.rs:354
 msgid "N/A"
 msgstr "N/A"
 
@@ -1083,50 +1088,50 @@ msgstr "დიახ (პორტატული)"
 msgid "Yes (Snap)"
 msgstr "დიახ (Snap)"
 
-#: src/ui/pages/applications/mod.rs:848
+#: src/ui/pages/applications/mod.rs:838
 #, rust-format
 msgid "Running Apps: {}"
 msgstr "გაშვებული აპები: {}"
 
-#: src/ui/pages/applications/mod.rs:888 src/ui/pages/processes/mod.rs:1172
+#: src/ui/pages/applications/mod.rs:878 src/ui/pages/processes/mod.rs:1143
 msgid "Cancel"
 msgstr "გაუქმება"
 
-#: src/ui/pages/applications/mod.rs:934
+#: src/ui/pages/applications/mod.rs:924
 msgid "App"
 msgstr "აპი"
 
-#: src/ui/pages/applications/mod.rs:990 src/ui/pages/processes/mod.rs:1281
+#: src/ui/pages/applications/mod.rs:1019 src/ui/pages/processes/mod.rs:1291
 #, rust-format
 msgid "End {}?"
 msgstr "დავასრულო {}?"
 
-#: src/ui/pages/applications/mod.rs:991 src/ui/pages/processes/mod.rs:1282
+#: src/ui/pages/applications/mod.rs:1020 src/ui/pages/processes/mod.rs:1292
 #, rust-format
 msgid "Halt {}?"
 msgstr "შევაჩერო {}?"
 
-#: src/ui/pages/applications/mod.rs:992 src/ui/pages/processes/mod.rs:1283
+#: src/ui/pages/applications/mod.rs:1021 src/ui/pages/processes/mod.rs:1293
 #, rust-format
 msgid "Kill {}?"
 msgstr "მოვკლა {}?"
 
-#: src/ui/pages/applications/mod.rs:993 src/ui/pages/processes/mod.rs:1284
+#: src/ui/pages/applications/mod.rs:1022 src/ui/pages/processes/mod.rs:1294
 #, rust-format
 msgid "Continue {}?"
 msgstr "გავაგრძელო {}?"
 
-#: src/ui/pages/applications/mod.rs:999 src/ui/pages/processes/mod.rs:1319
+#: src/ui/pages/applications/mod.rs:1028 src/ui/pages/processes/mod.rs:1329
 msgid "Unsaved work might be lost"
 msgstr "შეუნახავი მასალები დაგეკარგებათ"
 
-#: src/ui/pages/applications/mod.rs:1001
+#: src/ui/pages/applications/mod.rs:1030
 msgid "Halting an app can come with serious risks such as losing data and security implications. Use with caution."
 msgstr ""
 "აპლიკაციის შეჩერებამ შეძლება ისეთ სერიოზულ რისკებს შეიცავდეს, როგორიცაა მონაცემების კარგვა და უსაფრთხოების "
 "გართულებები. ფრთხილად გამოიყენეთ."
 
-#: src/ui/pages/applications/mod.rs:1004
+#: src/ui/pages/applications/mod.rs:1033
 msgid "Killing an app can come with serious risks such as losing data and security implications. Use with caution."
 msgstr ""
 "აპლიკაციის მოკვლამ შეძლება ისეთ სერიოზულ რისკებს შეიცავდეს, როგორიცაა მონაცემების კარგვა და უსაფრთხოების გართულებები. "
@@ -1207,164 +1212,164 @@ msgstr "მიღება"
 msgid "Sending"
 msgstr "გაგზავნა"
 
-#: src/ui/pages/processes/mod.rs:1123
+#: src/ui/pages/processes/mod.rs:1094
 #, rust-format
 msgid "Running Processes: {}"
 msgstr "გაშვებული პროცესები: {}"
 
-#: src/ui/pages/processes/mod.rs:1221
+#: src/ui/pages/processes/mod.rs:1192
 msgid "Process"
 msgstr "პროცესი"
 
-#: src/ui/pages/processes/mod.rs:1291
+#: src/ui/pages/processes/mod.rs:1301
 #, rust-format
 msgid "End process?"
 msgid_plural "End {} processes?"
 msgstr[0] "დავასრულო პროცესი?"
 msgstr[1] "დავასრულო {} პროცესი?"
 
-#: src/ui/pages/processes/mod.rs:1297
+#: src/ui/pages/processes/mod.rs:1307
 #, rust-format
 msgid "Halt process?"
 msgid_plural "Halt {} processes?"
 msgstr[0] "შევაჩერო პროცესი?"
 msgstr[1] "შევაჩერო {} პროცესი?"
 
-#: src/ui/pages/processes/mod.rs:1303 src/ui/pages/processes/mod.rs:1309
+#: src/ui/pages/processes/mod.rs:1313 src/ui/pages/processes/mod.rs:1319
 #, rust-format
 msgid "Kill process?"
 msgid_plural "Kill {} processes?"
 msgstr[0] "მოვკლა პროცესი?"
 msgstr[1] "მოვკლა {} პროცესი?"
 
-#: src/ui/pages/processes/mod.rs:1321
+#: src/ui/pages/processes/mod.rs:1331
 msgid "Halting a process can come with serious risks such as losing data and security implications. Use with caution."
 msgstr ""
 "პროცესის შეჩერებამ შეძლება ისეთ სერიოზულ რისკებს შეიცავდეს, როგორიცაა მონაცემების კარგვა და უსაფრთხოების გართულებები. "
 "ფრთხილად გამოიყენეთ."
 
-#: src/ui/pages/processes/mod.rs:1324
+#: src/ui/pages/processes/mod.rs:1334
 msgid "Killing a process can come with serious risks such as losing data and security implications. Use with caution."
 msgstr ""
 "პროცესის მოკვლამ შეძლება ისეთ სერიოზულ რისკებს შეიცავდეს, როგორიცაა მონაცემების კარგვა და უსაფრთხოების გართულებები. "
 "ფრთხილად გამოიყენეთ."
 
-#: src/ui/window.rs:471
+#: src/ui/window.rs:483
 #, rust-format
 msgid "GPU {}"
 msgstr "GPU {}"
 
-#: src/ui/window.rs:500
+#: src/ui/window.rs:512
 #, rust-format
 msgid "NPU {}"
 msgstr "NPU {}"
 
-#: src/ui/window.rs:502
+#: src/ui/window.rs:514
 msgid "NPU"
 msgstr "NPU"
 
-#: src/ui/window.rs:1200
+#: src/ui/window.rs:1212
 #, rust-format
 msgid "Successfully adjusted {}"
 msgstr "{} წარმატებით გასწორდა"
 
-#: src/ui/window.rs:1201
+#: src/ui/window.rs:1213
 #, rust-format
 msgid "There was a problem adjusting {}"
 msgstr "{}-ის გასწორების პრობლემა"
 
-#: src/ui/window.rs:1283
+#: src/ui/window.rs:1295
 #, rust-format
 msgid "Successfully ended {}"
 msgstr "{} წარმატებით დასრულდა"
 
-#: src/ui/window.rs:1284
+#: src/ui/window.rs:1296
 #, rust-format
 msgid "Successfully halted {}"
 msgstr "{} წარმატებით შეჩერდა"
 
-#: src/ui/window.rs:1285
+#: src/ui/window.rs:1297
 #, rust-format
 msgid "Successfully killed {}"
 msgstr "{} წარმატებით მოვკალი"
 
-#: src/ui/window.rs:1286
+#: src/ui/window.rs:1298
 #, rust-format
 msgid "Successfully continued {}"
 msgstr "{} წარმატებით გაგრძელდა"
 
-#: src/ui/window.rs:1293
+#: src/ui/window.rs:1305
 #, rust-format
 msgid "Successfully ended the process"
 msgid_plural "Successfully ended {} processes"
 msgstr[0] "პროცესი წარმატებით დასრულდა"
 msgstr[1] "{} პროცესი წარმატებით დასრულდა"
 
-#: src/ui/window.rs:1299
+#: src/ui/window.rs:1311
 #, rust-format
 msgid "Successfully halted the process"
 msgid_plural "Successfully halted {} processes"
 msgstr[0] "პროცესი წარმატებით შეჩერდა"
 msgstr[1] "{} პროცესი წარმატებით შეჩერდა"
 
-#: src/ui/window.rs:1305
+#: src/ui/window.rs:1317
 #, rust-format
 msgid "Successfully killed the process"
 msgid_plural "Successfully killed {} processes"
 msgstr[0] "პროცესი წარმატებით მოკვდა"
 msgstr[1] "{} პროცესი წარმატებით მოკვდა"
 
-#: src/ui/window.rs:1311
+#: src/ui/window.rs:1323
 #, rust-format
 msgid "Successfully continued the process"
 msgid_plural "Successfully continued {} processes"
 msgstr[0] "პროცესი წარმატებით გაგრძელდა"
 msgstr[1] "{} პროცესი წარმატებით გაგრძელდა"
 
-#: src/ui/window.rs:1322
+#: src/ui/window.rs:1334
 #, rust-format
 msgid "There was a problem ending a process"
 msgid_plural "There were problems ending {} processes"
 msgstr[0] "პროცესის დასრულების პრობლემა"
 msgstr[1] "{} პროცესის დასრულების პრობლემა"
 
-#: src/ui/window.rs:1328
+#: src/ui/window.rs:1340
 #, rust-format
 msgid "There was a problem halting a process"
 msgid_plural "There were problems halting {} processes"
 msgstr[0] "პროცესის შეჩერების პრობლემა"
 msgstr[1] "{} პროცესის შეჩერების პრობლემა"
 
-#: src/ui/window.rs:1334
+#: src/ui/window.rs:1346
 #, rust-format
 msgid "There was a problem killing a process"
 msgid_plural "There were problems killing {} processes"
 msgstr[0] "პროცესის მოკვლის პრობლემა"
 msgstr[1] "{} პროცესის მოკვლის პრობლემა"
 
-#: src/ui/window.rs:1340
+#: src/ui/window.rs:1352
 #, rust-format
 msgid "There was a problem continuing a process"
 msgid_plural "There were problems continuing {} processes"
 msgstr[0] "პროცესის გაგრძელების პრობლემა"
 msgstr[1] "{} პროცესის გაგრძელების პრობლემა"
 
-#: src/ui/window.rs:1350
+#: src/ui/window.rs:1362
 #, rust-format
 msgid "There was a problem ending {}"
 msgstr "{}-ის დასრულების პრობლემა"
 
-#: src/ui/window.rs:1351
+#: src/ui/window.rs:1363
 #, rust-format
 msgid "There was a problem halting {}"
 msgstr "{}-ის შეჩერების პრობლემა"
 
-#: src/ui/window.rs:1352
+#: src/ui/window.rs:1364
 #, rust-format
 msgid "There was a problem killing {}"
 msgstr "{}-ის მოკვლის პრობლემა"
 
-#: src/ui/window.rs:1353
+#: src/ui/window.rs:1365
 #, rust-format
 msgid "There was a problem continuing {}"
 msgstr "{}-ის გაგრძელების პრობლემა"
