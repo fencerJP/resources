@@ -73,15 +73,44 @@ pub static FLATPAK_RUNTIME_PATH: LazyLock<Option<String>> = LazyLock::new(|| {
     runtime_path
 });
 
+macro_rules! flatpak_lib_paths {
+    ($ld_linux:literal, $multiarch:literal) => {
+        pub const LD_LINUX_RELATIVE: &str = $ld_linux;
+        pub const MULTIARCH_DIR: &str = $multiarch;
+    };
+}
+
 #[cfg(target_arch = "x86_64")]
-pub const LD_LINUX_RELATIVE: &str = "lib/x86_64-linux-gnu/ld-linux-x86-64.so.2";
-#[cfg(target_arch = "x86_64")]
-pub const MULTIARCH_DIR: &str = "lib/x86_64-linux-gnu";
+flatpak_lib_paths!(
+    "lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+    "lib/x86_64-linux-gnu"
+);
 
 #[cfg(target_arch = "aarch64")]
-pub const LD_LINUX_RELATIVE: &str = "lib/aarch64-linux-gnu/ld-linux-aarch64.so.1";
-#[cfg(target_arch = "aarch64")]
-pub const MULTIARCH_DIR: &str = "lib/aarch64-linux-gnu";
+flatpak_lib_paths!(
+    "lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+    "lib/aarch64-linux-gnu"
+);
+
+#[cfg(all(target_arch = "powerpc64", target_endian = "little"))]
+flatpak_lib_paths!(
+    "lib/powerpc64le-linux-gnu/ld64.so.2",
+    "lib/powerpc64le-linux-gnu"
+);
+
+#[cfg(target_arch = "riscv64")]
+flatpak_lib_paths!(
+    "lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1",
+    "lib/riscv64-linux-gnu"
+);
+
+#[cfg(not(any(
+    target_arch = "x86_64",
+    target_arch = "aarch64",
+    all(target_arch = "powerpc64", target_endian = "little"),
+    target_arch = "riscv64"
+)))]
+flatpak_lib_paths!("lib/ld-linux.so", "lib");
 
 // Adapted from Mission Center: https://gitlab.com/mission-center-devs/mission-center/
 pub fn flatpak_app_path() -> Result<String> {
