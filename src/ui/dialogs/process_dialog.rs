@@ -49,9 +49,13 @@ mod imp {
         #[template_child]
         pub pid: TemplateChild<adw::ActionRow>,
         #[template_child]
+        pub pid_copy_button: TemplateChild<gtk::Button>,
+        #[template_child]
         pub running_since: TemplateChild<adw::ActionRow>,
         #[template_child]
         pub commandline: TemplateChild<adw::ActionRow>,
+        #[template_child]
+        pub commandline_copy_button: TemplateChild<gtk::Button>,
         #[template_child]
         pub user: TemplateChild<adw::ActionRow>,
         #[template_child]
@@ -85,6 +89,24 @@ mod imp {
             if DEVLOPMENT_BUILD {
                 obj.add_css_class("devel");
             }
+
+            let pid_row = self.pid.get().downgrade();
+            self.pid_copy_button.get().connect_clicked(move |button| {
+                if let Some(pid) = pid_row.upgrade().and_then(|row| row.subtitle()) {
+                    button.clipboard().set_text(&pid);
+                }
+            });
+
+            let commandline_row = self.commandline.get().downgrade();
+            self.commandline_copy_button
+                .get()
+                .connect_clicked(move |button| {
+                    if let Some(commandline) =
+                        commandline_row.upgrade().and_then(|row| row.subtitle())
+                    {
+                        button.clipboard().set_text(&commandline);
+                    }
+                });
         }
     }
 

@@ -208,6 +208,37 @@ mod imp {
                 }
             });
 
+            klass.install_action("processes.copy-pid", None, move |res_processes, _, _| {
+                if let Some(process_entry) = res_processes.get_single_selected_process_entry() {
+                    res_processes
+                        .clipboard()
+                        .set_text(&process_entry.pid().to_string());
+                    res_processes
+                        .imp()
+                        .toast_overlay
+                        .add_toast(adw::Toast::new(&i18n("Process ID copied")));
+                }
+            });
+
+            klass.install_action("processes.copy-pids", None, move |res_processes, _, _| {
+                let selected = res_processes.get_selected_process_entries();
+                if selected.is_empty() {
+                    return;
+                }
+
+                let pids = selected
+                    .iter()
+                    .map(|process_entry| process_entry.pid().to_string())
+                    .collect::<Vec<_>>()
+                    .join("\n");
+
+                res_processes.clipboard().set_text(&pids);
+                res_processes
+                    .imp()
+                    .toast_overlay
+                    .add_toast(adw::Toast::new(&i18n("Process IDs copied")));
+            });
+
             klass.install_action("processes.end-process", None, move |res_processes, _, _| {
                 let selected = res_processes.get_selected_process_entries();
                 if !selected.is_empty() {
