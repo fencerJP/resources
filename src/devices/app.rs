@@ -255,7 +255,7 @@ impl App {
             executable_name: None,
             display_name: i18n("System Processes"),
             description: None,
-            icon: ThemedIcon::new("system-processes").into(),
+            icon: ThemedIcon::new("system-processes-symbolic").into(),
             id: None,
             read_bytes_from_dead_processes: 0,
             write_bytes_from_dead_processes: 0,
@@ -428,7 +428,7 @@ impl App {
         }
 
         let icon = entry.icon.as_ref().map_or_else(
-            || ThemedIcon::new("generic-process").into(),
+            || ThemedIcon::new("generic-process-symbolic").into(),
             |icon_key| {
                 if Path::new(&format_path(icon_key)).exists() {
                     FileIcon::new(&File::for_path(icon_key)).into()

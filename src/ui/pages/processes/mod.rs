@@ -1215,10 +1215,6 @@ impl ResProcesses {
             item.property_expression("item")
                 .chain_property::<ProcessEntry>("commandline")
                 .bind(&row, "tooltip", Widget::NONE);
-
-            item.property_expression("item")
-                .chain_property::<ProcessEntry>("symbolic")
-                .bind(&row, "symbolic", Widget::NONE);
         }));
 
         name_col_factory.connect_teardown(move |_factory, item| {

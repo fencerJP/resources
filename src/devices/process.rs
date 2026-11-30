@@ -204,7 +204,7 @@ impl Process {
             executable_path,
             executable_name,
             data: process_data,
-            icon: ThemedIcon::new("generic-process").into(),
+            icon: ThemedIcon::new("generic-process-symbolic").into(),
             cpu_time_last: 0,
             timestamp_last: 0,
             read_bytes_last,

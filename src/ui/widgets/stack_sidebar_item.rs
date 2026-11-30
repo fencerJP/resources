@@ -160,7 +160,7 @@ mod imp {
         pub fn icon(&self) -> Icon {
             let icon = self
                 .icon
-                .replace_with(|_| ThemedIcon::new("generic-process").into());
+                .replace_with(|_| ThemedIcon::new("generic-process-symbolic").into());
             self.icon.set(icon.clone());
             icon
         }
@@ -308,7 +308,7 @@ mod imp {
                 name: Default::default(),
                 detail: Default::default(),
                 subtitle: Default::default(),
-                icon: RefCell::new(ThemedIcon::new("generic-process").into()),
+                icon: RefCell::new(ThemedIcon::new("generic-process-symbolic").into()),
                 usage: Default::default(),
                 usage_labels: Default::default(),
                 tab_id: Default::default(),
