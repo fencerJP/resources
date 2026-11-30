@@ -49,22 +49,6 @@ macro_rules! gstring_option_getter_setter {
     };
 }
 
-fn set_subtitle_maybe<S: AsRef<str>>(subtitle: Option<S>, action_row: &ActionRow) {
-    if let Some(subtitle) = subtitle {
-        action_row.set_subtitle(subtitle.as_ref());
-    } else {
-        action_row.set_subtitle(&i18n("N/A"));
-    }
-}
-
-fn set_subtitle_converted_maybe<T, S: AsRef<str>, F: Fn(T) -> S>(
-    value: Option<T>,
-    stringify_fn: F,
-    action_row: &ActionRow,
-) {
-    set_subtitle_maybe(value.map(stringify_fn), action_row);
-}
-
 fn set_subtitle_boolean(boolean: bool, action_row: &ActionRow) -> String {
     let subtitle = if boolean { i18n("Yes") } else { i18n("No") };
 

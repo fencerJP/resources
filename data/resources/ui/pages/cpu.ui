@@ -82,7 +82,7 @@
                   <object class="AdwPreferencesGroup">
                     <property name="title" translatable="yes">Properties</property>
                     <child>
-                      <object class="AdwActionRow" id="max_speed">
+                      <object class="ResFrequencyRow" id="max_speed">
                         <style>
                           <class name="property"/>
                         </style>
@@ -91,7 +91,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="logical_cpus">
+                      <object class="ResIntegerRow" id="logical_cpus">
                         <style>
                           <class name="property"/>
                         </style>
@@ -100,7 +100,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="physical_cpus">
+                      <object class="ResIntegerRow" id="physical_cpus">
                         <style>
                           <class name="property"/>
                         </style>
@@ -109,7 +109,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="sockets">
+                      <object class="ResIntegerRow" id="sockets">
                         <style>
                           <class name="property"/>
                         </style>
@@ -118,7 +118,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="uptime">
+                      <object class="ResTimeRow" id="uptime">
                         <style>
                           <class name="property"/>
                         </style>
@@ -127,7 +127,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="virtualization">
+                      <object class="ResTextRow" id="virtualization">
                         <style>
                           <class name="property"/>
                         </style>
@@ -136,7 +136,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="architecture">
+                      <object class="ResTextRow" id="architecture">
                         <style>
                           <class name="property"/>
                         </style>

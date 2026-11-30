@@ -7,6 +7,7 @@ use crate::config::DEVLOPMENT_BUILD;
 use crate::devices::memory::{MemoryData, MemoryDevice, SwapDevice};
 use crate::ui::widgets::graph_box::ResGraphBox;
 use crate::ui::widgets::stack_sidebar_item::UsageLabels;
+use crate::ui::widgets::value_row::ResTextRow;
 use crate::utils::i18n::{i18n, i18n_f};
 use crate::utils::settings::SETTINGS;
 use crate::utils::units::{convert_fraction, convert_storage};
@@ -90,15 +91,15 @@ mod imp {
         #[template_child]
         pub properties: TemplateChild<adw::PreferencesGroup>,
         #[template_child]
-        pub slots_used: TemplateChild<adw::ActionRow>,
+        pub slots_used: TemplateChild<ResTextRow>,
         #[template_child]
-        pub speed: TemplateChild<adw::ActionRow>,
+        pub speed: TemplateChild<ResTextRow>,
         #[template_child]
-        pub form_factor: TemplateChild<adw::ActionRow>,
+        pub form_factor: TemplateChild<ResTextRow>,
         #[template_child]
-        pub memory_type: TemplateChild<adw::ActionRow>,
+        pub memory_type: TemplateChild<ResTextRow>,
         #[template_child]
-        pub type_detail: TemplateChild<adw::ActionRow>,
+        pub type_detail: TemplateChild<ResTextRow>,
 
         pub memory_devices: RefCell<Vec<MemoryDevice>>,
 
@@ -320,19 +321,21 @@ impl ResMemory {
 
         imp.memory_devices.replace(memory_devices);
 
-        imp.slots_used
-            .set_subtitle(&i18n_f("{} of {}", &[slots_used.as_str(), slots.as_str()]));
+        imp.slots_used.set_text(Some(i18n_f(
+            "{} of {}",
+            &[slots_used.as_str(), slots.as_str()],
+        )));
 
-        imp.speed.set_subtitle(&i18n_f(
+        imp.speed.set_text(Some(i18n_f(
             "{} MT/s",
             &[&speed.map_or_else(|| i18n("N/A"), |i| i.to_string())],
-        ));
+        )));
 
-        imp.form_factor.set_subtitle(&form_factor);
+        imp.form_factor.set_text(Some(form_factor));
 
-        imp.memory_type.set_subtitle(&r#type);
+        imp.memory_type.set_text(Some(r#type));
 
-        imp.type_detail.set_subtitle(&type_detail);
+        imp.type_detail.set_text(Some(type_detail));
     }
 
     pub fn setup_signals(&self) {

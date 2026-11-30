@@ -44,5 +44,6 @@ src/ui/pages/mod.rs
 src/ui/pages/network.rs
 src/ui/pages/processes/mod.rs
 src/ui/pages/processes/process_entry.rs
+src/ui/widgets/value_row.rs
 src/ui/window.rs
 src/utils/units.rs

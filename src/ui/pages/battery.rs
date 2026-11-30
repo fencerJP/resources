@@ -5,8 +5,8 @@ use std::fmt::Write;
 
 use crate::config::DEVLOPMENT_BUILD;
 use crate::devices::battery::BatteryData;
-use crate::ui::set_subtitle_converted_maybe;
 use crate::ui::widgets::stack_sidebar_item::UsageLabels;
+use crate::ui::widgets::value_row::{ResPercentageRow, ResTextRow};
 use crate::utils::i18n::i18n;
 use crate::utils::units::{convert_charge_cycles, convert_energy, convert_fraction, convert_power};
 
@@ -34,19 +34,19 @@ mod imp {
         #[template_child]
         pub power_usage: TemplateChild<ResGraphBox>,
         #[template_child]
-        pub health: TemplateChild<adw::ActionRow>,
+        pub health: TemplateChild<ResPercentageRow>,
         #[template_child]
         pub design_capacity: TemplateChild<adw::ActionRow>,
         #[template_child]
-        pub charge_cycles: TemplateChild<adw::ActionRow>,
+        pub charge_cycles: TemplateChild<ResTextRow>,
         #[template_child]
-        pub technology: TemplateChild<adw::ActionRow>,
+        pub technology: TemplateChild<ResTextRow>,
         #[template_child]
-        pub manufacturer: TemplateChild<adw::ActionRow>,
+        pub manufacturer: TemplateChild<ResTextRow>,
         #[template_child]
-        pub model_name: TemplateChild<adw::ActionRow>,
+        pub model_name: TemplateChild<ResTextRow>,
         #[template_child]
-        pub device: TemplateChild<adw::ActionRow>,
+        pub device: TemplateChild<ResTextRow>,
 
         #[property(get)]
         uses_meter: Cell<bool>,
@@ -221,23 +221,24 @@ impl ResBattery {
         imp.power_usage.graph().set_graph_color(0x26, 0xa2, 0x69);
         imp.power_usage.graph().set_locked_max_y(None);
 
-        imp.charge_cycles.set_subtitle(
-            &battery_data
+        imp.charge_cycles.set_text(
+            battery_data
                 .charge_cycles
                 .as_ref()
-                .map_or_else(|_| i18n("N/A"), |c| convert_charge_cycles(*c)),
+                .ok()
+                .map(|cycles| convert_charge_cycles(*cycles)),
         );
 
-        imp.technology.set_subtitle(&battery.technology.to_string());
+        imp.technology
+            .set_text(Some(battery.technology.to_string()));
 
-        imp.manufacturer
-            .set_subtitle(&battery.manufacturer.clone().unwrap_or_else(|| i18n("N/A")));
+        imp.manufacturer.set_text(battery.manufacturer.as_deref());
 
-        imp.model_name
-            .set_subtitle(&battery.model_name.clone().unwrap_or_else(|| i18n("N/A")));
+        imp.model_name.set_text(battery.model_name.as_deref());
 
-        imp.device
-            .set_subtitle(&battery.sysfs_path.file_name().unwrap().to_string_lossy());
+        imp.device.set_text(Some(
+            battery.sysfs_path.file_name().unwrap().to_string_lossy(),
+        ));
 
         imp.set_tab_detail_string(&battery.sysfs_path.file_name().unwrap().to_string_lossy());
     }
@@ -286,10 +287,6 @@ impl ResBattery {
 
         self.set_tab_usage_labels(usage_labels);
 
-        set_subtitle_converted_maybe(
-            battery_data.health.ok(),
-            |fraction| convert_fraction(fraction, true),
-            &imp.health,
-        );
+        imp.health.set_fraction(battery_data.health.ok());
     }
 }

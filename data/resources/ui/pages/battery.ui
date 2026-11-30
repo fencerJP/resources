@@ -32,7 +32,7 @@
                   <object class="AdwPreferencesGroup" id="modules">
                     <property name="title" translatable="yes">Properties</property>
                     <child>
-                      <object class="AdwActionRow" id="health">
+                      <object class="ResPercentageRow" id="health">
                         <property name="title" translatable="yes">Battery Health</property>
                         <style>
                           <class name="property"/>
@@ -50,7 +50,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="charge_cycles">
+                      <object class="ResTextRow" id="charge_cycles">
                         <property name="title" translatable="yes">Charge Cycles</property>
                         <style>
                           <class name="property"/>
@@ -59,7 +59,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="technology">
+                      <object class="ResTextRow" id="technology">
                         <property name="title" translatable="yes">Technology</property>
                         <style>
                           <class name="property"/>
@@ -68,7 +68,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="manufacturer">
+                      <object class="ResTextRow" id="manufacturer">
                         <property name="title" translatable="yes">Manufacturer</property>
                         <style>
                           <class name="property"/>
@@ -77,7 +77,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="model_name">
+                      <object class="ResTextRow" id="model_name">
                         <property name="title" translatable="yes">Model Name</property>
                         <style>
                           <class name="property"/>
@@ -86,7 +86,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="device">
+                      <object class="ResTextRow" id="device">
                         <property name="title" translatable="yes">Device</property>
                         <style>
                           <class name="property"/>

@@ -59,7 +59,7 @@
                       <object class="AdwPreferencesGroup" id="properties">
                         <property name="title" translatable="yes">Properties</property>
                         <child>
-                          <object class="AdwActionRow" id="slots_used">
+                          <object class="ResTextRow" id="slots_used">
                             <property name="title" translatable="yes">Slots Used</property>
                             <style>
                               <class name="property"/>
@@ -68,7 +68,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow" id="speed">
+                          <object class="ResTextRow" id="speed">
                             <property name="title" translatable="yes">Speed</property>
                             <style>
                               <class name="property"/>
@@ -77,7 +77,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow" id="form_factor">
+                          <object class="ResTextRow" id="form_factor">
                             <property name="title" translatable="yes">Form Factor</property>
                             <style>
                               <class name="property"/>
@@ -86,7 +86,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow" id="memory_type">
+                          <object class="ResTextRow" id="memory_type">
                             <property name="title" translatable="yes">Type</property>
                             <style>
                               <class name="property"/>
@@ -95,7 +95,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow" id="type_detail">
+                          <object class="ResTextRow" id="type_detail">
                             <property name="title" translatable="yes">Type Detail</property>
                             <style>
                               <class name="property"/>

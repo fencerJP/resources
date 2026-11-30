@@ -6,10 +6,10 @@ use log::trace;
 
 use crate::config::DEVLOPMENT_BUILD;
 use crate::devices::drive::{Drive, DriveData};
+use crate::ui::set_subtitle_boolean_maybe;
 use crate::ui::widgets::stack_sidebar_item::UsageLabels;
-use crate::ui::{set_subtitle_boolean_maybe, set_subtitle_converted_maybe};
+use crate::ui::widgets::value_row::{ResStorageRow, ResTextRow};
 use crate::utils::i18n::i18n;
-use crate::utils::units::convert_storage;
 
 pub const TAB_ID_PREFIX: &str = "drive";
 
@@ -40,21 +40,21 @@ mod imp {
         #[template_child]
         pub write_speed: TemplateChild<ResGraphBox>,
         #[template_child]
-        pub total_read: TemplateChild<adw::ActionRow>,
+        pub total_read: TemplateChild<ResStorageRow>,
         #[template_child]
-        pub total_written: TemplateChild<adw::ActionRow>,
+        pub total_written: TemplateChild<ResStorageRow>,
         #[template_child]
-        pub drive_type: TemplateChild<adw::ActionRow>,
+        pub drive_type: TemplateChild<ResTextRow>,
         #[template_child]
-        pub device: TemplateChild<adw::ActionRow>,
+        pub device: TemplateChild<ResTextRow>,
         #[template_child]
-        pub capacity: TemplateChild<adw::ActionRow>,
+        pub capacity: TemplateChild<ResStorageRow>,
         #[template_child]
         pub writable: TemplateChild<adw::ActionRow>,
         #[template_child]
         pub removable: TemplateChild<adw::ActionRow>,
         #[template_child]
-        pub link: TemplateChild<adw::ActionRow>,
+        pub link: TemplateChild<ResTextRow>,
         pub old_stats: RefCell<HashMap<String, usize>>,
         pub last_timestamp: Cell<SystemTime>,
 
@@ -250,9 +250,9 @@ impl ResDrive {
         imp.write_speed.graph().set_graph_color(0xc6, 0x46, 0x00);
         imp.write_speed.graph().set_locked_max_y(None);
 
-        imp.drive_type.set_subtitle(&drive.drive_type.to_string());
+        imp.drive_type.set_text(Some(drive.drive_type.to_string()));
 
-        imp.device.set_subtitle(&drive.block_device);
+        imp.device.set_text(Some(drive.block_device.as_str()));
 
         imp.last_timestamp.set(
             SystemTime::now()
@@ -347,33 +347,23 @@ impl ResDrive {
 
         let write_speed_string = imp.write_speed.add_speed_point(write_speed);
 
-        set_subtitle_converted_maybe(
+        imp.total_read.set_bytes(
             read_sectors.map(|sectors| sectors.saturating_mul(Self::SECTOR_SIZE) as f64),
-            |bytes| convert_storage(bytes, false),
-            &imp.total_read,
         );
 
-        set_subtitle_converted_maybe(
+        imp.total_written.set_bytes(
             write_sectors.map(|sectors| sectors.saturating_mul(Self::SECTOR_SIZE) as f64),
-            |bytes| convert_storage(bytes, false),
-            &imp.total_written,
         );
 
-        set_subtitle_converted_maybe(
-            capacity.ok(),
-            |bytes| convert_storage(bytes as f64, false),
-            &imp.capacity,
-        );
+        imp.capacity
+            .set_bytes(capacity.ok().map(|bytes| bytes as f64));
 
         set_subtitle_boolean_maybe(writable.ok(), &imp.writable);
 
         set_subtitle_boolean_maybe(removable.ok(), &imp.removable);
 
-        if let Ok(link) = link {
-            imp.link.set_subtitle(&link.to_string());
-        } else {
-            imp.link.set_subtitle(&i18n("N/A"));
-        }
+        imp.link
+            .set_text(link.as_ref().ok().map(ToString::to_string));
 
         let mut usage_labels = UsageLabels::default();
         usage_labels.add_with_icon("read-symbolic", i18n("Read Speed"), read_speed_string);
