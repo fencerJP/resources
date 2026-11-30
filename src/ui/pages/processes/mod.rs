@@ -29,7 +29,7 @@ use crate::ui::window::{Action, MainWindow};
 use crate::utils::NUM_CPUS;
 use crate::utils::i18n::{i18n, i18n_f, ni18n_f};
 use crate::utils::settings::SETTINGS;
-use crate::utils::units::{convert_speed, convert_storage, format_time};
+use crate::utils::units::{convert_fraction, convert_speed, convert_storage, format_time};
 
 use self::process_entry::ProcessEntry;
 use self::process_name_cell::ResProcessNameCell;
@@ -522,11 +522,11 @@ impl ResProcesses {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: f32| {
-                let mut percentage = v * 100.0;
+                let mut percentage = v;
                 if !SETTINGS.normalize_cpu_usage() {
                     percentage *= *NUM_CPUS as f32;
                 }
-                format!("{percentage:.1} %")
+                convert_fraction(percentage as f64, false)
             },
             settings_show: processes_show_cpu,
             settings_connect: connect_processes_show_cpu,
@@ -602,7 +602,7 @@ impl ResProcesses {
             min_chars: MAX_PERCENTAGE_LENGTH,
             xalign: 1.0,
             sorter: numeric,
-            convert: |v: f32| format!("{:.1} %", v * 100.0),
+            convert: |v: f32| convert_fraction(v as f64, false),
             settings_show: processes_show_gpu,
             settings_connect: connect_processes_show_gpu,
         ));
@@ -632,7 +632,7 @@ impl ResProcesses {
             min_chars: MAX_PERCENTAGE_LENGTH,
             xalign: 1.0,
             sorter: numeric,
-            convert: |v: f32| format!("{:.1} %", v * 100.0),
+            convert: |v: f32| convert_fraction(v as f64, false),
             settings_show: processes_show_encoder,
             settings_connect: connect_processes_show_encoder,
         ));
@@ -647,7 +647,7 @@ impl ResProcesses {
             min_chars: MAX_PERCENTAGE_LENGTH,
             xalign: 1.0,
             sorter: numeric,
-            convert: |v: f32| format!("{:.1} %", v * 100.0),
+            convert: |v: f32| convert_fraction(v as f64, false),
             settings_show: processes_show_decoder,
             settings_connect: connect_processes_show_decoder,
         ));
