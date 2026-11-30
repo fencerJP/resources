@@ -421,6 +421,7 @@ impl ResApplications {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: u64| convert_storage(v as f64, false),
+            dim: |v: u64| v == 0,
             settings_show: apps_show_memory,
             settings_connect: connect_apps_show_memory,
         ));
@@ -442,6 +443,7 @@ impl ResApplications {
                 }
                 convert_fraction(fraction as f64, false)
             },
+            dim: |v: f32| v == 0.0,
             settings_show: apps_show_cpu,
             settings_connect: connect_apps_show_cpu,
         ));
@@ -457,6 +459,7 @@ impl ResApplications {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: f64| if v == -1.0 { i18n("N/A") } else { convert_speed(v, false) },
+            dim: |v: f64| v == 0.0 || v == -1.0,
             settings_show: apps_show_drive_read_speed,
             settings_connect: connect_apps_show_drive_read_speed,
         ));
@@ -472,6 +475,7 @@ impl ResApplications {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: u64| convert_storage(v as f64, false),
+            dim: |v: u64| v == 0,
             settings_show: apps_show_drive_read_total,
             settings_connect: connect_apps_show_drive_read_total,
         ));
@@ -487,6 +491,7 @@ impl ResApplications {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: f64| if v == -1.0 { i18n("N/A") } else { convert_speed(v, false) },
+            dim: |v: f64| v == 0.0 || v == -1.0,
             settings_show: apps_show_drive_write_speed,
             settings_connect: connect_apps_show_drive_write_speed,
         ));
@@ -502,6 +507,7 @@ impl ResApplications {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: u64| convert_storage(v as f64, false),
+            dim: |v: u64| v == 0,
             settings_show: apps_show_drive_write_total,
             settings_connect: connect_apps_show_drive_write_total,
         ));
@@ -517,6 +523,7 @@ impl ResApplications {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: f32| convert_fraction(v as f64, false),
+            dim: |v: f32| v == 0.0,
             settings_show: apps_show_gpu,
             settings_connect: connect_apps_show_gpu,
         ));
@@ -532,6 +539,7 @@ impl ResApplications {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: u64| convert_storage(v as f64, false),
+            dim: |v: u64| v == 0,
             settings_show: apps_show_gpu_memory,
             settings_connect: connect_apps_show_gpu_memory,
         ));
@@ -547,6 +555,7 @@ impl ResApplications {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: f32| convert_fraction(v as f64, false),
+            dim: |v: f32| v == 0.0,
             settings_show: apps_show_encoder,
             settings_connect: connect_apps_show_encoder,
         ));
@@ -562,6 +571,7 @@ impl ResApplications {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: f32| convert_fraction(v as f64, false),
+            dim: |v: f32| v == 0.0,
             settings_show: apps_show_decoder,
             settings_connect: connect_apps_show_decoder,
         ));
@@ -577,6 +587,7 @@ impl ResApplications {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: u64| convert_storage(v as f64, false),
+            dim: |v: u64| v == 0,
             settings_show: apps_show_swap,
             settings_connect: connect_apps_show_swap,
         ));
@@ -592,6 +603,7 @@ impl ResApplications {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: u64| convert_storage(v as f64, false),
+            dim: |v: u64| v == 0,
             settings_show: apps_show_combined_memory,
             settings_connect: connect_apps_show_combined_memory,
         ));

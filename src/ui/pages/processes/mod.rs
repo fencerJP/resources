@@ -507,6 +507,7 @@ impl ResProcesses {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: u64| convert_storage(v as f64, false),
+            dim: |v: u64| v == 0,
             settings_show: processes_show_memory,
             settings_connect: connect_processes_show_memory,
         ));
@@ -528,6 +529,7 @@ impl ResProcesses {
                 }
                 format!("{percentage:.1} %")
             },
+            dim: |v: f32| v == 0.0,
             settings_show: processes_show_cpu,
             settings_connect: connect_processes_show_cpu,
         ));
@@ -543,6 +545,7 @@ impl ResProcesses {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: f64| if v == -1.0 { i18n("N/A") } else { convert_speed(v, false) },
+            dim: |v: f64| v == 0.0 || v == -1.0,
             settings_show: processes_show_drive_read_speed,
             settings_connect: connect_processes_show_drive_read_speed,
         ));
@@ -558,6 +561,7 @@ impl ResProcesses {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: i64| if v == -1 { i18n("N/A") } else { convert_storage(v as f64, false) },
+            dim: |v: i64| v == 0 || v == -1,
             settings_show: processes_show_drive_read_total,
             settings_connect: connect_processes_show_drive_read_total,
         ));
@@ -573,6 +577,7 @@ impl ResProcesses {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: f64| if v == -1.0 { i18n("N/A") } else { convert_speed(v, false) },
+            dim: |v: f64| v == 0.0 || v == -1.0,
             settings_show: processes_show_drive_write_speed,
             settings_connect: connect_processes_show_drive_write_speed,
         ));
@@ -588,6 +593,7 @@ impl ResProcesses {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: i64| if v == -1 { i18n("N/A") } else { convert_storage(v as f64, false) },
+            dim: |v: i64| v == 0 || v == -1,
             settings_show: processes_show_drive_write_total,
             settings_connect: connect_processes_show_drive_write_total,
         ));
@@ -603,6 +609,7 @@ impl ResProcesses {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: f32| format!("{:.1} %", v * 100.0),
+            dim: |v: f32| v == 0.0,
             settings_show: processes_show_gpu,
             settings_connect: connect_processes_show_gpu,
         ));
@@ -618,6 +625,7 @@ impl ResProcesses {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: u64| convert_storage(v as f64, false),
+            dim: |v: u64| v == 0,
             settings_show: processes_show_gpu_memory,
             settings_connect: connect_processes_show_gpu_memory,
         ));
@@ -633,6 +641,7 @@ impl ResProcesses {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: f32| format!("{:.1} %", v * 100.0),
+            dim: |v: f32| v == 0.0,
             settings_show: processes_show_encoder,
             settings_connect: connect_processes_show_encoder,
         ));
@@ -648,6 +657,7 @@ impl ResProcesses {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: f32| format!("{:.1} %", v * 100.0),
+            dim: |v: f32| v == 0.0,
             settings_show: processes_show_decoder,
             settings_connect: connect_processes_show_decoder,
         ));
@@ -662,6 +672,7 @@ impl ResProcesses {
             min_chars: MAX_TIME_LENGTH,
             sorter: numeric,
             convert: |v: f64| format_time(v),
+            dim: |v: f64| v == 0.0,
             settings_show: processes_show_total_cpu_time,
             settings_connect: connect_processes_show_total_cpu_time,
         ));
@@ -676,6 +687,7 @@ impl ResProcesses {
             min_chars: MAX_TIME_LENGTH,
             sorter: numeric,
             convert: |v: f64| format_time(v),
+            dim: |v: f64| v == 0.0,
             settings_show: processes_show_user_cpu_time,
             settings_connect: connect_processes_show_user_cpu_time,
         ));
@@ -690,6 +702,7 @@ impl ResProcesses {
             min_chars: MAX_TIME_LENGTH,
             sorter: numeric,
             convert: |v: f64| format_time(v),
+            dim: |v: f64| v == 0.0,
             settings_show: processes_show_system_cpu_time,
             settings_connect: connect_processes_show_system_cpu_time,
         ));
@@ -731,6 +744,7 @@ impl ResProcesses {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: u64| convert_storage(v as f64, false),
+            dim: |v: u64| v == 0,
             settings_show: processes_show_swap,
             settings_connect: connect_processes_show_swap,
         ));
@@ -746,6 +760,7 @@ impl ResProcesses {
             xalign: 1.0,
             sorter: numeric,
             convert: |v: u64| convert_storage(v as f64, false),
+            dim: |v: u64| v == 0,
             settings_show: processes_show_combined_memory,
             settings_connect: connect_processes_show_combined_memory,
         ));
