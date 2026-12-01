@@ -189,9 +189,6 @@
                                 <property name="icon-name">edit-copy-symbolic</property>
                                 <property name="tooltip-text" translatable="yes">Copy Process ID</property>
                                 <property name="valign">center</property>
-                                <accessibility>
-                                  <property name="label" translatable="yes">Copy Process ID</property>
-                                </accessibility>
                                 <style>
                                   <class name="flat"/>
                                 </style>
@@ -220,9 +217,6 @@
                                 <property name="icon-name">edit-copy-symbolic</property>
                                 <property name="tooltip-text" translatable="yes">Copy Commandline</property>
                                 <property name="valign">center</property>
-                                <accessibility>
-                                  <property name="label" translatable="yes">Copy Commandline</property>
-                                </accessibility>
                                 <style>
                                   <class name="flat"/>
                                 </style>
