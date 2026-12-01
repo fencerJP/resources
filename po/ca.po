@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: resources main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/Incubator/resources/issues/\n"
-"POT-Creation-Date: 2026-07-19 13:06+0000\n"
-"PO-Revision-Date: 2026-07-20 14:12+0200\n"
+"POT-Creation-Date: 2026-10-16 17:39+0000\n"
+"PO-Revision-Date: 2026-11-22 13:38+0100\n"
 "Last-Translator: \n"
 "Language-Team: Catalan <Catalan>\n"
 "Language: ca\n"
@@ -36,12 +36,10 @@ msgstr "Sistema;Recursos;Control;Processos;Ús;Tasca;Gestor;CPU;RAM;Memòria;GPU
 #: data/org.gnome.Resources.metainfo.xml.in.in:17
 msgid ""
 "Resources allows you to check the utilization of your system resources and control your running "
-"processes and apps. It’s designed to be user-friendly and feel right at home on a modern desktop by "
-"using GNOME’s libadwaita."
+"processes and apps."
 msgstr ""
 "El Recursos us permet comprovar la utilització dels recursos del vostre sistema i controlar els vostres "
-"processos i aplicacions en execució. Està dissenyat per a ser fàcil d'utilitzar i sentir-se com a casa "
-"en un escriptori modern utilitzant la llibreria libadwaita del GNOME."
+"processos i aplicacions en execució."
 
 #: data/org.gnome.Resources.metainfo.xml.in.in:20
 msgid "Resources supports monitoring the following components:"
@@ -54,8 +52,8 @@ msgstr "CPU"
 #: data/org.gnome.Resources.metainfo.xml.in.in:25 data/resources/ui/dialogs/app_dialog.ui:82
 #: data/resources/ui/dialogs/process_dialog.ui:64 data/resources/ui/dialogs/settings_dialog.ui:118
 #: data/resources/ui/dialogs/settings_dialog.ui:210 data/resources/ui/window.ui:175
-#: data/resources/ui/window.ui:182 src/ui/pages/applications/mod.rs:427 src/ui/pages/memory.rs:106
-#: src/ui/pages/memory.rs:192 src/ui/pages/processes/mod.rs:532
+#: data/resources/ui/window.ui:182 src/ui/pages/applications/mod.rs:427 src/ui/pages/memory.rs:166
+#: src/ui/pages/memory.rs:252 src/ui/pages/processes/mod.rs:532
 msgid "Memory"
 msgstr "Memòria"
 
@@ -126,7 +124,7 @@ msgstr "Informació de l'aplicació"
 #: data/resources/ui/dialogs/app_dialog.ui:70 data/resources/ui/dialogs/process_dialog.ui:48
 #: data/resources/ui/pages/battery.ui:22 data/resources/ui/pages/cpu.ui:37
 #: data/resources/ui/pages/cpu.ui:50 data/resources/ui/pages/drive.ui:22 data/resources/ui/pages/gpu.ui:22
-#: data/resources/ui/pages/memory.ui:31 data/resources/ui/pages/network.ui:22
+#: data/resources/ui/pages/memory.ui:43 data/resources/ui/pages/network.ui:22
 #: data/resources/ui/pages/npu.ui:22
 msgid "Usage"
 msgstr "Ús"
@@ -140,7 +138,7 @@ msgstr "Processador"
 
 #: data/resources/ui/dialogs/app_dialog.ui:91 data/resources/ui/dialogs/process_dialog.ui:73
 #: data/resources/ui/dialogs/settings_dialog.ui:168 data/resources/ui/dialogs/settings_dialog.ui:280
-#: src/ui/pages/applications/mod.rs:573 src/ui/pages/memory.rs:198 src/ui/pages/processes/mod.rs:756
+#: src/ui/pages/applications/mod.rs:573 src/ui/pages/memory.rs:258 src/ui/pages/processes/mod.rs:756
 msgid "Swap"
 msgstr "Espai d'intercanvi"
 
@@ -148,25 +146,25 @@ msgstr "Espai d'intercanvi"
 #: data/resources/ui/dialogs/settings_dialog.ui:128 data/resources/ui/dialogs/settings_dialog.ui:220
 #: src/ui/pages/applications/mod.rs:461 src/ui/pages/processes/mod.rs:568
 msgid "Drive Read"
-msgstr ""
+msgstr "Lectura de la unitat"
 
 #: data/resources/ui/dialogs/app_dialog.ui:109 data/resources/ui/dialogs/process_dialog.ui:87
 #: data/resources/ui/dialogs/settings_dialog.ui:133 data/resources/ui/dialogs/settings_dialog.ui:225
 #: src/ui/pages/applications/mod.rs:475 src/ui/pages/processes/mod.rs:583
 msgid "Drive Read Total"
-msgstr ""
+msgstr "Lectura total de la unitat"
 
 #: data/resources/ui/dialogs/app_dialog.ui:118 data/resources/ui/dialogs/process_dialog.ui:96
 #: data/resources/ui/dialogs/settings_dialog.ui:138 data/resources/ui/dialogs/settings_dialog.ui:230
 #: src/ui/pages/applications/mod.rs:489 src/ui/pages/processes/mod.rs:598
 msgid "Drive Write"
-msgstr ""
+msgstr "Escriptura de la unitat"
 
 #: data/resources/ui/dialogs/app_dialog.ui:127 data/resources/ui/dialogs/process_dialog.ui:105
 #: data/resources/ui/dialogs/settings_dialog.ui:143 data/resources/ui/dialogs/settings_dialog.ui:235
 #: src/ui/pages/applications/mod.rs:503 src/ui/pages/processes/mod.rs:613
 msgid "Drive Write Total"
-msgstr ""
+msgstr "Escriptura total de la unitat"
 
 #: data/resources/ui/dialogs/app_dialog.ui:149 data/resources/ui/dialogs/process_dialog.ui:127
 #: data/resources/ui/dialogs/settings_dialog.ui:153 data/resources/ui/dialogs/settings_dialog.ui:245
@@ -189,7 +187,7 @@ msgstr "Descodificador de vídeo"
 #: data/resources/ui/dialogs/app_dialog.ui:174 data/resources/ui/dialogs/process_dialog.ui:179
 #: data/resources/ui/pages/battery.ui:33 data/resources/ui/pages/cpu.ui:83
 #: data/resources/ui/pages/drive.ui:54 data/resources/ui/pages/gpu.ui:74
-#: data/resources/ui/pages/memory.ui:42 data/resources/ui/pages/network.ui:51
+#: data/resources/ui/pages/memory.ui:60 data/resources/ui/pages/network.ui:51
 #: data/resources/ui/pages/npu.ui:77
 msgid "Properties"
 msgstr "Propietats"
@@ -433,7 +431,7 @@ msgid "Processes"
 msgstr "Processos"
 
 #: data/resources/ui/dialogs/settings_dialog.ui:186 data/resources/ui/pages/cpu.ui:22
-#: data/resources/ui/pages/processes.ui:56
+#: data/resources/ui/pages/memory.ui:31 data/resources/ui/pages/processes.ui:56
 msgid "Options"
 msgstr "Opcions"
 
@@ -472,7 +470,7 @@ msgstr "Les interfícies de xarxa virtuals són, per exemple, ponts o túnels VP
 #: data/resources/ui/pages/applications.ui:6 data/resources/ui/pages/applications.ui:26
 #: src/ui/pages/applications/mod.rs:1014
 msgid "Kill App"
-msgstr "Mata l'aplicació"
+msgstr "Força l'aturada de l'aplicació"
 
 #: data/resources/ui/pages/applications.ui:10 data/resources/ui/pages/applications.ui:30
 #: src/ui/pages/applications/mod.rs:1013
@@ -570,7 +568,7 @@ msgstr "Total de lectura"
 msgid "Total Written"
 msgstr "Total d'escriptura"
 
-#: data/resources/ui/pages/drive.ui:57 data/resources/ui/pages/memory.ui:72
+#: data/resources/ui/pages/drive.ui:57 data/resources/ui/pages/memory.ui:90
 msgid "Type"
 msgstr "Tipus"
 
@@ -580,11 +578,11 @@ msgstr "Capacitat"
 
 #: data/resources/ui/pages/drive.ui:84
 msgid "Writable"
-msgstr ""
+msgstr "Escriptura"
 
 #: data/resources/ui/pages/drive.ui:93
 msgid "Removable"
-msgstr ""
+msgstr "Eliminable"
 
 #. Translators: "Link" refers to something like "PCIe 4.0 ×16"
 #: data/resources/ui/pages/drive.ui:102 data/resources/ui/pages/gpu.ui:113
@@ -601,6 +599,7 @@ msgid "Video Memory Frequency"
 msgstr "Freqüència de la memòria de vídeo"
 
 #: data/resources/ui/pages/gpu.ui:55 data/resources/ui/pages/npu.ui:58 src/ui/pages/battery.rs:220
+#: src/ui/pages/battery.rs:279
 msgid "Power Usage"
 msgstr "Ús d'energia"
 
@@ -611,11 +610,11 @@ msgstr "Ranura PCI"
 #: data/resources/ui/pages/gpu.ui:99 data/resources/ui/pages/network.ui:67
 #: data/resources/ui/pages/npu.ui:102
 msgid "Driver Used"
-msgstr ""
+msgstr "Controlador utilitzat"
 
 #: data/resources/ui/pages/gpu.ui:108 data/resources/ui/pages/npu.ui:111
 msgid "Max Power Cap"
-msgstr ""
+msgstr "Limit màxim d'energia"
 
 #: data/resources/ui/pages/memory.ui:9
 msgid "You need to authenticate to see memory properties"
@@ -625,19 +624,27 @@ msgstr "Heu d'autenticar-vos per a veure les propietats de memòria"
 msgid "Authenticate"
 msgstr "Autentica"
 
-#: data/resources/ui/pages/memory.ui:45
+#: data/resources/ui/pages/memory.ui:35
+msgid "Show Swap Devices"
+msgstr "Mostra els dispositius d'intercanvi"
+
+#: data/resources/ui/pages/memory.ui:54
+msgid "Swap Devices"
+msgstr "Dispositius d'intercanvi"
+
+#: data/resources/ui/pages/memory.ui:63
 msgid "Slots Used"
 msgstr "Ranures usades"
 
-#: data/resources/ui/pages/memory.ui:54
+#: data/resources/ui/pages/memory.ui:72
 msgid "Speed"
 msgstr "Velocitat"
 
-#: data/resources/ui/pages/memory.ui:63
-msgid "Form Factor"
-msgstr ""
-
 #: data/resources/ui/pages/memory.ui:81
+msgid "Form Factor"
+msgstr "Tipus de dispositiu"
+
+#: data/resources/ui/pages/memory.ui:99
 msgid "Type Detail"
 msgstr "Detall de tipus"
 
@@ -680,7 +687,7 @@ msgstr "Freqüència de la memòria"
 #: data/resources/ui/pages/processes.ui:6 data/resources/ui/pages/processes.ui:42
 #: src/ui/pages/processes/mod.rs:1334
 msgid "Kill Process"
-msgstr "Mata el procés"
+msgstr "Força l'aturada del procés"
 
 #: data/resources/ui/pages/processes.ui:10 data/resources/ui/pages/processes.ui:46
 #: src/ui/pages/processes/mod.rs:1333
@@ -694,7 +701,7 @@ msgstr "Continua el procés"
 
 #: data/resources/ui/pages/processes.ui:22 data/resources/ui/pages/processes.ui:74
 msgid "Kill Processes"
-msgstr "Mata els processos"
+msgstr "Força l'aturada dels processos"
 
 #: data/resources/ui/pages/processes.ui:26 data/resources/ui/pages/processes.ui:78
 msgid "Halt Processes"
@@ -760,7 +767,7 @@ msgstr "Finalitza l'aplicació/procés"
 #: data/resources/ui/shortcuts.ui:50
 msgctxt "shortcut window"
 msgid "Kill App/Process"
-msgstr "Mata l'aplicació/procés"
+msgstr "Força l'aturada de l'aplicació/procés"
 
 #: data/resources/ui/shortcuts.ui:56
 msgctxt "shortcut window"
@@ -812,7 +819,7 @@ msgstr "Commuta el camp de cerca"
 msgid "translator-credits"
 msgstr "Victor Dargallo <victordargallo@disroot.org>"
 
-#: src/devices/app.rs:247
+#: src/devices/app.rs:256
 msgid "System Processes"
 msgstr "Processos del sistema"
 
@@ -881,9 +888,9 @@ msgstr "Manganès alcalí recarregable"
 #: src/ui/pages/cpu.rs:287 src/ui/pages/cpu.rs:293 src/ui/pages/cpu.rs:299 src/ui/pages/cpu.rs:303
 #: src/ui/pages/cpu.rs:306 src/ui/pages/cpu.rs:344 src/ui/pages/drive.rs:375 src/ui/pages/gpu.rs:250
 #: src/ui/pages/gpu.rs:257 src/ui/pages/gpu.rs:318 src/ui/pages/gpu.rs:321 src/ui/pages/gpu.rs:332
-#: src/ui/pages/gpu.rs:346 src/ui/pages/memory.rs:227 src/ui/pages/memory.rs:228 src/ui/pages/memory.rs:232
-#: src/ui/pages/memory.rs:233 src/ui/pages/memory.rs:237 src/ui/pages/memory.rs:238
-#: src/ui/pages/memory.rs:266 src/ui/pages/network.rs:253 src/ui/pages/network.rs:260
+#: src/ui/pages/gpu.rs:346 src/ui/pages/memory.rs:289 src/ui/pages/memory.rs:290 src/ui/pages/memory.rs:294
+#: src/ui/pages/memory.rs:295 src/ui/pages/memory.rs:299 src/ui/pages/memory.rs:300
+#: src/ui/pages/memory.rs:328 src/ui/pages/network.rs:253 src/ui/pages/network.rs:260
 #: src/ui/pages/network.rs:267 src/ui/pages/network.rs:273 src/ui/pages/network.rs:276
 #: src/ui/pages/network.rs:286 src/ui/pages/network.rs:295 src/ui/pages/network.rs:304
 #: src/ui/pages/network.rs:383 src/ui/pages/network.rs:397 src/ui/pages/processes/mod.rs:574
@@ -922,11 +929,11 @@ msgstr "Unitat de disc dur"
 
 #: src/devices/drive.rs:133
 msgid "Loop Device"
-msgstr ""
+msgstr "Dispositiu loop"
 
 #: src/devices/drive.rs:134
 msgid "Mapped Device"
-msgstr ""
+msgstr "Dispositiu assignat"
 
 #: src/devices/drive.rs:135
 msgid "NVMe Drive"
@@ -1096,93 +1103,109 @@ msgstr "Aplicació"
 
 #: src/ui/pages/applications/mod.rs:990 src/ui/pages/processes/mod.rs:1281
 msgid "End {}?"
-msgstr ""
+msgstr "Voleu finalitzar {}?"
 
 #: src/ui/pages/applications/mod.rs:991 src/ui/pages/processes/mod.rs:1282
 msgid "Halt {}?"
-msgstr ""
+msgstr "Voleu aturar {}?"
 
 #: src/ui/pages/applications/mod.rs:992 src/ui/pages/processes/mod.rs:1283
 msgid "Kill {}?"
-msgstr ""
+msgstr "Voleu forçar l'aturada de {}?"
 
 #: src/ui/pages/applications/mod.rs:993 src/ui/pages/processes/mod.rs:1284
 msgid "Continue {}?"
-msgstr ""
+msgstr "Voleu continuar {}?"
 
 #: src/ui/pages/applications/mod.rs:999 src/ui/pages/processes/mod.rs:1319
 msgid "Unsaved work might be lost"
-msgstr ""
+msgstr "És possible que es perdi el treball sense desar"
 
 #: src/ui/pages/applications/mod.rs:1001
 msgid ""
 "Halting an app can come with serious risks such as losing data and security implications. Use with "
 "caution."
 msgstr ""
+"Aturar una aplicació pot comportar riscos greus, com ara la pèrdua de dades i implicacions per a la "
+"seguretat. Utilitzeu-ho amb precaució."
 
 #: src/ui/pages/applications/mod.rs:1004
 msgid ""
 "Killing an app can come with serious risks such as losing data and security implications. Use with "
 "caution."
 msgstr ""
+"Forçar el tancament d'una aplicació pot comportar riscos greus, com ara la pèrdua de dades i problemes "
+"de seguretat. Utilitzeu-ho amb precaució."
 
-#: src/ui/pages/battery.rs:213
+#: src/ui/pages/battery.rs:213 src/ui/pages/battery.rs:259
 msgid "Battery Charge"
-msgstr ""
+msgstr "Càrrega de la bateria"
 
 #: src/ui/pages/cpu.rs:245 src/ui/pages/gpu.rs:217
 msgid "Total Usage"
-msgstr ""
+msgstr "Ús total"
 
-#: src/ui/pages/cpu.rs:274 src/ui/pages/gpu.rs:244
+#: src/ui/pages/cpu.rs:274 src/ui/pages/cpu.rs:440 src/ui/pages/gpu.rs:244
 msgid "Temperature"
-msgstr ""
+msgstr "Temperatura"
 
 #: src/ui/pages/drive.rs:128
 msgid "Drive"
-msgstr ""
+msgstr "Unitat"
 
 #: src/ui/pages/drive.rs:238
 msgid "Drive Activity"
-msgstr ""
+msgstr "Activitat de la unitat"
 
-#: src/ui/pages/drive.rs:245
+#: src/ui/pages/drive.rs:245 src/ui/pages/drive.rs:379
 msgid "Read Speed"
-msgstr ""
+msgstr "Velocitat de lectura"
 
-#: src/ui/pages/drive.rs:249
+#: src/ui/pages/drive.rs:249 src/ui/pages/drive.rs:380
 msgid "Write Speed"
-msgstr ""
+msgstr "Velocitat d'escriptura"
 
 #: src/ui/pages/gpu.rs:225
 msgid "Video Encoder/Decoder Usage"
-msgstr ""
+msgstr "Ús del codificador/descodificador de vídeo"
 
 #: src/ui/pages/gpu.rs:231
 msgid "Video Encoder Usage"
-msgstr ""
+msgstr "Ús del codificador de vídeo"
 
 #: src/ui/pages/gpu.rs:236
 msgid "Video Decoder Usage"
-msgstr ""
+msgstr "Ús del descodificador de vídeo"
 
 #: src/ui/pages/gpu.rs:241
 msgid "Video Memory Usage"
-msgstr ""
+msgstr "Ús de la memòria de vídeo"
 
-#: src/ui/pages/memory.rs:262
+#: src/ui/pages/memory.rs:324
 msgid "{} of {}"
 msgstr "{} de {}"
 
-#: src/ui/pages/memory.rs:265
+#: src/ui/pages/memory.rs:327
 msgid "{} MT/s"
 msgstr "{} MT/s"
 
-#: src/ui/pages/network.rs:242
+#: src/ui/pages/memory.rs:418
+msgid "Memory Usage"
+msgstr "Ús de la memòria"
+
+#: src/ui/pages/memory.rs:484
+msgid "{} · {} · Priority: {}"
+msgstr "{} · {} · Prioritat: {}"
+
+#: src/ui/pages/memory.rs:505
+msgid "Swap Usage"
+msgstr "Ús de l'intercanvi"
+
+#: src/ui/pages/network.rs:242 src/ui/pages/network.rs:407
 msgid "Receiving"
 msgstr "Recepció"
 
-#: src/ui/pages/network.rs:246
+#: src/ui/pages/network.rs:246 src/ui/pages/network.rs:408
 msgid "Sending"
 msgstr "Enviament"
 
@@ -1209,20 +1232,24 @@ msgstr[1] "Voleu aturar {} processos?"
 #: src/ui/pages/processes/mod.rs:1303 src/ui/pages/processes/mod.rs:1309
 msgid "Kill process?"
 msgid_plural "Kill {} processes?"
-msgstr[0] "Voleu matar el procés?"
-msgstr[1] "Voleu matar {} processos?"
+msgstr[0] "Voleu forçar l'aturada del procés?"
+msgstr[1] "Voleu forçar l'aturada de {} processos?"
 
 #: src/ui/pages/processes/mod.rs:1321
 msgid ""
 "Halting a process can come with serious risks such as losing data and security implications. Use with "
 "caution."
 msgstr ""
+"Aturar un procés pot comportar riscos greus, com ara la pèrdua de dades i implicacions per a la "
+"seguretat. Utilitzeu-ho amb precaució."
 
 #: src/ui/pages/processes/mod.rs:1324
 msgid ""
 "Killing a process can come with serious risks such as losing data and security implications. Use with "
 "caution."
 msgstr ""
+"Forçar l'aturada d'un procés pot comportar riscos greus, com ara la pèrdua de dades i implicacions per a "
+"la seguretat. Utilitzeu-ho amb precaució."
 
 #: src/ui/window.rs:471
 msgid "GPU {}"
@@ -1254,7 +1281,7 @@ msgstr "S'ha aturat correctament {}"
 
 #: src/ui/window.rs:1285
 msgid "Successfully killed {}"
-msgstr "S'ha matat correctament {}"
+msgstr "S'ha forçat l'aturada correctament  de {}"
 
 #: src/ui/window.rs:1286
 msgid "Successfully continued {}"
@@ -1275,8 +1302,8 @@ msgstr[1] "S'ha aturat correctament {} processos"
 #: src/ui/window.rs:1305
 msgid "Successfully killed the process"
 msgid_plural "Successfully killed {} processes"
-msgstr[0] "S'ha matat correctament el procés"
-msgstr[1] "S'ha matat correctament {} processos"
+msgstr[0] "S'ha forçat correctament l'aturada del procés"
+msgstr[1] "S'ha forçat correctament l'aturada de {} processos"
 
 #: src/ui/window.rs:1311
 msgid "Successfully continued the process"
@@ -1299,8 +1326,8 @@ msgstr[1] "S'ha produït un problema en aturar {} processos"
 #: src/ui/window.rs:1334
 msgid "There was a problem killing a process"
 msgid_plural "There were problems killing {} processes"
-msgstr[0] "S'ha produït un problema en matar un procés"
-msgstr[1] "S'ha produït un problema en matar {} processos"
+msgstr[0] "S'ha produït un problema en forçar l'aturada d'un procés"
+msgstr[1] "S'ha produït un problema en forçar l'aturada de {} processos"
 
 #: src/ui/window.rs:1340
 msgid "There was a problem continuing a process"
@@ -1318,7 +1345,7 @@ msgstr "S'ha produït un problema en aturar {}"
 
 #: src/ui/window.rs:1352
 msgid "There was a problem killing {}"
-msgstr "S'ha produït un problema en matar {}"
+msgstr "S'ha produït un problema en forçar l'aturada de {}"
 
 #: src/ui/window.rs:1353
 msgid "There was a problem continuing {}"
