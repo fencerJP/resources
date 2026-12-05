@@ -49,6 +49,10 @@ pub struct GpuData {
     pub total_vram: Option<u64>,
     pub used_vram: Option<u64>,
 
+    pub total_gtt: Option<u64>,
+    pub used_gtt: Option<u64>,
+    pub is_apu: bool,
+
     pub clock_speed: Option<f64>,
     pub vram_speed: Option<f64>,
 
@@ -78,6 +82,10 @@ impl GpuData {
         let total_vram = gpu.total_vram().ok();
         let used_vram = gpu.used_vram().ok();
 
+        let total_gtt = gpu.total_gtt().ok();
+        let used_gtt = gpu.used_gtt().ok();
+        let is_apu = gpu.is_apu();
+
         let clock_speed = gpu.core_frequency().ok();
         let vram_speed = gpu.vram_frequency().ok();
 
@@ -98,6 +106,9 @@ impl GpuData {
             decode_fraction,
             total_vram,
             used_vram,
+            total_gtt,
+            used_gtt,
+            is_apu,
             clock_speed,
             vram_speed,
             temperature,
@@ -167,6 +178,21 @@ pub trait GpuImpl {
 
     fn drm_total_vram(&self) -> Result<isize> {
         read_parsed(self.sysfs_path().join("device/mem_info_vram_total"))
+    }
+
+    fn used_gtt(&self) -> Result<u64> {
+        read_parsed::<isize>(self.sysfs_path().join("device/mem_info_gtt_used"))
+            .map(|usage| usage as u64)
+    }
+
+    fn total_gtt(&self) -> Result<u64> {
+        read_parsed::<isize>(self.sysfs_path().join("device/mem_info_gtt_total"))
+            .map(|usage| usage as u64)
+    }
+
+    fn is_apu(&self) -> bool {
+        self.driver() == "amdgpu"
+            && !self.sysfs_path().join("device/mem_info_vram_vendor").exists()
     }
 
     fn hwmon_path(&self) -> Result<&Path> {

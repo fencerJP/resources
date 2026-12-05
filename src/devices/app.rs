@@ -787,6 +787,30 @@ impl AppsContext {
             .sum()
     }
 
+    pub fn dedicated_vram_usage(&self, gpu_identifier: GpuIdentifier) -> u64 {
+        self.processes_iter()
+            .filter_map(|process| {
+                process
+                    .data
+                    .gpu_usage_stats
+                    .get(&gpu_identifier)
+                    .map(process_data::gpu_usage::GpuUsageStats::vram_bytes)
+            })
+            .sum()
+    }
+
+    pub fn gtt_usage(&self, gpu_identifier: GpuIdentifier) -> u64 {
+        self.processes_iter()
+            .filter_map(|process| {
+                process
+                    .data
+                    .gpu_usage_stats
+                    .get(&gpu_identifier)
+                    .map(process_data::gpu_usage::GpuUsageStats::gtt_bytes)
+            })
+            .sum()
+    }
+
     fn app_associated_with_process(&self, process: &Process) -> AppAssociation {
         if let Some(assoc) = self.try_steam_appid_match(process) {
             return assoc;
@@ -1017,7 +1041,7 @@ impl AppsContext {
                 .for_each(|(pci_slot, stats)| {
                     trace!("Manually adjusting GPU stats of {} for {pci_slot} due to combined media engine", process_data.pid);
 
-                    if let GpuUsageStats::AmdgpuStats { gfx_ns: _, enc_ns, dec_ns, mem_bytes: _ } = stats {
+                    if let GpuUsageStats::AmdgpuStats { enc_ns, dec_ns, .. } = stats {
                         *enc_ns = u64::max(*enc_ns, *dec_ns);
                         *dec_ns = u64::max(*enc_ns, *dec_ns);
                     }

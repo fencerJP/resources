@@ -7,6 +7,7 @@ use log::{debug, trace};
 use nutype::nutype;
 use serde::{Deserialize, Serialize};
 
+use crate::ai_introspect::{self, AiProcessInfo};
 use crate::cgroup;
 use crate::fdinfo::{self, Fdinfo};
 use crate::gpu_usage::{GpuIdentifier, GpuUsageStats};
@@ -134,6 +135,8 @@ pub struct ProcessData {
     pub npu_usage_stats: BTreeMap<PciSlot, NpuUsageStats>,
     pub appimage_path: Option<String>,
     pub steam_appid: Option<u32>,
+    #[serde(default)]
+    pub ai_info: Option<AiProcessInfo>,
 }
 
 impl ProcessData {
@@ -277,7 +280,7 @@ impl ProcessData {
                 .unwrap_or_default();
 
         trace!("Collecting NVIDIA statistics for {pid}…");
-        let mut gpu_usage_stats = fdinfo::other_gpu_usage_stats(&fdinfos, non_gpu_fdinfos);
+        let mut gpu_usage_stats = fdinfo::other_gpu_usage_stats(pid, &fdinfos, non_gpu_fdinfos);
         gpu_usage_stats.extend(nvidia_stats.gpu_usage_stats_all(pid));
 
         // Collect NPU usage statistics from fdinfo file descriptors
@@ -362,6 +365,14 @@ impl ProcessData {
             }
         }
 
+        let ai_info = ai_introspect::inspect_process_ai(
+            pid,
+            &comm,
+            &commandline,
+            &gpu_usage_stats,
+            !npu_usage_stats.is_empty(),
+        );
+
         let timestamp = unix_as_millis();
 
         trace!("Process {pid} done");
@@ -393,6 +404,7 @@ impl ProcessData {
             npu_usage_stats,
             appimage_path,
             steam_appid,
+            ai_info,
         })
     }
 }

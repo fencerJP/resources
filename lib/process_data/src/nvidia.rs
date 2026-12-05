@@ -91,12 +91,20 @@ impl NvidiaSnapshot {
             .map(|stats| (stats.sm_util, stats.enc_util, stats.dec_util))
             .reduce(|acc, curr| (acc.0 + curr.0, acc.1 + curr.1, acc.2 + curr.2));
 
-        let this_process_mem_stats: u64 = self
+        let matching_infos: Vec<_> = self
             .process_infos
             .get(&pci_slot)
             .context("couldn't find GPU with this PCI slot")?
             .iter()
             .filter(|process| process.pid == pid as u32)
+            .collect();
+
+        if this_process_stats.is_none() && matching_infos.is_empty() {
+            anyhow::bail!("process {pid} is not using NVIDIA GPU {pci_slot}");
+        }
+
+        let this_process_mem_stats: u64 = matching_infos
+            .into_iter()
             .map(|stats| match stats.used_gpu_memory {
                 UsedGpuMemory::Unavailable => 0,
                 UsedGpuMemory::Used(bytes) => bytes,
