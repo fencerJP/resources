@@ -184,6 +184,16 @@
                             </style>
                             <property name="subtitle-selectable">true</property>
                             <property name="title" translatable="yes">Process ID</property>
+                            <child type="suffix">
+                              <object class="GtkButton" id="pid_copy_button">
+                                <property name="icon-name">edit-copy-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Copy Process ID</property>
+                                <property name="valign">center</property>
+                                <style>
+                                  <class name="flat"/>
+                                </style>
+                              </object>
+                            </child>
                           </object>
                         </child>
                         <child>
@@ -202,6 +212,16 @@
                             </style>
                             <property name="subtitle-selectable">true</property>
                             <property name="title" translatable="yes">Commandline</property>
+                            <child type="suffix">
+                              <object class="GtkButton" id="commandline_copy_button">
+                                <property name="icon-name">edit-copy-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Copy Commandline</property>
+                                <property name="valign">center</property>
+                                <style>
+                                  <class name="flat"/>
+                                </style>
+                              </object>
+                            </child>
                           </object>
                         </child>
                         <child>

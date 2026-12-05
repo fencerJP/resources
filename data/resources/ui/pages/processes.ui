@@ -35,6 +35,12 @@
   <menu id="process_context_menu">
     <section>
       <item>
+        <attribute name="label" translatable="yes">Copy Process ID</attribute>
+        <attribute name="action">processes.copy-pid</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
         <attribute name="label" translatable="yes">End Process</attribute>
         <attribute name="action">processes.end-process</attribute>
       </item>
@@ -65,6 +71,12 @@
     </section>
   </menu>
   <menu id="process_context_menu_multiple">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">Copy Process IDs</attribute>
+        <attribute name="action">processes.copy-pids</attribute>
+      </item>
+    </section>
     <section>
       <item>
         <attribute name="label" translatable="yes">End Processes</attribute>
