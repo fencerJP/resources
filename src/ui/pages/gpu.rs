@@ -1,6 +1,7 @@
 use crate::config::DEVLOPMENT_BUILD;
-use crate::devices::gpu::{Gpu, GpuData};
+use crate::devices::gpu::{Gpu, GpuData, PowerState};
 use crate::ui::gpu_npu_usage_string;
+use crate::ui::widgets::stack_sidebar_item::UsageLabels;
 use crate::ui::widgets::value_row::{ResFrequencyRow, ResPowerRow, ResTextRow};
 use crate::utils::i18n::i18n;
 use crate::utils::units::convert_fraction;
@@ -294,7 +295,10 @@ impl ResGPU {
             power_cap_max,
             link,
             nvidia: _,
+            power_state,
         } = gpu_data;
+
+        let power_state = power_state.unwrap_or_default();
 
         imp.gpu_usage.add_fraction_point(*usage_fraction);
 
@@ -343,6 +347,13 @@ impl ResGPU {
 
         imp.power_usage.set_watts_with_cap(*power_usage, *power_cap);
 
+        if power_state != PowerState::Unknown
+            && let Some(subtitle) = imp.power_usage.subtitle()
+        {
+            imp.power_usage
+                .set_subtitle(&format!("{subtitle} ({power_state})"));
+        }
+
         imp.gpu_clockspeed.set_hertz(*clock_speed);
 
         imp.vram_clockspeed.set_hertz(*vram_speed);
@@ -354,11 +365,17 @@ impl ResGPU {
 
         self.set_property("usage", usage_fraction.unwrap_or(0.0));
 
-        self.set_tab_usage_labels(gpu_npu_usage_string(
-            *usage_fraction,
-            *used_vram,
-            *total_vram,
-            *temperature,
-        ));
+        if power_state == PowerState::Suspended {
+            self.set_tab_usage_labels(UsageLabels::single_without_icon(
+                power_state.to_string(),
+            ));
+        } else {
+            self.set_tab_usage_labels(gpu_npu_usage_string(
+                *usage_fraction,
+                *used_vram,
+                *total_vram,
+                *temperature,
+            ));
+        }
     }
 }

@@ -27,7 +27,7 @@ static NVML: LazyLock<Result<Nvml, NvmlError>> = LazyLock::new(|| {
 
 use crate::{devices::pci::Device, utils::IS_FLATPAK};
 
-use super::GpuImpl;
+use super::{GpuImpl, PowerState};
 
 #[derive(Debug, Default, Clone)]
 
@@ -207,5 +207,9 @@ impl GpuImpl for NvidiaGpu {
             })
             .map(|constraints| (f64::from(constraints.max_limit)) / 1000.0)
             .or_else(|_| self.hwmon_power_cap_max())
+    }
+
+    fn power_state(&self) -> Result<PowerState> {
+        self.drm_runtime_status()
     }
 }

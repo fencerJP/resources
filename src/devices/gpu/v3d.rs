@@ -3,9 +3,9 @@ use process_data::gpu_usage::GpuIdentifier;
 
 use std::path::{Path, PathBuf};
 
-use crate::{devices::pci::Device, utils::read_parsed};
+use crate::devices::pci::Device;
 
-use super::GpuImpl;
+use super::{GpuImpl, PowerState};
 
 #[derive(Debug, Clone, Default)]
 
@@ -93,7 +93,7 @@ impl GpuImpl for V3dGpu {
     }
 
     fn core_frequency(&self) -> Result<f64> {
-        read_parsed::<f64>(self.sysfs_path().join("gt_cur_freq_mhz")).map(|freq| freq * 1_000_000.0)
+        self.hwmon_core_frequency()
     }
 
     fn vram_frequency(&self) -> Result<f64> {
@@ -106,5 +106,9 @@ impl GpuImpl for V3dGpu {
 
     fn power_cap_max(&self) -> Result<f64> {
         self.hwmon_power_cap_max()
+    }
+
+    fn power_state(&self) -> Result<PowerState> {
+        Ok(PowerState::Active)
     }
 }

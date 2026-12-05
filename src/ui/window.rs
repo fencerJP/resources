@@ -15,7 +15,7 @@ use crate::devices::app::AppsContext;
 use crate::devices::battery::{Battery, BatteryData};
 use crate::devices::cpu::{self, CpuData};
 use crate::devices::drive::{Drive, DriveData};
-use crate::devices::gpu::{Gpu, GpuData};
+use crate::devices::gpu::{Gpu, GpuData, PowerState};
 use crate::devices::memory::MemoryData;
 use crate::devices::network::{NetworkData, NetworkInterface};
 use crate::devices::npu::{Npu, NpuData};
@@ -552,7 +552,7 @@ impl MainWindow {
 
         let mut gpu_data = Vec::with_capacity(gpus.len());
         for gpu in gpus {
-            let data = GpuData::new(gpu);
+            let data = GpuData::new(gpu, false);
 
             gpu_data.push(data);
         }
@@ -681,7 +681,8 @@ impl MainWindow {
         for ((_, page), mut gpu_data) in gpu_pages.values().zip(gpu_data) {
             let page = page.content().and_downcast::<ResGPU>().unwrap();
 
-            if !gpu_data.nvidia {
+            if !gpu_data.nvidia && gpu_data.power_state.unwrap_or_default() != PowerState::Suspended
+            {
                 // for non-NVIDIA GPUs, we prefer getting the fractions from the processes because they represent the
                 // average usage during now and the last refresh, while gpu_busy_percent is a snapshot of the current
                 // usage, which might not be what we want

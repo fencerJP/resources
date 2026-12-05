@@ -12,7 +12,7 @@ use std::{
 
 use crate::{devices::pci::Device, utils::read_parsed};
 
-use super::GpuImpl;
+use super::{GpuImpl, PowerState};
 
 pub const DRIVER_NAMES: &[&str] = &["i915", "xe"];
 
@@ -324,6 +324,10 @@ impl GpuImpl for IntelGpu {
             }),
             _ => self.hwmon_power_cap_max(),
         }
+    }
+
+    fn power_state(&self) -> Result<PowerState> {
+        self.drm_runtime_status()
     }
 }
 
