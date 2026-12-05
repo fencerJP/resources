@@ -1,6 +1,6 @@
 use anyhow::{Context, Result, bail};
 use config::LIBEXECDIR;
-use log::{debug, error, info, trace};
+use log::{debug, error, info, trace, warn};
 use process_data::{
     Niceness, ProcessData,
     gpu_usage::{GpuIdentifier, GpuUsageStats},
@@ -24,6 +24,7 @@ use gtk::{
 
 use crate::{
     config,
+    gui::ARGS,
     utils::{
         FLATPAK_APP_PATH, FLATPAK_RUNTIME_PATH, FLATPAK_SPAWN, FiniteOr, IS_FLATPAK,
         LD_LINUX_RELATIVE, MULTIARCH_DIR, NUM_CPUS, TICK_RATE, boot_time,
@@ -53,6 +54,11 @@ static COMPANION_PROCESS: LazyLock<Mutex<Option<(ChildStdin, ChildStdout)>>> = L
         MemoryMetric::ApproximatePss => additional_args.extend(&["--pss", "approximate"]),
         MemoryMetric::Pss => additional_args.extend(&["--pss", "exact"]),
         _ => {}
+    }
+
+    if ARGS.disable_fdinfo_caching {
+        warn!("fdinfo caching is disabled, resources-processes may consume more CPU time");
+        additional_args.push("-f");
     }
 
     let child = if *IS_FLATPAK {
@@ -646,7 +652,7 @@ impl Process {
         self.data
             .gpu_usage_stats
             .values()
-            .map(|stats| stats.mem().unwrap_or_default())
+            .map(|stats| stats.mem_bytes().unwrap_or_default())
             .sum()
     }
 
@@ -670,7 +676,7 @@ impl Process {
         self.data
             .npu_usage_stats
             .values()
-            .map(|stats| stats.mem().unwrap_or_default())
+            .map(|stats| stats.mem_bytes().unwrap_or_default())
             .sum()
     }
 

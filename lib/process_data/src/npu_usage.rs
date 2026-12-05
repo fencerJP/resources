@@ -17,8 +17,9 @@ impl NpuUsageStats {
         }
     }
 
+    /// Memory usage in bytes, or `None` if unavailable
     #[must_use]
-    pub fn mem(&self) -> Option<u64> {
+    pub fn mem_bytes(&self) -> Option<u64> {
         match self {
             Self::AmdxdnaStats { mem_bytes, .. } => Some(*mem_bytes),
         }

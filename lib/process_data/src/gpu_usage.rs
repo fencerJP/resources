@@ -159,8 +159,9 @@ impl GpuUsageStats {
         }
     }
 
+    /// Memory usage in bytes, or `None` if unavailable
     #[must_use]
-    pub fn mem(&self) -> Option<u64> {
+    pub fn mem_bytes(&self) -> Option<u64> {
         match self {
             Self::AmdgpuStats { mem_bytes, .. }
             | Self::NvidiaStats { mem_bytes, .. }

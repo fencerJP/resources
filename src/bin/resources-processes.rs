@@ -25,6 +25,10 @@ struct Args {
     /// How/If to read PSS memory statistics
     #[arg(value_enum, short, long, default_value_t = PssMode::Disabled)]
     pss: PssMode,
+
+    /// Disable fdinfo caching
+    #[arg(short = 'f', long, default_value_t = false)]
+    disable_fdinfo_caching: bool,
 }
 
 fn main() -> Result<()> {
@@ -44,6 +48,7 @@ fn main() -> Result<()> {
         output(
             args.ron,
             args.pss,
+            args.disable_fdinfo_caching,
             &mut non_gpu_fdinfos,
             &mut non_npu_fdinfos,
             &mut symlink_cache,
@@ -62,6 +67,7 @@ fn main() -> Result<()> {
         output(
             args.ron,
             args.pss,
+            args.disable_fdinfo_caching,
             &mut non_gpu_fdinfos,
             &mut non_npu_fdinfos,
             &mut symlink_cache,
@@ -72,10 +78,20 @@ fn main() -> Result<()> {
 fn output(
     ron: bool,
     pss: PssMode,
+    disable_fdinfo_caching: bool,
     non_gpu_fdinfos: &mut HashSet<(libc::pid_t, usize)>,
     non_npu_fdinfos: &mut HashSet<(libc::pid_t, usize)>,
     symlink_cache: &mut HashMap<(libc::pid_t, usize), PathBuf>,
 ) -> Result<()> {
+    if disable_fdinfo_caching {
+        // Don't retain fdinfo/symlink caches between scans, so all fdinfos
+        // are re-read on every scan (equivalent to the process-data-refactor
+        // branch's ProcessDataCache::new_no_fdinfo_cache()).
+        non_gpu_fdinfos.clear();
+        non_npu_fdinfos.clear();
+        symlink_cache.clear();
+    }
+
     let start = Instant::now();
 
     trace!("Gathering process data…");

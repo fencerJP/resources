@@ -772,7 +772,7 @@ impl AppsContext {
                     .npu_usage_stats
                     .get(&pci_slot)
                     .or_else(|| process.data.npu_usage_stats.get(&PciSlot::default()))
-                    .and_then(process_data::npu_usage::NpuUsageStats::mem)
+                    .and_then(process_data::npu_usage::NpuUsageStats::mem_bytes)
             })
             .sum()
     }
@@ -784,7 +784,7 @@ impl AppsContext {
                     .data
                     .gpu_usage_stats
                     .get(&gpu_identifier)
-                    .and_then(process_data::gpu_usage::GpuUsageStats::mem)
+                    .and_then(process_data::gpu_usage::GpuUsageStats::mem_bytes)
             })
             .sum()
     }
