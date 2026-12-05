@@ -50,6 +50,7 @@ macro_rules! add_column {
         $(xalign: $xalign:expr,)?
         sorter: $sorter:ident,
         convert: $convert:expr,
+        $(dim: $dim:expr,)?
         settings_show: $settings_show:ident,
         settings_connect: $settings_connect:ident $(,)?
     ) => {{
@@ -77,7 +78,7 @@ macro_rules! add_column {
 
                 item.set_child(Some(&row));
 
-                add_column!(@bind item, $entry_type, $property, $value_type, row, $convert);
+                add_column!(@bind item, $entry_type, $property, $value_type, row, $convert $(, dim: $dim)?);
             }
         ));
 
@@ -98,6 +99,29 @@ macro_rules! add_column {
         ));
 
         col
+    }};
+
+    // With convert closure and dimming of zero values or N/A
+    (@bind $item:expr, $entry_type:ty, $property:ident, $value_type:ty, $row:expr, $convert:expr, dim: $dim:expr) => {{
+        $item
+            .property_expression("item")
+            .chain_property::<$entry_type>(stringify!($property))
+            .chain_closure::<String>(closure!(|_: Option<Object>, val: $value_type| {
+                ($convert)(val)
+            }))
+            .bind(&$row, "text", Widget::NONE);
+
+        $item
+            .property_expression("item")
+            .chain_property::<$entry_type>(stringify!($property))
+            .chain_closure::<Vec<String>>(closure!(|_: Option<Object>, val: $value_type| {
+                if ($dim)(val) {
+                    vec![String::from("dim-label")]
+                } else {
+                    Vec::new()
+                }
+            }))
+            .bind(&$row, "css-classes", Widget::NONE);
     }};
 
     // With convert closure
