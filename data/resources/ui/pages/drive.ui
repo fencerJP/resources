@@ -30,7 +30,7 @@
                       <object class="ResGraphBox" id="write_speed"/>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="total_read">
+                      <object class="ResStorageRow" id="total_read">
                         <style>
                           <class name="property"/>
                         </style>
@@ -39,7 +39,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="total_written">
+                      <object class="ResStorageRow" id="total_written">
                         <style>
                           <class name="property"/>
                         </style>
@@ -53,7 +53,7 @@
                   <object class="AdwPreferencesGroup" id="modules">
                     <property name="title" translatable="yes">Properties</property>
                     <child>
-                      <object class="AdwActionRow" id="drive_type">
+                      <object class="ResTextRow" id="drive_type">
                         <property name="title" translatable="yes">Type</property>
                         <style>
                           <class name="property"/>
@@ -62,7 +62,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="device">
+                      <object class="ResTextRow" id="device">
                         <property name="title" translatable="yes">Device</property>
                         <style>
                           <class name="property"/>
@@ -71,7 +71,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="capacity">
+                      <object class="ResStorageRow" id="capacity">
                         <property name="title" translatable="yes">Capacity</property>
                         <style>
                           <class name="property"/>
@@ -98,7 +98,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="link"><!--Translators: "Link" refers to something like "PCIe 4.0 ×16"-->
+                      <object class="ResTextRow" id="link"><!--Translators: "Link" refers to something like "PCIe 4.0 ×16"-->
                         <property name="title" translatable="yes">Link</property>
                         <style>
                           <class name="property"/>

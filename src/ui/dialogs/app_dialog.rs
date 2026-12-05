@@ -1,8 +1,9 @@
 use crate::config::DEVLOPMENT_BUILD;
 use crate::ui::icon_is_symbolic;
 use crate::ui::pages::applications::application_entry::ApplicationEntry;
-use crate::utils::i18n::i18n;
-use crate::utils::units::{convert_fraction, convert_speed, convert_storage};
+use crate::ui::widgets::value_row::{
+    ResIntegerRow, ResPercentageRow, ResSpeedRow, ResStorageRow, ResTextRow,
+};
 use adw::{prelude::*, subclass::prelude::*};
 use gtk::glib;
 use log::trace;
@@ -23,35 +24,35 @@ mod imp {
         #[template_child]
         pub description: TemplateChild<gtk::Label>,
         #[template_child]
-        pub cpu_usage: TemplateChild<adw::ActionRow>,
+        pub cpu_usage: TemplateChild<ResPercentageRow>,
         #[template_child]
-        pub memory_usage: TemplateChild<adw::ActionRow>,
+        pub memory_usage: TemplateChild<ResStorageRow>,
         #[template_child]
-        pub swap_usage: TemplateChild<adw::ActionRow>,
+        pub swap_usage: TemplateChild<ResStorageRow>,
         #[template_child]
-        pub drive_read_speed: TemplateChild<adw::ActionRow>,
+        pub drive_read_speed: TemplateChild<ResSpeedRow>,
         #[template_child]
-        pub drive_read_total: TemplateChild<adw::ActionRow>,
+        pub drive_read_total: TemplateChild<ResStorageRow>,
         #[template_child]
-        pub drive_write_speed: TemplateChild<adw::ActionRow>,
+        pub drive_write_speed: TemplateChild<ResSpeedRow>,
         #[template_child]
-        pub drive_write_total: TemplateChild<adw::ActionRow>,
+        pub drive_write_total: TemplateChild<ResStorageRow>,
         #[template_child]
-        pub gpu_usage: TemplateChild<adw::ActionRow>,
+        pub gpu_usage: TemplateChild<ResPercentageRow>,
         #[template_child]
-        pub vram_usage: TemplateChild<adw::ActionRow>,
+        pub vram_usage: TemplateChild<ResStorageRow>,
         #[template_child]
-        pub encoder_usage: TemplateChild<adw::ActionRow>,
+        pub encoder_usage: TemplateChild<ResPercentageRow>,
         #[template_child]
-        pub decoder_usage: TemplateChild<adw::ActionRow>,
+        pub decoder_usage: TemplateChild<ResPercentageRow>,
         #[template_child]
-        pub id: TemplateChild<adw::ActionRow>,
+        pub id: TemplateChild<ResTextRow>,
         #[template_child]
-        pub running_since: TemplateChild<adw::ActionRow>,
+        pub running_since: TemplateChild<ResTextRow>,
         #[template_child]
-        pub processes_amount: TemplateChild<adw::ActionRow>,
+        pub processes_amount: TemplateChild<ResIntegerRow>,
         #[template_child]
-        pub containerized: TemplateChild<adw::ActionRow>,
+        pub containerized: TemplateChild<ResTextRow>,
     }
 
     #[glib::object_subclass]
@@ -136,15 +137,14 @@ impl ResAppDialog {
         }
 
         if let Some(id) = &app.id() {
-            imp.id.set_subtitle(id);
+            imp.id.set_text(Some(id));
         } else {
             imp.id.set_visible(false);
         }
 
-        imp.running_since
-            .set_subtitle(&app.running_since().unwrap_or_else(|| i18n("N/A").into()));
+        imp.running_since.set_text(app.running_since());
 
-        imp.containerized.set_subtitle(&app.containerization());
+        imp.containerized.set_text(Some(app.containerization()));
 
         self.update(app);
     }
@@ -155,39 +155,36 @@ impl ResAppDialog {
         let imp = self.imp();
 
         imp.cpu_usage
-            .set_subtitle(&convert_fraction(app.cpu_usage() as f64, false));
+            .set_fraction_precise(Some(app.cpu_usage() as f64));
 
-        imp.memory_usage
-            .set_subtitle(&convert_storage(app.memory_usage() as f64, false));
+        imp.memory_usage.set_bytes(Some(app.memory_usage() as f64));
 
-        imp.swap_usage
-            .set_subtitle(&convert_storage(app.swap_usage() as f64, false));
+        imp.swap_usage.set_bytes(Some(app.swap_usage() as f64));
 
         imp.drive_read_speed
-            .set_subtitle(&convert_speed(app.read_speed(), false));
+            .set_bytes_per_second(Some(app.read_speed()));
 
         imp.drive_read_total
-            .set_subtitle(&convert_storage(app.read_total() as f64, false));
+            .set_bytes(Some(app.read_total() as f64));
 
         imp.drive_write_speed
-            .set_subtitle(&convert_speed(app.write_speed(), false));
+            .set_bytes_per_second(Some(app.write_speed()));
 
         imp.drive_write_total
-            .set_subtitle(&convert_storage(app.write_total() as f64, false));
+            .set_bytes(Some(app.write_total() as f64));
 
         imp.gpu_usage
-            .set_subtitle(&convert_fraction(app.gpu_usage() as f64, false));
+            .set_fraction_precise(Some(app.gpu_usage() as f64));
 
-        imp.vram_usage
-            .set_subtitle(&convert_storage(app.gpu_mem_usage() as f64, false));
+        imp.vram_usage.set_bytes(Some(app.gpu_mem_usage() as f64));
 
         imp.encoder_usage
-            .set_subtitle(&convert_fraction(app.enc_usage() as f64, false));
+            .set_fraction_precise(Some(app.enc_usage() as f64));
 
         imp.decoder_usage
-            .set_subtitle(&convert_fraction(app.dec_usage() as f64, false));
+            .set_fraction_precise(Some(app.dec_usage() as f64));
 
         imp.processes_amount
-            .set_subtitle(&app.running_processes().to_string());
+            .set_integer(Some(app.running_processes()));
     }
 }

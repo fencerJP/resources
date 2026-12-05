@@ -27,7 +27,7 @@
                       <object class="ResGraphBox" id="sending"/>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="total_received">
+                      <object class="ResStorageRow" id="total_received">
                         <style>
                           <class name="property"/>
                         </style>
@@ -36,7 +36,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="total_sent">
+                      <object class="ResStorageRow" id="total_sent">
                         <style>
                           <class name="property"/>
                         </style>
@@ -50,7 +50,7 @@
                   <object class="AdwPreferencesGroup">
                     <property name="title" translatable="yes">Properties</property>
                     <child>
-                      <object class="AdwActionRow" id="manufacturer">
+                      <object class="ResTextRow" id="manufacturer">
                         <style>
                           <class name="property"/>
                         </style>
@@ -59,7 +59,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="driver">
+                      <object class="ResTextRow" id="driver">
                         <style>
                           <class name="property"/>
                         </style>
@@ -68,7 +68,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="interface">
+                      <object class="ResTextRow" id="interface">
                         <style>
                           <class name="property"/>
                         </style>
@@ -77,7 +77,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="hw_address">
+                      <object class="ResTextRow" id="hw_address">
                         <style>
                           <class name="property"/>
                         </style>
@@ -86,7 +86,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="network_name">
+                      <object class="ResTextRow" id="network_name">
                         <style>
                           <class name="property"/>
                         </style>
@@ -95,7 +95,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="link">
+                      <object class="ResTextRow" id="link">
                         <style>
                           <class name="property"/>
                         </style>
@@ -104,7 +104,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="link_speed">
+                      <object class="ResSpeedRow" id="link_speed">
                         <style>
                           <class name="property"/>
                         </style>

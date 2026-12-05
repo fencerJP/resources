@@ -1,14 +1,12 @@
+use crate::config::DEVLOPMENT_BUILD;
+use crate::devices::npu::{Npu, NpuData};
+use crate::ui::gpu_npu_usage_string;
+use crate::ui::widgets::value_row::{ResFrequencyRow, ResPowerRow, ResTextRow};
+use crate::utils::i18n::i18n;
+use crate::utils::units::convert_tops;
 use adw::{prelude::*, subclass::prelude::*};
 use gtk::glib::{self};
 use log::trace;
-use std::fmt::Write;
-
-use crate::config::DEVLOPMENT_BUILD;
-use crate::devices::link::Link;
-use crate::devices::npu::{Npu, NpuData};
-use crate::ui::{gpu_npu_usage_string, set_subtitle_converted_maybe};
-use crate::utils::i18n::i18n;
-use crate::utils::units::{convert_frequency, convert_power, convert_tops};
 
 pub const TAB_ID_PREFIX: &str = "npu";
 
@@ -39,23 +37,23 @@ mod imp {
         #[template_child]
         pub temperature: TemplateChild<ResGraphBox>,
         #[template_child]
-        pub power_usage: TemplateChild<adw::ActionRow>,
+        pub power_usage: TemplateChild<ResPowerRow>,
         #[template_child]
-        pub npu_clockspeed: TemplateChild<adw::ActionRow>,
+        pub npu_clockspeed: TemplateChild<ResFrequencyRow>,
         #[template_child]
         pub tops: TemplateChild<adw::ActionRow>,
         #[template_child]
-        pub memory_clockspeed: TemplateChild<adw::ActionRow>,
+        pub memory_clockspeed: TemplateChild<ResFrequencyRow>,
         #[template_child]
-        pub manufacturer: TemplateChild<adw::ActionRow>,
+        pub manufacturer: TemplateChild<ResTextRow>,
         #[template_child]
-        pub pci_slot: TemplateChild<adw::ActionRow>,
+        pub pci_slot: TemplateChild<ResTextRow>,
         #[template_child]
-        pub driver_used: TemplateChild<adw::ActionRow>,
+        pub driver_used: TemplateChild<ResTextRow>,
         #[template_child]
-        pub max_power_cap: TemplateChild<adw::ActionRow>,
+        pub max_power_cap: TemplateChild<ResPowerRow>,
         #[template_child]
-        pub link: TemplateChild<adw::ActionRow>,
+        pub link: TemplateChild<ResTextRow>,
 
         #[property(get)]
         uses_meter: Cell<bool>,
@@ -221,14 +219,15 @@ impl ResNPU {
         imp.temperature.graph().set_graph_color(0x83, 0x1c, 0xac);
         imp.temperature.graph().set_locked_max_y(None);
 
-        imp.manufacturer.set_subtitle(
-            &npu.get_vendor()
-                .map_or_else(|_| i18n("N/A"), |vendor| vendor.name().to_string()),
+        imp.manufacturer.set_text(
+            npu.get_vendor()
+                .ok()
+                .map(|vendor| vendor.name().to_string()),
         );
 
-        imp.pci_slot.set_subtitle(&npu.pci_slot().to_string());
+        imp.pci_slot.set_text(Some(npu.pci_slot().to_string()));
 
-        imp.driver_used.set_subtitle(npu.driver());
+        imp.driver_used.set_text(Some(npu.driver()));
 
         if let Ok(model_name) = npu.name() {
             imp.set_tab_detail_string(&model_name);
@@ -269,15 +268,9 @@ impl ResNPU {
 
         imp.temperature.add_temperature_point(*temperature);
 
-        let mut power_string = power_usage.map_or_else(|| i18n("N/A"), convert_power);
+        imp.power_usage.set_watts_with_cap(*power_usage, *power_cap);
 
-        if let Some(power_cap) = power_cap {
-            let _ = write!(power_string, " / {}", convert_power(*power_cap));
-        }
-
-        imp.power_usage.set_subtitle(&power_string);
-
-        set_subtitle_converted_maybe(*clock_speed, convert_frequency, &imp.npu_clockspeed);
+        imp.npu_clockspeed.set_hertz(*clock_speed);
 
         if let (Some(curr_tops), Some(max_tops)) = (curr_tops, max_tops) {
             imp.tops.set_subtitle(&format!(
@@ -289,13 +282,13 @@ impl ResNPU {
             imp.tops.set_subtitle(&i18n("N/A"));
         }
 
-        set_subtitle_converted_maybe(*vram_speed, convert_frequency, &imp.memory_clockspeed);
+        imp.memory_clockspeed.set_hertz(*vram_speed);
 
-        set_subtitle_converted_maybe(*power_cap_max, convert_power, &imp.max_power_cap);
+        imp.max_power_cap.set_watts(*power_cap_max);
 
         self.set_property("usage", effective_usage.unwrap_or(0.0));
 
-        set_subtitle_converted_maybe(link.as_ref(), Link::to_string, &imp.link);
+        imp.link.set_text(link.as_ref().map(ToString::to_string));
 
         self.set_tab_usage_labels(gpu_npu_usage_string(
             effective_usage,

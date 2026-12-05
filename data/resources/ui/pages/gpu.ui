@@ -33,7 +33,7 @@
                       <object class="ResGraphBox" id="vram_usage"/>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="gpu_clockspeed">
+                      <object class="ResFrequencyRow" id="gpu_clockspeed">
                         <property name="title" translatable="yes">GPU Frequency</property>
                         <style>
                           <class name="property"/>
@@ -42,7 +42,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="vram_clockspeed">
+                      <object class="ResFrequencyRow" id="vram_clockspeed">
                         <style>
                           <class name="property"/>
                         </style>
@@ -51,7 +51,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="power_usage">
+                      <object class="ResPowerRow" id="power_usage">
                         <property name="title" translatable="yes">Power Usage</property>
                         <style>
                           <class name="property"/>
@@ -73,7 +73,7 @@
                   <object class="AdwPreferencesGroup">
                     <property name="title" translatable="yes">Properties</property>
                     <child>
-                      <object class="AdwActionRow" id="manufacturer">
+                      <object class="ResTextRow" id="manufacturer">
                         <style>
                           <class name="property"/>
                         </style>
@@ -82,7 +82,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="pci_slot">
+                      <object class="ResTextRow" id="pci_slot">
                         <style>
                           <class name="property"/>
                         </style>
@@ -91,7 +91,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="driver_used">
+                      <object class="ResTextRow" id="driver_used">
                         <style>
                           <class name="property"/>
                         </style>
@@ -100,7 +100,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="max_power_cap">
+                      <object class="ResPowerRow" id="max_power_cap">
                         <style>
                           <class name="property"/>
                         </style>
@@ -109,7 +109,7 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwActionRow" id="link"><!--Translators: "Link" refers to something like "PCIe 4.0 ×16"-->
+                      <object class="ResTextRow" id="link"><!--Translators: "Link" refers to something like "PCIe 4.0 ×16"-->
                         <property name="title" translatable="yes">Link</property>
                         <style>
                           <class name="property"/>

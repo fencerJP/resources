@@ -1,15 +1,13 @@
+use crate::config::DEVLOPMENT_BUILD;
+use crate::devices::gpu::{Gpu, GpuData};
+use crate::ui::gpu_npu_usage_string;
+use crate::ui::widgets::value_row::{ResFrequencyRow, ResPowerRow, ResTextRow};
+use crate::utils::i18n::i18n;
+use crate::utils::units::convert_fraction;
 use adw::{prelude::*, subclass::prelude::*};
 use gtk::glib::{self};
 use log::trace;
 use process_data::gpu_usage::GpuIdentifier;
-use std::fmt::Write;
-
-use crate::config::DEVLOPMENT_BUILD;
-use crate::devices::gpu::{Gpu, GpuData};
-use crate::devices::link::Link;
-use crate::ui::{gpu_npu_usage_string, set_subtitle_converted_maybe};
-use crate::utils::i18n::i18n;
-use crate::utils::units::{convert_fraction, convert_frequency, convert_power};
 
 pub const TAB_ID_PREFIX: &str = "gpu";
 
@@ -47,21 +45,21 @@ mod imp {
         #[template_child]
         pub temperature: TemplateChild<ResGraphBox>,
         #[template_child]
-        pub power_usage: TemplateChild<adw::ActionRow>,
+        pub power_usage: TemplateChild<ResPowerRow>,
         #[template_child]
-        pub gpu_clockspeed: TemplateChild<adw::ActionRow>,
+        pub gpu_clockspeed: TemplateChild<ResFrequencyRow>,
         #[template_child]
-        pub vram_clockspeed: TemplateChild<adw::ActionRow>,
+        pub vram_clockspeed: TemplateChild<ResFrequencyRow>,
         #[template_child]
-        pub manufacturer: TemplateChild<adw::ActionRow>,
+        pub manufacturer: TemplateChild<ResTextRow>,
         #[template_child]
-        pub pci_slot: TemplateChild<adw::ActionRow>,
+        pub pci_slot: TemplateChild<ResTextRow>,
         #[template_child]
-        pub driver_used: TemplateChild<adw::ActionRow>,
+        pub driver_used: TemplateChild<ResTextRow>,
         #[template_child]
-        pub max_power_cap: TemplateChild<adw::ActionRow>,
+        pub max_power_cap: TemplateChild<ResPowerRow>,
         #[template_child]
-        pub link: TemplateChild<adw::ActionRow>,
+        pub link: TemplateChild<ResTextRow>,
 
         #[property(get)]
         uses_meter: Cell<bool>,
@@ -245,19 +243,19 @@ impl ResGPU {
         imp.temperature.graph().set_graph_color(0xa5, 0x1d, 0x2d);
         imp.temperature.graph().set_locked_max_y(None);
 
-        imp.manufacturer.set_subtitle(
-            &gpu.get_vendor()
-                .map_or_else(|_| i18n("N/A"), |vendor| vendor.name().to_string()),
+        imp.manufacturer.set_text(
+            gpu.get_vendor()
+                .ok()
+                .map(|vendor| vendor.name().to_string()),
         );
 
-        match gpu.gpu_identifier() {
-            GpuIdentifier::PciSlot(pci_slot) => {
-                imp.pci_slot.set_subtitle(&pci_slot.to_string());
-            }
-            GpuIdentifier::Enumerator(_) => imp.pci_slot.set_subtitle(&i18n("N/A")),
-        }
+        let pci_slot = match gpu.gpu_identifier() {
+            GpuIdentifier::PciSlot(pci_slot) => Some(pci_slot.to_string()),
+            GpuIdentifier::Enumerator(_) => None,
+        };
+        imp.pci_slot.set_text(pci_slot);
 
-        imp.driver_used.set_subtitle(gpu.driver());
+        imp.driver_used.set_text(Some(gpu.driver()));
 
         if gpu.combined_media_engine().unwrap_or_default() {
             imp.encode_decode_combined_usage.set_visible(true);
@@ -343,22 +341,16 @@ impl ResGPU {
 
         imp.vram_usage.add_storage_point(*used_vram, *total_vram);
 
-        let mut power_string = power_usage.map_or_else(|| i18n("N/A"), convert_power);
+        imp.power_usage.set_watts_with_cap(*power_usage, *power_cap);
 
-        if let Some(power_cap) = power_cap {
-            let _ = write!(power_string, " / {}", convert_power(*power_cap));
-        }
+        imp.gpu_clockspeed.set_hertz(*clock_speed);
 
-        imp.power_usage.set_subtitle(&power_string);
+        imp.vram_clockspeed.set_hertz(*vram_speed);
 
-        set_subtitle_converted_maybe(*clock_speed, convert_frequency, &imp.gpu_clockspeed);
-
-        set_subtitle_converted_maybe(*vram_speed, convert_frequency, &imp.vram_clockspeed);
-
-        set_subtitle_converted_maybe(*power_cap_max, convert_power, &imp.max_power_cap);
+        imp.max_power_cap.set_watts(*power_cap_max);
         imp.temperature.add_temperature_point(*temperature);
 
-        set_subtitle_converted_maybe(link.as_ref(), Link::to_string, &imp.link);
+        imp.link.set_text(link.as_ref().map(ToString::to_string));
 
         self.set_property("usage", usage_fraction.unwrap_or(0.0));
 

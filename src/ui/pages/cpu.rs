@@ -9,11 +9,10 @@ use crate::config::DEVLOPMENT_BUILD;
 use crate::devices::cpu::{CpuData, CpuInfo};
 use crate::ui::widgets::graph_box::ResGraphBox;
 use crate::ui::widgets::stack_sidebar_item::UsageLabels;
+use crate::ui::widgets::value_row::{ResFrequencyRow, ResIntegerRow, ResTextRow, ResTimeRow};
 use crate::utils::i18n::{i18n, i18n_f};
 use crate::utils::settings::SETTINGS;
-use crate::utils::units::{
-    convert_fraction, convert_frequency, convert_temperature, format_time_integer,
-};
+use crate::utils::units::{convert_fraction, convert_frequency, convert_temperature};
 use crate::utils::{FiniteOr, NUM_CPUS, boot_time};
 
 pub const TAB_ID: &str = "cpu";
@@ -48,19 +47,19 @@ mod imp {
         #[template_child]
         pub thread_box: TemplateChild<gtk::FlowBox>,
         #[template_child]
-        pub max_speed: TemplateChild<adw::ActionRow>,
+        pub max_speed: TemplateChild<ResFrequencyRow>,
         #[template_child]
-        pub logical_cpus: TemplateChild<adw::ActionRow>,
+        pub logical_cpus: TemplateChild<ResIntegerRow>,
         #[template_child]
-        pub physical_cpus: TemplateChild<adw::ActionRow>,
+        pub physical_cpus: TemplateChild<ResIntegerRow>,
         #[template_child]
-        pub sockets: TemplateChild<adw::ActionRow>,
+        pub sockets: TemplateChild<ResIntegerRow>,
         #[template_child]
-        pub uptime: TemplateChild<adw::ActionRow>,
+        pub uptime: TemplateChild<ResTimeRow>,
         #[template_child]
-        pub virtualization: TemplateChild<adw::ActionRow>,
+        pub virtualization: TemplateChild<ResTextRow>,
         #[template_child]
-        pub architecture: TemplateChild<adw::ActionRow>,
+        pub architecture: TemplateChild<ResTextRow>,
         #[template_child]
         pub temperature: TemplateChild<ResGraphBox>,
         pub thread_graphs: RefCell<Vec<ResGraphBox>>,
@@ -275,35 +274,18 @@ impl ResCPU {
         imp.temperature.graph().set_graph_color(0x1a, 0x5f, 0xb4);
         imp.temperature.graph().set_locked_max_y(None);
 
-        imp.max_speed.set_subtitle(
-            &cpu_info
-                .max_speed
-                .map_or_else(|| i18n("N/A"), convert_frequency),
-        );
+        imp.max_speed.set_hertz(cpu_info.max_speed);
 
-        imp.logical_cpus.set_subtitle(
-            &cpu_info
-                .logical_cpus
-                .map_or_else(|| i18n("N/A"), |x| x.to_string()),
-        );
+        imp.logical_cpus.set_integer(cpu_info.logical_cpus);
 
-        imp.physical_cpus.set_subtitle(
-            &cpu_info
-                .physical_cpus
-                .map_or_else(|| i18n("N/A"), |x| x.to_string()),
-        );
+        imp.physical_cpus.set_integer(cpu_info.physical_cpus);
 
-        imp.sockets.set_subtitle(
-            &cpu_info
-                .sockets
-                .map_or_else(|| i18n("N/A"), |x| x.to_string()),
-        );
+        imp.sockets.set_integer(cpu_info.sockets);
 
         imp.virtualization
-            .set_subtitle(&cpu_info.virtualization.unwrap_or_else(|| i18n("N/A")));
+            .set_text(cpu_info.virtualization.as_deref());
 
-        imp.architecture
-            .set_subtitle(&cpu_info.architecture.unwrap_or_else(|| i18n("N/A")));
+        imp.architecture.set_text(cpu_info.architecture.as_deref());
 
         if let Some(model_name) = cpu_info.model_name {
             imp.set_tab_detail_string(&model_name);
@@ -338,10 +320,9 @@ impl ResCPU {
 
                     if let (Ok(boot_time), Ok(now)) = (boot_time(), DateTime::now_local()) {
                         let time_difference = now.difference(&boot_time).as_seconds() as isize;
-                        imp.uptime
-                            .set_subtitle(&format_time_integer(time_difference));
+                        imp.uptime.set_seconds_integer(Some(time_difference));
                     } else {
-                        imp.uptime.set_subtitle(&i18n("N/A"));
+                        imp.uptime.set_seconds_integer(None);
                     }
 
                     glib::ControlFlow::Continue

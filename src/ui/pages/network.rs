@@ -3,10 +3,9 @@ use std::time::{Duration, SystemTime};
 use crate::config::DEVLOPMENT_BUILD;
 use crate::devices::link::LinkData;
 use crate::devices::network::{NetworkData, NetworkInterface};
-use crate::ui::set_subtitle_converted_maybe;
 use crate::ui::widgets::stack_sidebar_item::UsageLabels;
+use crate::ui::widgets::value_row::{ResSpeedRow, ResStorageRow, ResTextRow};
 use crate::utils::i18n::i18n;
-use crate::utils::units::{convert_speed_bits_decimal, convert_storage};
 use adw::{glib::property::PropertySet, prelude::*, subclass::prelude::*};
 use gtk::glib;
 use log::trace;
@@ -36,23 +35,23 @@ mod imp {
         #[template_child]
         pub sending: TemplateChild<ResGraphBox>,
         #[template_child]
-        pub total_received: TemplateChild<adw::ActionRow>,
+        pub total_received: TemplateChild<ResStorageRow>,
         #[template_child]
-        pub total_sent: TemplateChild<adw::ActionRow>,
+        pub total_sent: TemplateChild<ResStorageRow>,
         #[template_child]
-        pub manufacturer: TemplateChild<adw::ActionRow>,
+        pub manufacturer: TemplateChild<ResTextRow>,
         #[template_child]
-        pub driver: TemplateChild<adw::ActionRow>,
+        pub driver: TemplateChild<ResTextRow>,
         #[template_child]
-        pub interface: TemplateChild<adw::ActionRow>,
+        pub interface: TemplateChild<ResTextRow>,
         #[template_child]
-        pub hw_address: TemplateChild<adw::ActionRow>,
+        pub hw_address: TemplateChild<ResTextRow>,
         #[template_child]
-        pub network_name: TemplateChild<adw::ActionRow>,
+        pub network_name: TemplateChild<ResTextRow>,
         #[template_child]
-        pub link: TemplateChild<adw::ActionRow>,
+        pub link: TemplateChild<ResTextRow>,
         #[template_child]
-        pub link_speed: TemplateChild<adw::ActionRow>,
+        pub link_speed: TemplateChild<ResSpeedRow>,
         pub old_received_bytes: Cell<Option<usize>>,
         pub old_sent_bytes: Cell<Option<usize>>,
         pub last_timestamp: Cell<SystemTime>,
@@ -247,63 +246,42 @@ impl ResNetwork {
         imp.sending.graph().set_graph_color(0x20, 0x81, 0x8f);
         imp.sending.graph().set_locked_max_y(None);
 
-        imp.manufacturer.set_subtitle(
-            &network_interface
-                .device
-                .map_or_else(|| i18n("N/A"), |device| device.vendor().name().to_string()),
-        );
-
-        imp.driver.set_subtitle(
-            &network_interface
-                .driver_name
-                .clone()
-                .unwrap_or_else(|| i18n("N/A")),
-        );
-
-        imp.interface.set_subtitle(
+        imp.manufacturer.set_text(
             network_interface
-                .interface_name
-                .to_str()
-                .unwrap_or(&i18n("N/A")),
+                .device
+                .map(|device| device.vendor().name().to_string()),
         );
 
-        let hw_address = network_interface
-            .hw_address
-            .clone()
-            .unwrap_or_else(|| i18n("N/A"));
+        imp.driver
+            .set_text(network_interface.driver_name.as_deref());
 
-        if hw_address.is_empty() {
-            imp.hw_address.set_subtitle(&i18n("N/A"));
-        } else {
-            imp.hw_address.set_subtitle(&hw_address);
-        }
+        imp.interface
+            .set_text(network_interface.interface_name.to_str());
+
+        imp.hw_address.set_text(
+            network_interface
+                .hw_address
+                .as_deref()
+                .filter(|hw_address| !hw_address.is_empty()),
+        );
 
         if let Ok(wifi_link) = &wifi_link {
             imp.network_name.set_visible(true);
-            if let Some(ssid) = &wifi_link.current.ssid {
-                imp.network_name.set_subtitle(ssid);
-            } else {
-                imp.network_name.set_subtitle(&i18n("N/A"));
-            }
+            imp.network_name.set_text(wifi_link.current.ssid.as_deref());
         } else {
             imp.network_name.set_visible(false);
         }
 
-        imp.link.set_subtitle(
-            &wifi_link
-                .as_ref()
-                .map_or_else(|_| i18n("N/A"), std::string::ToString::to_string),
-        );
+        imp.link
+            .set_text(wifi_link.as_ref().ok().map(ToString::to_string));
 
-        imp.link_speed.set_subtitle(
-            &(if let Ok(wifi_link) = wifi_link {
-                wifi_link.current.link_speed_display()
-            } else if let Ok(link_speed) = link_speed {
-                convert_speed_bits_decimal(link_speed.as_f64())
-            } else {
-                i18n("N/A")
-            }),
-        );
+        if let Ok(wifi_link) = &wifi_link {
+            imp.link_speed
+                .set_display_text(Some(wifi_link.current.link_speed_display()));
+        } else {
+            imp.link_speed
+                .set_bits_per_second(link_speed.as_ref().ok().map(|speed| speed.as_f64()));
+        }
 
         imp.last_timestamp.set(
             SystemTime::now()
@@ -352,11 +330,8 @@ impl ResNetwork {
 
         let received_string = imp.receiving.add_speed_point_network(received_delta);
 
-        set_subtitle_converted_maybe(
-            received_bytes.ok(),
-            |bytes| convert_storage(bytes as f64, false),
-            &imp.total_received,
-        );
+        imp.total_received
+            .set_bytes(received_bytes.ok().map(|bytes| bytes as f64));
 
         let sent_delta = if let (Ok(sent_bytes), Some(old_sent_bytes)) =
             (&sent_bytes, imp.old_sent_bytes.get())
@@ -369,34 +344,26 @@ impl ResNetwork {
 
         let sent_string = imp.sending.add_speed_point_network(sent_delta);
 
-        set_subtitle_converted_maybe(
-            sent_bytes.ok(),
-            |bytes| convert_storage(bytes as f64, false),
-            &imp.total_sent,
-        );
+        imp.total_sent
+            .set_bytes(sent_bytes.ok().map(|bytes| bytes as f64));
 
         if let Ok(wifi_link) = &wifi_link {
             imp.network_name.set_visible(true);
-            if let Some(ssid) = &wifi_link.current.ssid {
-                imp.network_name.set_subtitle(ssid);
-            } else {
-                imp.network_name.set_subtitle(&i18n("N/A"));
-            }
+            imp.network_name.set_text(wifi_link.current.ssid.as_deref());
         } else {
             imp.network_name.set_visible(false);
         }
 
-        set_subtitle_converted_maybe(wifi_link.as_ref().ok(), |link| link.to_string(), &imp.link);
+        imp.link
+            .set_text(wifi_link.as_ref().ok().map(ToString::to_string));
 
-        imp.link_speed.set_subtitle(
-            &(if let Ok(wifi_link) = wifi_link {
-                wifi_link.current.link_speed_display()
-            } else if let Ok(link_speed) = link_speed {
-                convert_speed_bits_decimal(link_speed.as_f64())
-            } else {
-                i18n("N/A")
-            }),
-        );
+        if let Ok(wifi_link) = &wifi_link {
+            imp.link_speed
+                .set_display_text(Some(wifi_link.current.link_speed_display()));
+        } else {
+            imp.link_speed
+                .set_bits_per_second(link_speed.as_ref().ok().map(|speed| speed.as_f64()));
+        }
 
         self.set_property(
             "usage",

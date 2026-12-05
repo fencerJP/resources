@@ -4,8 +4,10 @@ use log::trace;
 
 use crate::config::DEVLOPMENT_BUILD;
 use crate::ui::pages::processes::process_entry::ProcessEntry;
+use crate::ui::widgets::value_row::{
+    ResIntegerRow, ResPercentageRow, ResSpeedRow, ResStorageRow, ResTextRow, ResTimeRow,
+};
 use crate::utils::i18n::i18n;
-use crate::utils::units::{convert_fraction, convert_speed, convert_storage, format_time};
 
 mod imp {
 
@@ -19,45 +21,45 @@ mod imp {
         #[template_child]
         pub name: TemplateChild<gtk::Label>,
         #[template_child]
-        pub cpu_usage: TemplateChild<adw::ActionRow>,
+        pub cpu_usage: TemplateChild<ResPercentageRow>,
         #[template_child]
-        pub memory_usage: TemplateChild<adw::ActionRow>,
+        pub memory_usage: TemplateChild<ResStorageRow>,
         #[template_child]
-        pub swap_usage: TemplateChild<adw::ActionRow>,
+        pub swap_usage: TemplateChild<ResStorageRow>,
         #[template_child]
-        pub drive_read_speed: TemplateChild<adw::ActionRow>,
+        pub drive_read_speed: TemplateChild<ResSpeedRow>,
         #[template_child]
-        pub drive_read_total: TemplateChild<adw::ActionRow>,
+        pub drive_read_total: TemplateChild<ResStorageRow>,
         #[template_child]
-        pub drive_write_speed: TemplateChild<adw::ActionRow>,
+        pub drive_write_speed: TemplateChild<ResSpeedRow>,
         #[template_child]
-        pub drive_write_total: TemplateChild<adw::ActionRow>,
+        pub drive_write_total: TemplateChild<ResStorageRow>,
         #[template_child]
-        pub gpu_usage: TemplateChild<adw::ActionRow>,
+        pub gpu_usage: TemplateChild<ResPercentageRow>,
         #[template_child]
-        pub vram_usage: TemplateChild<adw::ActionRow>,
+        pub vram_usage: TemplateChild<ResStorageRow>,
         #[template_child]
-        pub encoder_usage: TemplateChild<adw::ActionRow>,
+        pub encoder_usage: TemplateChild<ResPercentageRow>,
         #[template_child]
-        pub decoder_usage: TemplateChild<adw::ActionRow>,
+        pub decoder_usage: TemplateChild<ResPercentageRow>,
         #[template_child]
-        pub total_cpu_time: TemplateChild<adw::ActionRow>,
+        pub total_cpu_time: TemplateChild<ResTimeRow>,
         #[template_child]
-        pub user_cpu_time: TemplateChild<adw::ActionRow>,
+        pub user_cpu_time: TemplateChild<ResTimeRow>,
         #[template_child]
-        pub system_cpu_time: TemplateChild<adw::ActionRow>,
+        pub system_cpu_time: TemplateChild<ResTimeRow>,
         #[template_child]
-        pub pid: TemplateChild<adw::ActionRow>,
+        pub pid: TemplateChild<ResIntegerRow>,
         #[template_child]
-        pub running_since: TemplateChild<adw::ActionRow>,
+        pub running_since: TemplateChild<ResTextRow>,
         #[template_child]
-        pub commandline: TemplateChild<adw::ActionRow>,
+        pub commandline: TemplateChild<ResTextRow>,
         #[template_child]
-        pub user: TemplateChild<adw::ActionRow>,
+        pub user: TemplateChild<ResTextRow>,
         #[template_child]
-        pub cgroup: TemplateChild<adw::ActionRow>,
+        pub cgroup: TemplateChild<ResTextRow>,
         #[template_child]
-        pub containerized: TemplateChild<adw::ActionRow>,
+        pub containerized: TemplateChild<ResTextRow>,
     }
 
     #[glib::object_subclass]
@@ -123,15 +125,11 @@ impl ResProcessDialog {
 
         imp.name.set_label(&process.name());
 
-        imp.user.set_subtitle(user);
+        imp.user.set_text(Some(user));
 
-        imp.pid.set_subtitle(&process.pid().to_string());
+        imp.pid.set_integer(Some(process.pid()));
 
-        imp.running_since.set_subtitle(
-            &process
-                .running_since()
-                .unwrap_or_else(|| i18n("N/A").into()),
-        );
+        imp.running_since.set_text(process.running_since());
 
         let commandline_str = if process.commandline().is_empty() {
             GString::from(i18n("N/A"))
@@ -139,16 +137,15 @@ impl ResProcessDialog {
             process.commandline()
         };
 
-        imp.commandline.set_subtitle(&commandline_str);
+        imp.commandline.set_text(Some(&commandline_str));
         imp.commandline.set_tooltip_text(Some(&commandline_str));
 
-        imp.cgroup
-            .set_subtitle(&process.cgroup().unwrap_or_else(|| i18n("N/A").into()));
+        imp.cgroup.set_text(process.cgroup());
         imp.cgroup.set_tooltip_text(Some(
             &process.cgroup().unwrap_or_else(|| i18n("N/A").into()),
         ));
 
-        imp.containerized.set_subtitle(&process.containerization());
+        imp.containerized.set_text(Some(process.containerization()));
 
         self.update(process);
     }
@@ -159,61 +156,47 @@ impl ResProcessDialog {
         let imp = self.imp();
 
         imp.cpu_usage
-            .set_subtitle(&convert_fraction(process.cpu_usage() as f64, false));
+            .set_fraction_precise(Some(process.cpu_usage() as f64));
 
         imp.memory_usage
-            .set_subtitle(&convert_storage(process.memory_usage() as f64, false));
+            .set_bytes(Some(process.memory_usage() as f64));
 
-        imp.swap_usage
-            .set_subtitle(&convert_storage(process.swap_usage() as f64, false));
+        imp.swap_usage.set_bytes(Some(process.swap_usage() as f64));
 
-        if process.read_speed() == -1.0 {
-            imp.drive_read_speed.set_subtitle(&i18n("N/A"));
-        } else {
-            imp.drive_read_speed
-                .set_subtitle(&convert_speed(process.read_speed(), false));
-        }
+        let read_speed = process.read_speed();
+        imp.drive_read_speed
+            .set_bytes_per_second((read_speed != -1.0).then_some(read_speed));
 
-        if process.read_total() == -1 {
-            imp.drive_read_total.set_subtitle(&i18n("N/A"));
-        } else {
-            imp.drive_read_total
-                .set_subtitle(&convert_storage(process.read_total() as f64, false));
-        }
+        let read_total = process.read_total();
+        imp.drive_read_total
+            .set_bytes((read_total != -1).then_some(read_total as f64));
 
-        if process.write_speed() == -1.0 {
-            imp.drive_write_speed.set_subtitle(&i18n("N/A"));
-        } else {
-            imp.drive_write_speed
-                .set_subtitle(&convert_speed(process.write_speed(), false));
-        }
+        let write_speed = process.write_speed();
+        imp.drive_write_speed
+            .set_bytes_per_second((write_speed != -1.0).then_some(write_speed));
 
-        if process.write_total() == -1 {
-            imp.drive_write_total.set_subtitle(&i18n("N/A"));
-        } else {
-            imp.drive_write_total
-                .set_subtitle(&convert_storage(process.write_total() as f64, false));
-        }
+        let write_total = process.write_total();
+        imp.drive_write_total
+            .set_bytes((write_total != -1).then_some(write_total as f64));
 
         imp.gpu_usage
-            .set_subtitle(&convert_fraction(process.gpu_usage() as f64, false));
+            .set_fraction_precise(Some(process.gpu_usage() as f64));
 
         imp.vram_usage
-            .set_subtitle(&convert_storage(process.gpu_mem_usage() as f64, false));
+            .set_bytes(Some(process.gpu_mem_usage() as f64));
 
         imp.encoder_usage
-            .set_subtitle(&convert_fraction(process.enc_usage() as f64, false));
+            .set_fraction_precise(Some(process.enc_usage() as f64));
 
         imp.decoder_usage
-            .set_subtitle(&convert_fraction(process.dec_usage() as f64, false));
+            .set_fraction_precise(Some(process.dec_usage() as f64));
 
         imp.total_cpu_time
-            .set_subtitle(&format_time(process.total_cpu_time()));
+            .set_seconds(Some(process.total_cpu_time()));
 
-        imp.user_cpu_time
-            .set_subtitle(&format_time(process.user_cpu_time()));
+        imp.user_cpu_time.set_seconds(Some(process.user_cpu_time()));
 
         imp.system_cpu_time
-            .set_subtitle(&format_time(process.system_cpu_time()));
+            .set_seconds(Some(process.system_cpu_time()));
     }
 }

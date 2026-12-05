@@ -69,7 +69,7 @@
                       <object class="AdwPreferencesGroup">
                         <property name="title" translatable="yes">Usage</property>
                         <child>
-                          <object class="AdwActionRow" id="cpu_usage">
+                          <object class="ResPercentageRow" id="cpu_usage">
                             <property name="title" translatable="yes">Processor</property>
                             <property name="subtitle-selectable">true</property>
                             <style>
@@ -78,7 +78,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow" id="memory_usage">
+                          <object class="ResStorageRow" id="memory_usage">
                             <property name="title" translatable="yes">Memory</property>
                             <style>
                               <class name="property"/>
@@ -87,7 +87,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow" id="swap_usage">
+                          <object class="ResStorageRow" id="swap_usage">
                             <property name="title" translatable="yes">Swap</property>
                             <style>
                               <class name="property"/>
@@ -96,7 +96,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow" id="drive_read_speed">
+                          <object class="ResSpeedRow" id="drive_read_speed">
                             <property name="title" translatable="yes">Drive Read</property>
                             <style>
                               <class name="property"/>
@@ -105,7 +105,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow" id="drive_read_total">
+                          <object class="ResStorageRow" id="drive_read_total">
                             <property name="title" translatable="yes">Drive Read Total</property>
                             <style>
                               <class name="property"/>
@@ -114,7 +114,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow" id="drive_write_speed">
+                          <object class="ResSpeedRow" id="drive_write_speed">
                             <property name="title" translatable="yes">Drive Write</property>
                             <style>
                               <class name="property"/>
@@ -123,7 +123,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow" id="drive_write_total">
+                          <object class="ResStorageRow" id="drive_write_total">
                             <property name="title" translatable="yes">Drive Write Total</property>
                             <style>
                               <class name="property"/>
@@ -132,7 +132,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow" id="gpu_usage">
+                          <object class="ResPercentageRow" id="gpu_usage">
                             <style>
                               <class name="property"/>
                             </style>
@@ -141,7 +141,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow" id="vram_usage">
+                          <object class="ResStorageRow" id="vram_usage">
                             <style>
                               <class name="property"/>
                             </style>
@@ -150,7 +150,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow" id="encoder_usage">
+                          <object class="ResPercentageRow" id="encoder_usage">
                             <style>
                               <class name="property"/>
                             </style>
@@ -159,7 +159,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow" id="decoder_usage">
+                          <object class="ResPercentageRow" id="decoder_usage">
                             <style>
                               <class name="property"/>
                             </style>
@@ -173,7 +173,7 @@
                       <object class="AdwPreferencesGroup">
                         <property name="title" translatable="yes">Properties</property>
                         <child>
-                          <object class="AdwActionRow" id="id">
+                          <object class="ResTextRow" id="id">
                             <style>
                               <class name="property"/>
                             </style>
@@ -182,7 +182,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow" id="running_since">
+                          <object class="ResTextRow" id="running_since">
                             <style>
                               <class name="property"/>
                             </style>
@@ -191,7 +191,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow" id="processes_amount">
+                          <object class="ResIntegerRow" id="processes_amount">
                             <style>
                               <class name="property"/>
                             </style>
@@ -200,7 +200,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow" id="containerized">
+                          <object class="ResTextRow" id="containerized">
                             <style>
                               <class name="property"/>
                             </style>
