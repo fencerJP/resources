@@ -140,6 +140,38 @@
                   </object>
                 </child>
                 <child>
+                  <object class="GtkStackPage" id="vram_analysis_page">
+                    <property name="title" translatable="yes">VRAM Analysis</property>
+                    <property name="child">
+                      <object class="AdwToolbarView">
+                        <child type="top">
+                          <object class="AdwHeaderBar">
+                            <property name="title-widget">
+                              <object class="AdwWindowTitle">
+                                <property name="title" translatable="yes">VRAM Analysis</property>
+                                <property name="subtitle" translatable="yes">Multi-GPU Memory &amp; AI Workload Inspector</property>
+                              </object>
+                            </property>
+                            <style>
+                              <class name="flat"/>
+                            </style>
+                            <child>
+                              <object class="GtkToggleButton">
+                                <property name="icon-name">sidebar-show-symbolic</property>
+                                <property name="visible" bind-source="split_view" bind-property="collapsed" bind-flags="sync-create"/>
+                                <property name="active" bind-source="split_view" bind-property="show-sidebar" bind-flags="sync-create|bidirectional"/>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <property name="content">
+                          <object class="ResVramAnalysis" id="vram_analysis"/>
+                        </property>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+                <child>
                   <object class="GtkStackPage" id="cpu_page">
                     <property name="title" translatable="yes">Processor</property>
                     <property name="child">

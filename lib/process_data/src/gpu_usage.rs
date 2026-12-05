@@ -33,6 +33,9 @@ pub enum GpuUsageStats {
         enc_ns: u64,
         dec_ns: u64,
         mem_bytes: u64,
+        vram_bytes: u64,
+        gtt_bytes: u64,
+        kfd_process: bool,
     },
     I915Stats {
         gfx_ns: u64,
@@ -57,6 +60,8 @@ pub enum GpuUsageStats {
         video_cycles: u64,
         video_total_cycles: u64,
         mem_bytes: u64,
+        vram_bytes: u64,
+        gtt_bytes: u64,
     },
 }
 
@@ -172,6 +177,31 @@ impl GpuUsageStats {
     }
 
     #[must_use]
+    pub fn vram_bytes(&self) -> u64 {
+        match self {
+            Self::AmdgpuStats { vram_bytes, .. } | Self::XeStats { vram_bytes, .. } => *vram_bytes,
+            Self::NvidiaStats { mem_bytes, .. } | Self::V3dStats { mem_bytes, .. } => *mem_bytes,
+            Self::I915Stats { .. } => 0,
+        }
+    }
+
+    #[must_use]
+    pub fn gtt_bytes(&self) -> u64 {
+        match self {
+            Self::AmdgpuStats { gtt_bytes, .. } | Self::XeStats { gtt_bytes, .. } => *gtt_bytes,
+            Self::NvidiaStats { .. } | Self::V3dStats { .. } | Self::I915Stats { .. } => 0,
+        }
+    }
+
+    #[must_use]
+    pub fn is_kfd(&self) -> bool {
+        match self {
+            Self::AmdgpuStats { kfd_process, .. } => *kfd_process,
+            _ => false,
+        }
+    }
+
+    #[must_use]
     pub fn greater(&self, other: &Self) -> Self {
         match (self, other) {
             (
@@ -180,18 +210,27 @@ impl GpuUsageStats {
                     enc_ns: a_enc,
                     dec_ns: a_dec,
                     mem_bytes: a_mem,
+                    vram_bytes: a_vram,
+                    gtt_bytes: a_gtt,
+                    kfd_process: a_kfd,
                 },
                 Self::AmdgpuStats {
                     gfx_ns: b_gfx,
                     enc_ns: b_enc,
                     dec_ns: b_dec,
                     mem_bytes: b_mem,
+                    vram_bytes: b_vram,
+                    gtt_bytes: b_gtt,
+                    kfd_process: b_kfd,
                 },
             ) => Self::AmdgpuStats {
                 gfx_ns: *a_gfx.max(b_gfx),
                 enc_ns: *a_enc.max(b_enc),
                 dec_ns: *a_dec.max(b_dec),
                 mem_bytes: *a_mem.max(b_mem),
+                vram_bytes: *a_vram.max(b_vram),
+                gtt_bytes: *a_gtt.max(b_gtt),
+                kfd_process: *a_kfd || *b_kfd,
             },
             (
                 Self::I915Stats {
@@ -250,6 +289,8 @@ impl GpuUsageStats {
                     video_cycles: a_video,
                     video_total_cycles: a_video_total,
                     mem_bytes: a_mem,
+                    vram_bytes: a_vram,
+                    gtt_bytes: a_gtt,
                 },
                 Self::XeStats {
                     gfx_cycles: b_gfx,
@@ -259,6 +300,8 @@ impl GpuUsageStats {
                     video_cycles: b_video,
                     video_total_cycles: b_video_total,
                     mem_bytes: b_mem,
+                    vram_bytes: b_vram,
+                    gtt_bytes: b_gtt,
                 },
             ) => Self::XeStats {
                 gfx_cycles: *a_gfx.max(b_gfx),
@@ -268,6 +311,8 @@ impl GpuUsageStats {
                 video_cycles: *a_video.max(b_video),
                 video_total_cycles: *a_video_total.max(b_video_total),
                 mem_bytes: *a_mem.max(b_mem),
+                vram_bytes: *a_vram.max(b_vram),
+                gtt_bytes: *a_gtt.max(b_gtt),
             },
             _ => *self,
         }

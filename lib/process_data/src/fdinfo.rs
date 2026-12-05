@@ -14,10 +14,67 @@ use crate::util::read_parsed;
 
 const DRM_DRIVER: &str = "drm-driver";
 const DRM_PDEV: &str = "drm-pdev";
+const DRM_CLIENT_ID: &str = "drm-client-id";
 
-static RE_DRM_KIB: Lazy<Regex> = lazy_regex!(r"(\d+)\s*KiB");
+static RE_DRM_SIZE: Lazy<Regex> = lazy_regex!(r"(?i)(\d+)\s*(kib|kb|mib|mb|gib|gb|b)?");
 static RE_DRM_TIME: Lazy<Regex> = lazy_regex!(r"(\d+)\s*ns");
 static RE_DRM_UNITS: Lazy<Regex> = lazy_regex!(r"(\d+)");
+
+/// Maps AMD KFD `gpu_id` (e.g. `52244`) from `/sys/class/kfd/kfd/topology/nodes/*`
+/// to `(PciSlot, is_apu)`.
+static KFD_GPU_NODES: Lazy<HashMap<u64, (PciSlot, bool)>> = Lazy::new(|| {
+    let mut map = HashMap::new();
+    let (nodes_dir, drm_prefix) =
+        if std::path::Path::new("/sys/class/kfd/kfd/topology/nodes").exists() {
+            ("/sys/class/kfd/kfd/topology/nodes", "/sys/class/drm")
+        } else {
+            (
+                "/run/host/sys/class/kfd/kfd/topology/nodes",
+                "/run/host/sys/class/drm",
+            )
+        };
+    let Ok(entries) = std::fs::read_dir(nodes_dir) else {
+        return map;
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        let Ok(gpu_id) = read_parsed::<u64>(path.join("gpu_id")) else {
+            continue;
+        };
+        if gpu_id == 0 {
+            continue;
+        }
+        let Ok(props) = std::fs::read_to_string(path.join("properties")) else {
+            continue;
+        };
+        let mut render_minor: Option<u64> = None;
+        for line in props.lines() {
+            if let Some(rest) = line.strip_prefix("drm_render_minor ") {
+                render_minor = rest.trim().parse::<u64>().ok();
+                break;
+            }
+        }
+        let Some(minor) = render_minor.filter(|&m| m > 0) else {
+            continue;
+        };
+        let render_dev_dir = PathBuf::from(format!("{drm_prefix}/renderD{minor}/device"));
+        let Ok(uevent) = std::fs::read_to_string(render_dev_dir.join("uevent")) else {
+            continue;
+        };
+        let mut pci_slot = None;
+        for line in uevent.lines() {
+            if let Some(slot_str) = line.strip_prefix("PCI_SLOT_NAME=") {
+                pci_slot = PciSlot::from_str(slot_str.trim()).ok();
+                break;
+            }
+        }
+        if let Some(slot) = pci_slot {
+            let is_apu = !render_dev_dir.join("mem_info_vram_vendor").exists();
+            map.insert(gpu_id, (slot, is_apu));
+        }
+    }
+    map
+});
 
 static GFX_NS_DRM_FIELDS: Lazy<HashMap<&str, Vec<&str>>> = Lazy::new(|| {
     HashMap::from_iter([
@@ -208,11 +265,70 @@ fn drm_field<T: FromStr + Sum + Default>(
         .unwrap_or_default()
 }
 
+fn parse_drm_size_bytes(raw: &str) -> Option<u64> {
+    let caps = RE_DRM_SIZE.captures(raw.trim())?;
+    let val = caps.get(1)?.as_str().parse::<u64>().ok()?;
+    let mult = match caps.get(2).map(|m| m.as_str().to_ascii_lowercase()).as_deref() {
+        None | Some("b") => 1,
+        Some("kib") | Some("kb") => 1024,
+        Some("mib") | Some("mb") => 1024 * 1024,
+        Some("gib") | Some("gb") => 1024 * 1024 * 1024,
+        _ => 1,
+    };
+    Some(val.saturating_mul(mult))
+}
+
+fn parse_drm_size_fields<S: AsRef<str>>(fdinfo: &Fdinfo, field_names: &[S]) -> u64 {
+    field_names
+        .iter()
+        .filter_map(|name| fdinfo.content.get(name.as_ref()).and_then(|v| parse_drm_size_bytes(v)))
+        .sum()
+}
+
+fn parse_first_drm_size_field<S: AsRef<str>>(fdinfo: &Fdinfo, field_names: &[S]) -> u64 {
+    for name in field_names {
+        if let Some(val) = fdinfo.content.get(name.as_ref()).and_then(|v| parse_drm_size_bytes(v))
+            && val > 0
+        {
+            return val;
+        }
+    }
+    0
+}
+
 fn drm_mem_bytes(driver: &str, fdinfo: &Fdinfo) -> u64 {
     MEM_DRM_FIELDS
         .get(driver)
-        .map(|names| parse_drm_fields::<u64, _>(fdinfo, names, &RE_DRM_KIB).saturating_mul(1024))
+        .map(|names| parse_drm_size_fields(fdinfo, names))
         .unwrap_or_default()
+}
+
+fn drm_vram_gtt_bytes(driver: &str, fdinfo: &Fdinfo) -> (u64, u64) {
+    match driver {
+        "amdgpu" => {
+            let vram = parse_first_drm_size_field(
+                fdinfo,
+                &["drm-resident-vram", "drm-memory-vram", "drm-total-vram"],
+            );
+            let gtt = parse_first_drm_size_field(
+                fdinfo,
+                &["drm-resident-gtt", "drm-memory-gtt", "drm-total-gtt"],
+            );
+            (vram, gtt)
+        }
+        "xe" => {
+            let vram = parse_first_drm_size_field(
+                fdinfo,
+                &["drm-resident-vram0", "drm-total-vram0"],
+            );
+            let gtt = parse_first_drm_size_field(
+                fdinfo,
+                &["drm-resident-gtt", "drm-total-gtt"],
+            );
+            (vram, gtt)
+        }
+        _ => (drm_mem_bytes(driver, fdinfo), 0),
+    }
 }
 
 fn extract_gpu_usage_from_fdinfo(fdinfo: &Fdinfo) -> Result<(GpuIdentifier, GpuUsageStats)> {
@@ -228,12 +344,30 @@ fn extract_gpu_usage_from_fdinfo(fdinfo: &Fdinfo) -> Result<(GpuIdentifier, GpuU
         .unwrap_or_default();
 
     let stats = match driver.as_str() {
-        "amdgpu" => GpuUsageStats::AmdgpuStats {
-            gfx_ns: drm_field(driver, &GFX_NS_DRM_FIELDS, fdinfo, &RE_DRM_TIME),
-            enc_ns: drm_field(driver, &ENC_NS_DRM_FIELDS, fdinfo, &RE_DRM_TIME),
-            dec_ns: drm_field(driver, &DEC_NS_DRM_FIELDS, fdinfo, &RE_DRM_TIME),
-            mem_bytes: drm_mem_bytes(driver, fdinfo),
-        },
+        "amdgpu" => {
+            let (vram_bytes, gtt_bytes) = drm_vram_gtt_bytes(driver, fdinfo);
+            let gfx_ns: u64 = drm_field(driver, &GFX_NS_DRM_FIELDS, fdinfo, &RE_DRM_TIME);
+            let enc_ns: u64 = drm_field(driver, &ENC_NS_DRM_FIELDS, fdinfo, &RE_DRM_TIME);
+            let dec_ns: u64 = drm_field(driver, &DEC_NS_DRM_FIELDS, fdinfo, &RE_DRM_TIME);
+            // Ignore idle render-node fds that only hold the default 2 MiB GTT context with zero VRAM and zero engine usage
+            if vram_bytes == 0
+                && gtt_bytes <= 2 * 1024 * 1024
+                && gfx_ns == 0
+                && enc_ns == 0
+                && dec_ns == 0
+            {
+                bail!("idle amdgpu render context");
+            }
+            GpuUsageStats::AmdgpuStats {
+                gfx_ns,
+                enc_ns,
+                dec_ns,
+                mem_bytes: vram_bytes.saturating_add(gtt_bytes),
+                vram_bytes,
+                gtt_bytes,
+                kfd_process: false,
+            }
+        }
         "i915" => GpuUsageStats::I915Stats {
             gfx_ns: drm_field(driver, &GFX_NS_DRM_FIELDS, fdinfo, &RE_DRM_TIME),
             video_ns: drm_field(driver, &ENC_NS_DRM_FIELDS, fdinfo, &RE_DRM_TIME),
@@ -243,30 +377,35 @@ fn extract_gpu_usage_from_fdinfo(fdinfo: &Fdinfo) -> Result<(GpuIdentifier, GpuU
             gfx_ns: drm_field(driver, &GFX_NS_DRM_FIELDS, fdinfo, &RE_DRM_TIME),
             mem_bytes: drm_mem_bytes(driver, fdinfo),
         },
-        "xe" => GpuUsageStats::XeStats {
-            gfx_cycles: drm_field(driver, &GFX_CYCLES_DRM_FIELDS, fdinfo, &RE_DRM_UNITS),
-            gfx_total_cycles: drm_field(
-                driver,
-                &GFX_TOTAL_CYCLES_DRM_FIELDS,
-                fdinfo,
-                &RE_DRM_UNITS,
-            ),
-            compute_cycles: drm_field(driver, &COMPUTE_CYCLES_DRM_FIELDS, fdinfo, &RE_DRM_UNITS),
-            compute_total_cycles: drm_field(
-                driver,
-                &COMPUTE_TOTAL_CYCLES_DRM_FIELDS,
-                fdinfo,
-                &RE_DRM_UNITS,
-            ),
-            video_cycles: drm_field(driver, &ENC_CYCLES_DRM_FIELDS, fdinfo, &RE_DRM_UNITS),
-            video_total_cycles: drm_field(
-                driver,
-                &ENC_TOTAL_CYCLES_DRM_FIELDS,
-                fdinfo,
-                &RE_DRM_UNITS,
-            ),
-            mem_bytes: drm_mem_bytes(driver, fdinfo),
-        },
+        "xe" => {
+            let (vram_bytes, gtt_bytes) = drm_vram_gtt_bytes(driver, fdinfo);
+            GpuUsageStats::XeStats {
+                gfx_cycles: drm_field(driver, &GFX_CYCLES_DRM_FIELDS, fdinfo, &RE_DRM_UNITS),
+                gfx_total_cycles: drm_field(
+                    driver,
+                    &GFX_TOTAL_CYCLES_DRM_FIELDS,
+                    fdinfo,
+                    &RE_DRM_UNITS,
+                ),
+                compute_cycles: drm_field(driver, &COMPUTE_CYCLES_DRM_FIELDS, fdinfo, &RE_DRM_UNITS),
+                compute_total_cycles: drm_field(
+                    driver,
+                    &COMPUTE_TOTAL_CYCLES_DRM_FIELDS,
+                    fdinfo,
+                    &RE_DRM_UNITS,
+                ),
+                video_cycles: drm_field(driver, &ENC_CYCLES_DRM_FIELDS, fdinfo, &RE_DRM_UNITS),
+                video_total_cycles: drm_field(
+                    driver,
+                    &ENC_TOTAL_CYCLES_DRM_FIELDS,
+                    fdinfo,
+                    &RE_DRM_UNITS,
+                ),
+                mem_bytes: vram_bytes.saturating_add(gtt_bytes),
+                vram_bytes,
+                gtt_bytes,
+            }
+        }
         _ => bail!("unable to read stats from driver"),
     };
 
@@ -297,10 +436,12 @@ fn extract_npu_usage_from_fdinfo(fdinfo: &Fdinfo) -> Result<(PciSlot, NpuUsageSt
 
 #[must_use]
 pub fn other_gpu_usage_stats(
+    pid: libc::pid_t,
     fdinfos: &[Fdinfo],
     non_gpu_fdinfos: &mut HashSet<FdKey>,
 ) -> std::collections::BTreeMap<GpuIdentifier, GpuUsageStats> {
     let mut return_map = std::collections::BTreeMap::new();
+    let mut per_client: HashMap<(GpuIdentifier, String), GpuUsageStats> = HashMap::new();
 
     for fdinfo in fdinfos {
         if let Ok((identifier, stats)) = extract_gpu_usage_from_fdinfo(fdinfo) {
@@ -308,18 +449,130 @@ pub fn other_gpu_usage_stats(
                 "Successfully got GPU statistics from fdinfo {}/{}",
                 fdinfo.pid, fdinfo.fdinfo_num
             );
-            return_map
-                .entry(identifier)
-                .and_modify(|existing_value: &mut GpuUsageStats| {
-                    *existing_value = existing_value.greater(&stats);
-                })
-                .or_insert(stats);
+            if let Some(client_id) = fdinfo.content.get(DRM_CLIENT_ID) {
+                per_client
+                    .entry((identifier, client_id.clone()))
+                    .and_modify(|existing| *existing = existing.greater(&stats))
+                    .or_insert(stats);
+            } else {
+                return_map
+                    .entry(identifier)
+                    .and_modify(|existing_value: &mut GpuUsageStats| {
+                        *existing_value = existing_value.greater(&stats);
+                    })
+                    .or_insert(stats);
+            }
         } else {
             trace!(
                 "fdinfo {}/{} is not GPU-related, will be skipped in the future",
                 fdinfo.pid, fdinfo.fdinfo_num
             );
             non_gpu_fdinfos.insert((fdinfo.pid, fdinfo.fdinfo_num));
+        }
+    }
+
+    // Combine distinct drm-client-ids for the same GPU (summing memory across distinct DRM clients,
+    // while taking max engine counters if needed or summing per-client engine ns).
+    for ((identifier, _client_id), stats) in per_client {
+        return_map
+            .entry(identifier)
+            .and_modify(|existing: &mut GpuUsageStats| match (existing, &stats) {
+                (
+                    GpuUsageStats::AmdgpuStats {
+                        gfx_ns: a_gfx,
+                        enc_ns: a_enc,
+                        dec_ns: a_dec,
+                        mem_bytes: a_mem,
+                        vram_bytes: a_vram,
+                        gtt_bytes: a_gtt,
+                        kfd_process: a_kfd,
+                    },
+                    GpuUsageStats::AmdgpuStats {
+                        gfx_ns: b_gfx,
+                        enc_ns: b_enc,
+                        dec_ns: b_dec,
+                        mem_bytes: b_mem,
+                        vram_bytes: b_vram,
+                        gtt_bytes: b_gtt,
+                        kfd_process: b_kfd,
+                    },
+                ) => {
+                    *a_gfx = a_gfx.saturating_add(*b_gfx);
+                    *a_enc = a_enc.saturating_add(*b_enc);
+                    *a_dec = a_dec.saturating_add(*b_dec);
+                    *a_vram = a_vram.saturating_add(*b_vram);
+                    *a_gtt = a_gtt.saturating_add(*b_gtt);
+                    *a_mem = a_mem.saturating_add(*b_mem);
+                    *a_kfd = *a_kfd || *b_kfd;
+                }
+                (existing_val, _) => {
+                    *existing_val = existing_val.greater(&stats);
+                }
+            })
+            .or_insert(stats);
+    }
+
+    // Merge world-readable AMD KFD (/sys/class/kfd/kfd/proc/<pid>/vram_<gpuid>) telemetry
+    // so ROCm/HIP workloads (including root Docker containers) report accurate memory.
+    let kfd_proc_dir = {
+        let primary = PathBuf::from(format!("/sys/class/kfd/kfd/proc/{pid}"));
+        if primary.exists() {
+            primary
+        } else {
+            PathBuf::from(format!("/run/host/sys/class/kfd/kfd/proc/{pid}"))
+        }
+    };
+    if kfd_proc_dir.exists() {
+        for (&gpu_id, &(pci_slot, is_apu)) in KFD_GPU_NODES.iter() {
+            let vram_file = kfd_proc_dir.join(format!("vram_{gpu_id}"));
+            let Ok(kfd_bytes) = read_parsed::<u64>(vram_file) else {
+                continue;
+            };
+            // Ignore the default 2 MiB (2097152 B) KFD doorbell/aperture placeholder
+            // created whenever any process or child inherits an open /dev/kfd handle.
+            if kfd_bytes <= 2 * 1024 * 1024 {
+                continue;
+            }
+            let identifier = GpuIdentifier::PciSlot(pci_slot);
+            return_map
+                .entry(identifier)
+                .and_modify(|existing: &mut GpuUsageStats| {
+                    if let GpuUsageStats::AmdgpuStats {
+                        mem_bytes,
+                        vram_bytes,
+                        gtt_bytes,
+                        kfd_process,
+                        ..
+                    } = existing
+                    {
+                        *kfd_process = true;
+                        if kfd_bytes > *mem_bytes {
+                            let diff = kfd_bytes - *mem_bytes;
+                            if is_apu {
+                                *gtt_bytes = gtt_bytes.saturating_add(diff);
+                            } else {
+                                *vram_bytes = vram_bytes.saturating_add(diff);
+                            }
+                            *mem_bytes = kfd_bytes;
+                        }
+                    }
+                })
+                .or_insert_with(|| {
+                    let (vram_bytes, gtt_bytes) = if is_apu {
+                        (0, kfd_bytes)
+                    } else {
+                        (kfd_bytes, 0)
+                    };
+                    GpuUsageStats::AmdgpuStats {
+                        gfx_ns: 0,
+                        enc_ns: 0,
+                        dec_ns: 0,
+                        mem_bytes: kfd_bytes,
+                        vram_bytes,
+                        gtt_bytes,
+                        kfd_process: true,
+                    }
+                });
         }
     }
 
@@ -384,6 +637,46 @@ mod test {
             NpuUsageStats::AmdxdnaStats { usage_ns, mem_bytes } => {
                 assert_eq!(usage_ns, 123456789);
                 assert_eq!(mem_bytes, 1048576 * 1024);
+            }
+        }
+    }
+
+    #[test]
+    fn test_amdgpu_vram_and_gtt_fdinfo_parsing() {
+        let sample_fdinfo = concat!(
+            "pos:\t0\n",
+            "drm-driver:\tamdgpu\n",
+            "drm-client-id:\t83\n",
+            "drm-pdev:\t0000:c7:00.0\n",
+            "drm-resident-vram:\t770236 KiB\n",
+            "drm-resident-gtt:\t2 MiB\n",
+            "drm-engine-gfx:\t1000000 ns\n",
+            "drm-engine-compute:\t500000 ns\n"
+        );
+
+        let parsed = parse_fdinfo(sample_fdinfo);
+        let fdinfo = Fdinfo {
+            pid: 5678,
+            fdinfo_num: 12,
+            content: parsed,
+        };
+
+        let (id, stats) = extract_gpu_usage_from_fdinfo(&fdinfo).unwrap();
+        assert_eq!(id.to_string(), "0000:c7:00.0");
+        assert_eq!(stats.vram_bytes(), 770236 * 1024);
+        assert_eq!(stats.gtt_bytes(), 2 * 1024 * 1024);
+        assert_eq!(stats.mem_bytes(), Some(770236 * 1024 + 2 * 1024 * 1024));
+    }
+
+    #[test]
+    fn test_real_system_kfd_and_drm_telemetry() {
+        if std::path::Path::new("/sys/class/kfd/kfd/topology/nodes").exists() {
+            assert!(
+                !KFD_GPU_NODES.is_empty(),
+                "Expected at least one KFD GPU node on this system"
+            );
+            for (gpu_id, (slot, is_apu)) in KFD_GPU_NODES.iter() {
+                eprintln!("Detected KFD GPU node {gpu_id} -> PCI slot {slot} (is_apu={is_apu})");
             }
         }
     }

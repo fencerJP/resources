@@ -75,6 +75,8 @@ pub struct GpuData {
     pub used_gtt_mem: Option<u64>,
     pub total_gtt_mem: Option<u64>,
 
+    pub is_apu: bool,
+
     pub clock_speed: Option<f64>,
     pub vram_speed: Option<f64>,
 
@@ -99,6 +101,8 @@ impl GpuData {
 
         let power_state = gpu.power_state().ok();
 
+        let is_apu = gpu.is_apu();
+
         let nvidia = matches!(gpu, Gpu::Nvidia(_));
 
         if !allow_wakeup && power_state.unwrap_or_default() == PowerState::Suspended {
@@ -115,6 +119,7 @@ impl GpuData {
                 used_vram: None,
                 used_gtt_mem: None,
                 total_gtt_mem: None,
+                is_apu,
                 clock_speed: None,
                 vram_speed: None,
                 temperature: None,
@@ -135,7 +140,6 @@ impl GpuData {
 
         let total_vram = gpu.total_vram().ok();
         let used_vram = gpu.used_vram().ok();
-        
         let used_gtt_mem = gpu.used_gtt_mem().ok();
         let total_gtt_mem = gpu.total_gtt_mem().ok();
         let clock_speed = gpu.core_frequency().ok();
@@ -158,6 +162,7 @@ impl GpuData {
             used_vram,
             used_gtt_mem,
             total_gtt_mem,
+            is_apu,
             clock_speed,
             vram_speed,
             temperature,
@@ -253,6 +258,11 @@ pub trait GpuImpl {
     
     fn drm_gtt_total_mem(&self) -> Result<isize> {
         read_parsed(self.sysfs_path().join("device/mem_info_gtt_total"))
+    }
+
+    fn is_apu(&self) -> bool {
+        self.driver() == "amdgpu"
+            && !self.sysfs_path().join("device/mem_info_vram_vendor").exists()
     }
 
     fn hwmon_path(&self) -> Result<&Path> {

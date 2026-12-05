@@ -294,6 +294,7 @@ impl ResGPU {
             used_vram,
             used_gtt_mem,
             total_gtt_mem,
+            is_apu: _,
             clock_speed,
             vram_speed,
             temperature,

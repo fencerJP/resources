@@ -16,6 +16,7 @@ use crate::devices::battery::{Battery, BatteryData};
 use crate::devices::cpu::{self, CpuData};
 use crate::devices::drive::{Drive, DriveData};
 use crate::devices::gpu::{Gpu, GpuData, PowerState};
+use crate::devices::llama_probe::{self, LlamaProbeSnapshot};
 use crate::devices::memory::MemoryData;
 use crate::devices::network::{NetworkData, NetworkInterface};
 use crate::devices::npu::{Npu, NpuData};
@@ -52,7 +53,7 @@ mod imp {
         ui::{
             pages::{
                 applications::ResApplications, cpu::ResCPU, memory::ResMemory,
-                processes::ResProcesses,
+                processes::ResProcesses, vram_analysis::ResVramAnalysis,
             },
             widgets::stack_sidebar::ResStackSidebar,
         },
@@ -92,6 +93,10 @@ mod imp {
         pub processes_page: TemplateChild<gtk::StackPage>,
         #[template_child]
         pub processes_search_button: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub vram_analysis: TemplateChild<ResVramAnalysis>,
+        #[template_child]
+        pub vram_analysis_page: TemplateChild<gtk::StackPage>,
         #[template_child]
         pub memory: TemplateChild<ResMemory>,
         #[template_child]
@@ -133,6 +138,8 @@ mod imp {
                 processes: TemplateChild::default(),
                 processes_page: TemplateChild::default(),
                 processes_search_button: TemplateChild::default(),
+                vram_analysis: TemplateChild::default(),
+                vram_analysis_page: TemplateChild::default(),
                 cpu: TemplateChild::default(),
                 cpu_page: TemplateChild::default(),
                 memory: TemplateChild::default(),
@@ -219,6 +226,7 @@ struct RefreshData {
     battery_paths: Vec<PathBuf>,
     battery_data: Vec<BatteryData>,
     process_data: Vec<ProcessData>,
+    llama_probe: LlamaProbeSnapshot,
 }
 
 impl MainWindow {
@@ -256,8 +264,11 @@ impl MainWindow {
 
         let gpus = Gpu::get_gpus().unwrap_or_default();
 
-        if !ARGS.disable_gpu_monitoring {
+        if ARGS.disable_gpu_monitoring {
+            self.remove_page(imp.vram_analysis_page.child().downcast_ref().unwrap());
+        } else {
             self.init_gpu_pages(&gpus);
+            imp.vram_analysis.init(&gpus);
         }
 
         imp.resources_sidebar.add_separator_after(processes::TAB_ID);
@@ -691,6 +702,12 @@ impl MainWindow {
             }
         }
 
+        let llama_probe = if ARGS.disable_process_monitoring || ARGS.disable_gpu_monitoring {
+            LlamaProbeSnapshot::default()
+        } else {
+            llama_probe::probe_llama_servers(&process_data)
+        };
+
         let refresh_data = RefreshData {
             cpu_data,
             mem_data,
@@ -703,6 +720,7 @@ impl MainWindow {
             battery_paths,
             battery_data,
             process_data,
+            llama_probe,
         };
 
         trace!("Finished gathering refresh data in {:.2?}", start.elapsed());
@@ -720,7 +738,7 @@ impl MainWindow {
         let RefreshData {
             cpu_data,
             mem_data,
-            gpu_data,
+            mut gpu_data,
             npu_data,
             drive_paths,
             drive_data,
@@ -729,6 +747,7 @@ impl MainWindow {
             battery_paths,
             battery_data,
             process_data,
+            llama_probe,
         } = refresh_data;
 
         /*
@@ -753,7 +772,7 @@ impl MainWindow {
          *  Gpu
          */
         let gpu_pages = imp.gpu_pages.borrow();
-        for ((_, page), mut gpu_data) in gpu_pages.values().zip(gpu_data) {
+        for ((_, page), gpu_data) in gpu_pages.values().zip(gpu_data.iter_mut()) {
             let page = page.content().and_downcast::<ResGPU>().unwrap();
 
             if !gpu_data.nvidia && gpu_data.power_state.unwrap_or_default() != PowerState::Suspended
@@ -805,7 +824,12 @@ impl MainWindow {
                 }
             }
 
-            page.refresh_page(&gpu_data);
+            page.refresh_page(gpu_data);
+        }
+
+        if !imp.pause_updates.get() && !ARGS.disable_gpu_monitoring {
+            imp.vram_analysis
+                .refresh_page(&gpu_data, &apps_context, &llama_probe);
         }
 
         /*

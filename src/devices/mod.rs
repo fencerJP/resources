@@ -4,6 +4,7 @@ pub mod cpu;
 pub mod drive;
 pub mod gpu;
 pub mod link;
+pub mod llama_probe;
 pub mod memory;
 pub mod network;
 pub mod npu;
