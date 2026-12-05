@@ -3,7 +3,9 @@ use process_data::{gpu_usage::GpuIdentifier, unix_as_secs_f64};
 use strum_macros::{Display, EnumString};
 
 use std::{
-    cell::Cell,
+    cell::{Cell, OnceCell},
+    fs::OpenOptions,
+    os::fd::AsRawFd,
     path::{Path, PathBuf},
     str::FromStr,
 };
@@ -43,6 +45,8 @@ pub struct IntelGpu {
     // for some reason intel states used energy in joules instead of power in watts…
     last_energy_usage: Cell<u64>,
     last_energy_usage_timestamp: Cell<f64>,
+    // device-local memory from the i915 memory-region query (does not change at runtime)
+    i915_local_memory: OnceCell<Option<u64>>,
 }
 
 impl IntelGpu {
@@ -62,7 +66,105 @@ impl IntelGpu {
             first_hwmon_path,
             last_energy_usage: Cell::new(0),
             last_energy_usage_timestamp: Cell::new(0.0),
+            i915_local_memory: OnceCell::new(),
         }
+    }
+
+    /// Render node of this card (`/dev/dri/renderD*`), found through sysfs.
+    fn render_node(&self) -> Result<PathBuf> {
+        for entry in std::fs::read_dir(self.sysfs_path.join("device/drm"))? {
+            let name = entry?.file_name();
+            if name.to_string_lossy().starts_with("renderD") {
+                return Ok(Path::new("/dev/dri").join(name));
+            }
+        }
+        bail!("no render node found")
+    }
+
+    /// Size of the device-local memory (VRAM) of a discrete i915 GPU, from the
+    /// DRM_I915_QUERY_MEMORY_REGIONS query. i915 has no sysfs file for it. The
+    /// unallocated size of that query is only filled in for privileged callers, so the
+    /// used VRAM still comes from the per-process fdinfo statistics.
+    fn i915_query_local_memory(&self) -> Result<u64> {
+        #[repr(C)]
+        struct QueryItem {
+            query_id: u64,
+            length: i32,
+            flags: u32,
+            data_ptr: u64,
+        }
+        #[repr(C)]
+        struct Query {
+            num_items: u32,
+            flags: u32,
+            items_ptr: u64,
+        }
+        // DRM_IOWR(DRM_COMMAND_BASE + DRM_I915_QUERY, struct drm_i915_query)
+        const DRM_IOCTL_I915_QUERY: u64 = 0xC010_6479;
+        const DRM_I915_QUERY_MEMORY_REGIONS: u64 = 4;
+        const I915_MEMORY_CLASS_DEVICE: u16 = 1;
+        // struct drm_i915_query_memory_regions: header 16 bytes, then 88 bytes per region
+        const HEADER: usize = 16;
+        const REGION: usize = 88;
+
+        let file = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(self.render_node()?)?;
+        let run = |buf: &mut [u8]| -> Result<usize> {
+            let mut item = QueryItem {
+                query_id: DRM_I915_QUERY_MEMORY_REGIONS,
+                length: i32::try_from(buf.len())?,
+                flags: 0,
+                data_ptr: if buf.is_empty() {
+                    0
+                } else {
+                    buf.as_mut_ptr() as u64
+                },
+            };
+            let mut query = Query {
+                num_items: 1,
+                flags: 0,
+                items_ptr: std::ptr::addr_of_mut!(item) as u64,
+            };
+            // SAFETY: both structs match the kernel ABI, and `buf` outlives the call
+            let ret = unsafe {
+                libc::ioctl(
+                    file.as_raw_fd(),
+                    DRM_IOCTL_I915_QUERY as _,
+                    std::ptr::addr_of_mut!(query),
+                )
+            };
+            if ret != 0 {
+                bail!(
+                    "DRM_IOCTL_I915_QUERY failed: {}",
+                    std::io::Error::last_os_error()
+                );
+            }
+            if item.length <= 0 {
+                bail!("memory region query rejected ({})", item.length);
+            }
+            Ok(item.length as usize)
+        };
+
+        let mut buf = vec![0u8; run(&mut [])?];
+        run(&mut buf)?;
+        let num_regions = u32::from_ne_bytes(buf[0..4].try_into()?) as usize;
+        let mut total = 0;
+        for i in 0..num_regions {
+            let off = HEADER + i * REGION;
+            let Some(region) = buf.get(off..off + REGION) else {
+                break;
+            };
+            let class = u16::from_ne_bytes(region[0..2].try_into()?);
+            if class == I915_MEMORY_CLASS_DEVICE {
+                total += u64::from_ne_bytes(region[8..16].try_into()?);
+            }
+        }
+        if total == 0 {
+            bail!("no device-local memory (integrated GPU)");
+        }
+        Ok(total)
     }
 }
 
@@ -112,7 +214,15 @@ impl GpuImpl for IntelGpu {
     }
 
     fn total_vram(&self) -> Result<u64> {
-        self.drm_total_vram().map(|usage| usage as u64)
+        self.drm_total_vram()
+            .map(|usage| usage as u64)
+            .or_else(|err| match self.driver {
+                IntelGpuDriver::I915 => (*self
+                    .i915_local_memory
+                    .get_or_init(|| self.i915_query_local_memory().ok()))
+                .ok_or(err),
+                _ => Err(err),
+            })
     }
 
     fn temperature(&self) -> Result<f64> {
@@ -127,10 +237,18 @@ impl GpuImpl for IntelGpu {
     /// First call will always return Err
     fn power_usage(&self) -> Result<f64> {
         match self.driver {
-            IntelGpuDriver::Xe => {
-                let new_energy = read_parsed::<u64>(self.hwmon_path()?.join("energy1_input"))
-                    .or_else(|_| read_parsed::<u64>(self.hwmon_path()?.join("energy2_input")))
-                    .map(|microjoules| microjoules.saturating_div(1_000_000))?;
+            // i915 (discrete cards) and xe report a cumulative energy counter in microjoules
+            // instead of a power reading
+            IntelGpuDriver::Xe | IntelGpuDriver::I915 => {
+                let hwmon = match self.hwmon_path() {
+                    Ok(hwmon) => hwmon,
+                    Err(_) => return self.hwmon_power_usage(),
+                };
+                let Ok(new_energy) = read_parsed::<u64>(hwmon.join("energy1_input"))
+                    .or_else(|_| read_parsed::<u64>(hwmon.join("energy2_input")))
+                else {
+                    return self.hwmon_power_usage();
+                };
                 let new_timestamp = unix_as_secs_f64();
                 let old_energy = self.last_energy_usage.get();
                 let old_timestamp = self.last_energy_usage_timestamp.get();
@@ -138,13 +256,15 @@ impl GpuImpl for IntelGpu {
                 self.last_energy_usage.set(new_energy);
                 self.last_energy_usage_timestamp.set(new_timestamp);
 
-                if self.last_energy_usage_timestamp.get() == 0.0 {
+                // the old code checked the timestamp after overwriting it, so the first
+                // call returned the whole energy counter divided by the Unix time
+                if old_timestamp == 0.0 || new_timestamp <= old_timestamp {
                     bail!("first check")
                 }
 
-                let energy_delta = (new_energy.saturating_sub(old_energy)) as f64;
-                let timestamp_delta = new_timestamp - old_timestamp;
-                Ok(energy_delta / timestamp_delta)
+                let energy_delta_joules =
+                    new_energy.saturating_sub(old_energy) as f64 / 1_000_000.0;
+                Ok(energy_delta_joules / (new_timestamp - old_timestamp))
             }
             _ => self.hwmon_power_usage(),
         }
@@ -177,11 +297,33 @@ impl GpuImpl for IntelGpu {
                 .map(|microwatts| microwatts / 1_000_000.0),
             _ => self.hwmon_temperature(),
         }*/
-        self.hwmon_power_cap()
+        match self.driver {
+            // i915 has no power1_cap; power1_max is the sustained power limit (PL1)
+            IntelGpuDriver::I915 => self.hwmon_power_cap().or_else(|_| {
+                read_parsed::<f64>(self.hwmon_path()?.join("power1_max")).and_then(|microwatts| {
+                    // i915 reports 0 when PL1 is disabled
+                    if microwatts <= 0.0 {
+                        bail!("PL1 disabled")
+                    }
+                    Ok(microwatts / 1_000_000.0)
+                })
+            }),
+            _ => self.hwmon_power_cap(),
+        }
     }
 
     fn power_cap_max(&self) -> Result<f64> {
-        self.hwmon_power_cap_max()
+        match self.driver {
+            // power1_rated_max is 0 when the card does not report it
+            IntelGpuDriver::I915 => self.hwmon_power_cap_max().or_else(|_| {
+                let rated = read_parsed::<f64>(self.hwmon_path()?.join("power1_rated_max"))?;
+                if rated <= 0.0 {
+                    bail!("no rated maximum power")
+                }
+                Ok(rated / 1_000_000.0)
+            }),
+            _ => self.hwmon_power_cap_max(),
+        }
     }
 }
 

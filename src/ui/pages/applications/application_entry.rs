@@ -10,7 +10,6 @@ use crate::{
 mod imp {
     use std::cell::Cell;
 
-    use glib::object::Cast;
     use gtk::{
         gio::{Icon, ThemedIcon},
         glib::{ParamSpec, Properties, Value},
@@ -86,11 +85,6 @@ mod imp {
 
         #[property(get, set)]
         running_processes: Cell<u32>,
-
-        // TODO: Make this properly dynamic, don't use a variable that's never read
-        #[property(get = Self::symbolic)]
-        #[allow(dead_code)]
-        symbolic: Cell<bool>,
     }
 
     impl Default for ApplicationEntry {
@@ -99,7 +93,7 @@ mod imp {
                 name: Cell::new(glib::GString::default()),
                 id: Cell::new(None),
                 description: Cell::new(None),
-                icon: Cell::new(ThemedIcon::new("generic-process").into()),
+                icon: Cell::new(ThemedIcon::new("generic-process-symbolic").into()),
                 cpu_usage: Cell::new(0.0),
                 memory_usage: Cell::new(0),
                 combined_memory_usage: Cell::new(0),
@@ -114,7 +108,6 @@ mod imp {
                 enc_usage: Cell::new(0.0),
                 dec_usage: Cell::new(0.0),
                 gpu_mem_usage: Cell::new(0),
-                symbolic: Cell::new(false),
                 running_since: Cell::new(None),
                 containerization: Cell::new(glib::GString::default()),
                 running_processes: Cell::new(0),
@@ -128,35 +121,15 @@ mod imp {
         gstring_option_getter_setter!(description, id, running_since);
 
         pub fn icon(&self) -> Icon {
-            let icon = self.icon.replace(ThemedIcon::new("generic-process").into());
+            let icon = self
+                .icon
+                .replace(ThemedIcon::new("generic-process-symbolic").into());
             self.icon.set(icon.clone());
             icon
         }
 
         pub fn set_icon(&self, icon: &Icon) {
             self.icon.set(icon.clone());
-        }
-
-        pub fn symbolic(&self) -> bool {
-            let id = self.id.take();
-            self.id.set(id.clone());
-
-            let icon = self.icon.replace(ThemedIcon::new("generic-process").into());
-            self.icon.set(icon.clone());
-
-            id.is_none() // this will be the case for System Processes
-                || icon
-                    .downcast_ref::<ThemedIcon>()
-                    .is_some_and(|themed_icon| {
-                        themed_icon
-                            .names()
-                            .iter()
-                            .all(|name| name.ends_with("-symbolic"))
-                            || themed_icon
-                                .names()
-                                .iter()
-                                .all(|name| name.contains("generic-process"))
-                    })
         }
     }
 

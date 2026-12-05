@@ -4,26 +4,27 @@
 #
 # Sabri Ünal <yakushabb@gmail.com>, 2023-2026.
 # Emin Tufan Çetin <etcetin@gmail.com, 2025-2026.
+# Mehmet Samet Duman <yongdohyun@projecttick.org>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: resources\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/Incubator/resources/"
 "issues/\n"
-"POT-Creation-Date: 2026-10-16 17:39+0000\n"
-"PO-Revision-Date: 2026-10-20 08:00+0300\n"
-"Last-Translator: Emin Tufan Çetin <etcetin@gmail.com>\n"
+"POT-Creation-Date: 2026-12-01 13:22+0000\n"
+"PO-Revision-Date: 2026-12-02 20:13+0300\n"
+"Last-Translator: Mehmet Samet Duman <yongdohyun@projecttick.org>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Gtranslator 51.0\n"
 
 #: data/org.gnome.Resources.desktop.in.in:2
 #: data/org.gnome.Resources.metainfo.xml.in.in:4 data/resources/ui/window.ui:22
-#: src/application.rs:284
+#: src/application.rs:296
 msgid "Resources"
 msgstr "Kaynaklar"
 
@@ -37,9 +38,8 @@ msgstr "Bir gözünüz hep sistem kaynaklarında olsun"
 #: data/org.gnome.Resources.desktop.in.in:9
 msgid "System;Resources;Monitor;Processes;Usage;Task;Manager;CPU;RAM;Memory;GPU;Performance;Power;Battery;"
 msgstr ""
-"System;Resources;Monitor;Processes;Usage;Task;Manager;CPU;RAM;Memory;GPU;Performance;Power;Battery;Sistem;"
-"Kaynaklar;Monitör;Süreçler;Kullanım;Görev;Yönetici;MİB;mib;İşlemci;RAM;Bellek;Ekran Kartı;Grafik Kartı;GİB;"
-"gib;Performans;Başarım;Güç;Pil;Batarya;"
+"System;Resources;Monitor;Processes;Usage;Task;Manager;CPU;RAM;Memory;GPU;Performance;Power;Battery;Sistem;Kaynaklar;Monitör;Süreçler;Kullanım;Görev;Yönetici;MİB;mib;İşlemci;RAM;Bellek;Ekran "
+"Kartı;Grafik Kartı;GİB;gib;Performans;Başarım;Güç;Pil;Batarya;"
 
 #: data/org.gnome.Resources.metainfo.xml.in.in:17
 msgid ""
@@ -63,8 +63,8 @@ msgstr "İşlemci"
 #: data/resources/ui/dialogs/settings_dialog.ui:118
 #: data/resources/ui/dialogs/settings_dialog.ui:210
 #: data/resources/ui/window.ui:175 data/resources/ui/window.ui:182
-#: src/ui/pages/applications/mod.rs:427 src/ui/pages/memory.rs:166
-#: src/ui/pages/memory.rs:252 src/ui/pages/processes/mod.rs:532
+#: src/ui/pages/applications/mod.rs:417 src/ui/pages/memory.rs:166
+#: src/ui/pages/memory.rs:252 src/ui/pages/processes/mod.rs:503
 msgid "Memory"
 msgstr "Bellek"
 
@@ -73,8 +73,8 @@ msgstr "Bellek"
 #: data/resources/ui/dialogs/process_dialog.ui:118
 #: data/resources/ui/dialogs/settings_dialog.ui:148
 #: data/resources/ui/dialogs/settings_dialog.ui:240
-#: src/ui/pages/applications/mod.rs:517 src/ui/pages/gpu.rs:124
-#: src/ui/pages/processes/mod.rs:628 src/ui/window.rs:473
+#: src/ui/pages/applications/mod.rs:513 src/ui/pages/gpu.rs:124
+#: src/ui/pages/processes/mod.rs:599 src/ui/window.rs:487
 msgid "GPU"
 msgstr "Ekran Kartı"
 
@@ -154,8 +154,8 @@ msgstr "Kullanım"
 #: data/resources/ui/dialogs/settings_dialog.ui:123
 #: data/resources/ui/dialogs/settings_dialog.ui:215
 #: data/resources/ui/window.ui:144 data/resources/ui/window.ui:151
-#: src/ui/pages/applications/mod.rs:441 src/ui/pages/cpu.rs:131
-#: src/ui/pages/processes/mod.rs:547 src/ui/window.rs:286
+#: src/ui/pages/applications/mod.rs:432 src/ui/pages/cpu.rs:131
+#: src/ui/pages/processes/mod.rs:518 src/ui/window.rs:288
 msgid "Processor"
 msgstr "İşlemci"
 
@@ -164,7 +164,7 @@ msgstr "İşlemci"
 #: data/resources/ui/dialogs/settings_dialog.ui:168
 #: data/resources/ui/dialogs/settings_dialog.ui:280
 #: src/ui/pages/applications/mod.rs:573 src/ui/pages/memory.rs:258
-#: src/ui/pages/processes/mod.rs:756
+#: src/ui/pages/processes/mod.rs:727
 msgid "Swap"
 msgstr "Takas"
 
@@ -172,7 +172,7 @@ msgstr "Takas"
 #: data/resources/ui/dialogs/process_dialog.ui:78
 #: data/resources/ui/dialogs/settings_dialog.ui:128
 #: data/resources/ui/dialogs/settings_dialog.ui:220
-#: src/ui/pages/applications/mod.rs:461 src/ui/pages/processes/mod.rs:568
+#: src/ui/pages/applications/mod.rs:453 src/ui/pages/processes/mod.rs:539
 msgid "Drive Read"
 msgstr "Sürücü Okuma"
 
@@ -180,7 +180,7 @@ msgstr "Sürücü Okuma"
 #: data/resources/ui/dialogs/process_dialog.ui:87
 #: data/resources/ui/dialogs/settings_dialog.ui:133
 #: data/resources/ui/dialogs/settings_dialog.ui:225
-#: src/ui/pages/applications/mod.rs:475 src/ui/pages/processes/mod.rs:583
+#: src/ui/pages/applications/mod.rs:468 src/ui/pages/processes/mod.rs:554
 msgid "Drive Read Total"
 msgstr "Sürücü Okuma Toplamı"
 
@@ -188,7 +188,7 @@ msgstr "Sürücü Okuma Toplamı"
 #: data/resources/ui/dialogs/process_dialog.ui:96
 #: data/resources/ui/dialogs/settings_dialog.ui:138
 #: data/resources/ui/dialogs/settings_dialog.ui:230
-#: src/ui/pages/applications/mod.rs:489 src/ui/pages/processes/mod.rs:598
+#: src/ui/pages/applications/mod.rs:483 src/ui/pages/processes/mod.rs:569
 msgid "Drive Write"
 msgstr "Sürücü Yazma"
 
@@ -196,7 +196,7 @@ msgstr "Sürücü Yazma"
 #: data/resources/ui/dialogs/process_dialog.ui:105
 #: data/resources/ui/dialogs/settings_dialog.ui:143
 #: data/resources/ui/dialogs/settings_dialog.ui:235
-#: src/ui/pages/applications/mod.rs:503 src/ui/pages/processes/mod.rs:613
+#: src/ui/pages/applications/mod.rs:498 src/ui/pages/processes/mod.rs:584
 msgid "Drive Write Total"
 msgstr "Sürücü Yazma Toplamı"
 
@@ -204,7 +204,7 @@ msgstr "Sürücü Yazma Toplamı"
 #: data/resources/ui/dialogs/process_dialog.ui:127
 #: data/resources/ui/dialogs/settings_dialog.ui:153
 #: data/resources/ui/dialogs/settings_dialog.ui:245
-#: src/ui/pages/applications/mod.rs:531 src/ui/pages/processes/mod.rs:643
+#: src/ui/pages/applications/mod.rs:528 src/ui/pages/processes/mod.rs:614
 msgid "Video Memory"
 msgstr "Video Belleği"
 
@@ -212,7 +212,7 @@ msgstr "Video Belleği"
 #: data/resources/ui/dialogs/process_dialog.ui:136
 #: data/resources/ui/dialogs/settings_dialog.ui:158
 #: data/resources/ui/dialogs/settings_dialog.ui:250
-#: src/ui/pages/applications/mod.rs:545 src/ui/pages/processes/mod.rs:658
+#: src/ui/pages/applications/mod.rs:543 src/ui/pages/processes/mod.rs:629
 msgid "Video Encoder"
 msgstr "Video Kodlayıcı"
 
@@ -220,7 +220,7 @@ msgstr "Video Kodlayıcı"
 #: data/resources/ui/dialogs/process_dialog.ui:145
 #: data/resources/ui/dialogs/settings_dialog.ui:163
 #: data/resources/ui/dialogs/settings_dialog.ui:255
-#: src/ui/pages/applications/mod.rs:559 src/ui/pages/processes/mod.rs:673
+#: src/ui/pages/applications/mod.rs:558 src/ui/pages/processes/mod.rs:644
 msgid "Video Decoder"
 msgstr "Video Kod Çözücü"
 
@@ -259,37 +259,37 @@ msgstr "Süreç Bilgileri"
 
 #: data/resources/ui/dialogs/process_dialog.ui:154
 #: data/resources/ui/dialogs/settings_dialog.ui:260
-#: src/ui/pages/processes/mod.rs:688
+#: src/ui/pages/processes/mod.rs:659
 msgid "Total CPU Time"
 msgstr "Toplam İşlemci Süresi"
 
 #: data/resources/ui/dialogs/process_dialog.ui:163
 #: data/resources/ui/dialogs/settings_dialog.ui:265
-#: src/ui/pages/processes/mod.rs:702
+#: src/ui/pages/processes/mod.rs:673
 msgid "User CPU Time"
 msgstr "Kullanıcı İşlemci Süresi"
 
 #: data/resources/ui/dialogs/process_dialog.ui:172
 #: data/resources/ui/dialogs/settings_dialog.ui:270
-#: src/ui/pages/processes/mod.rs:716
+#: src/ui/pages/processes/mod.rs:687
 msgid "System CPU Time"
 msgstr "Sistem İşlemci Süresi"
 
 #: data/resources/ui/dialogs/process_dialog.ui:186
 #: data/resources/ui/dialogs/settings_dialog.ui:200
-#: src/ui/pages/processes/mod.rs:504
+#: src/ui/pages/processes/mod.rs:475
 msgid "Process ID"
 msgstr "Süreç Kimliği"
 
 #: data/resources/ui/dialogs/process_dialog.ui:204
 #: data/resources/ui/dialogs/settings_dialog.ui:290
-#: src/ui/pages/processes/mod.rs:786
+#: src/ui/pages/processes/mod.rs:757
 msgid "Commandline"
 msgstr "Komut Satırı"
 
 #: data/resources/ui/dialogs/process_dialog.ui:213
 #: data/resources/ui/dialogs/settings_dialog.ui:205
-#: src/ui/pages/processes/mod.rs:518
+#: src/ui/pages/processes/mod.rs:489
 msgid "User"
 msgstr "Kullanıcı"
 
@@ -321,7 +321,7 @@ msgstr ""
 
 #: data/resources/ui/dialogs/process_options_dialog.ui:86
 #: data/resources/ui/dialogs/settings_dialog.ui:275
-#: src/ui/pages/processes/mod.rs:730
+#: src/ui/pages/processes/mod.rs:701
 msgid "Priority"
 msgstr "Öncelik"
 
@@ -469,7 +469,7 @@ msgstr ""
 
 #: data/resources/ui/dialogs/settings_dialog.ui:112
 #: data/resources/ui/window.ui:64 data/resources/ui/window.ui:71
-#: src/ui/pages/applications/mod.rs:140
+#: src/ui/pages/applications/mod.rs:138
 msgid "Apps"
 msgstr "Uygulamalar"
 
@@ -480,13 +480,13 @@ msgstr "Bilgi Sütunları"
 
 #: data/resources/ui/dialogs/settings_dialog.ui:173
 #: data/resources/ui/dialogs/settings_dialog.ui:285
-#: src/ui/pages/applications/mod.rs:587 src/ui/pages/processes/mod.rs:771
+#: src/ui/pages/applications/mod.rs:588 src/ui/pages/processes/mod.rs:742
 msgid "Combined Memory"
 msgstr "Birleşik Bellek"
 
 #: data/resources/ui/dialogs/settings_dialog.ui:183
 #: data/resources/ui/window.ui:104 data/resources/ui/window.ui:111
-#: src/ui/pages/processes/mod.rs:182
+#: src/ui/pages/processes/mod.rs:180
 msgid "Processes"
 msgstr "Süreçler"
 
@@ -531,25 +531,25 @@ msgstr "Sanal ağ arayüzleri örneğin köprüler ya da VPN tünelleridir"
 
 #: data/resources/ui/pages/applications.ui:6
 #: data/resources/ui/pages/applications.ui:26
-#: src/ui/pages/applications/mod.rs:1014
+#: src/ui/pages/applications/mod.rs:1051
 msgid "Kill App"
 msgstr "Uygulamayı Öldür"
 
 #: data/resources/ui/pages/applications.ui:10
 #: data/resources/ui/pages/applications.ui:30
-#: src/ui/pages/applications/mod.rs:1013
+#: src/ui/pages/applications/mod.rs:1050
 msgid "Halt App"
 msgstr "Uygulamayı Durdur"
 
 #: data/resources/ui/pages/applications.ui:14
 #: data/resources/ui/pages/applications.ui:34
-#: src/ui/pages/applications/mod.rs:1015
+#: src/ui/pages/applications/mod.rs:1052
 msgid "Continue App"
 msgstr "Uygulamayı Sürdür"
 
 #: data/resources/ui/pages/applications.ui:22
 #: data/resources/ui/pages/applications.ui:101
-#: src/ui/pages/applications/mod.rs:1012
+#: src/ui/pages/applications/mod.rs:1049
 msgid "End App"
 msgstr "Uygulamayı Sonlandır"
 
@@ -754,17 +754,17 @@ msgid "Memory Frequency"
 msgstr "Bellek Frekansı"
 
 #: data/resources/ui/pages/processes.ui:6
-#: data/resources/ui/pages/processes.ui:42 src/ui/pages/processes/mod.rs:1334
+#: data/resources/ui/pages/processes.ui:42 src/ui/pages/processes/mod.rs:1340
 msgid "Kill Process"
 msgstr "Süreci Öldür"
 
 #: data/resources/ui/pages/processes.ui:10
-#: data/resources/ui/pages/processes.ui:46 src/ui/pages/processes/mod.rs:1333
+#: data/resources/ui/pages/processes.ui:46 src/ui/pages/processes/mod.rs:1339
 msgid "Halt Process"
 msgstr "Süreci Durdur"
 
 #: data/resources/ui/pages/processes.ui:14
-#: data/resources/ui/pages/processes.ui:50 src/ui/pages/processes/mod.rs:1335
+#: data/resources/ui/pages/processes.ui:50 src/ui/pages/processes/mod.rs:1341
 msgid "Continue Process"
 msgstr "Süreci Sürdür"
 
@@ -784,12 +784,12 @@ msgid "Continue Processes"
 msgstr "Süreçleri Sürdür"
 
 #: data/resources/ui/pages/processes.ui:38
-#: data/resources/ui/pages/processes.ui:162 src/ui/pages/processes/mod.rs:821
-#: src/ui/pages/processes/mod.rs:1332
+#: data/resources/ui/pages/processes.ui:162 src/ui/pages/processes/mod.rs:792
+#: src/ui/pages/processes/mod.rs:1338
 msgid "End Process"
 msgstr "Süreci Sonlandır"
 
-#: data/resources/ui/pages/processes.ui:70 src/ui/pages/processes/mod.rs:825
+#: data/resources/ui/pages/processes.ui:70 src/ui/pages/processes/mod.rs:796
 msgid "End Processes"
 msgstr "Süreçleri Sonlandır"
 
@@ -822,42 +822,47 @@ msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "Kenar Çubuğunu Aç/Kapat"
 
-#: data/resources/ui/shortcuts.ui:35
+#: data/resources/ui/shortcuts.ui:33
+msgctxt "shortcut window"
+msgid "Open Context Menu"
+msgstr "Bağlam Menüsünü Aç"
+
+#: data/resources/ui/shortcuts.ui:41
 msgctxt "shortcut window"
 msgid "Apps/Processes"
 msgstr "Uygulamalar/Süreçler"
 
-#: data/resources/ui/shortcuts.ui:38
+#: data/resources/ui/shortcuts.ui:44
 msgctxt "shortcut window"
 msgid "Toggle Search Field"
 msgstr "Arama Alanını Aç/Kapat"
 
-#: data/resources/ui/shortcuts.ui:44
+#: data/resources/ui/shortcuts.ui:50
 msgctxt "shortcut window"
 msgid "End App/Process"
 msgstr "Uygulamayı/Süreci Sonlandır"
 
-#: data/resources/ui/shortcuts.ui:50
+#: data/resources/ui/shortcuts.ui:56
 msgctxt "shortcut window"
 msgid "Kill App/Process"
 msgstr "Uygulamayı/Süreci Öldür"
 
-#: data/resources/ui/shortcuts.ui:56
+#: data/resources/ui/shortcuts.ui:62
 msgctxt "shortcut window"
 msgid "Halt App/Process"
 msgstr "Uygulamayı/Süreci Durdur"
 
-#: data/resources/ui/shortcuts.ui:62
+#: data/resources/ui/shortcuts.ui:68
 msgctxt "shortcut window"
 msgid "Continue App/Process"
 msgstr "Uygulamayı/Süreci Sürdür"
 
-#: data/resources/ui/shortcuts.ui:68
+#: data/resources/ui/shortcuts.ui:74
 msgctxt "shortcut window"
 msgid "Show Information for App/Process"
 msgstr "Uygulama/Süreç Bilgilerini Göster"
 
-#: data/resources/ui/shortcuts.ui:74
+#: data/resources/ui/shortcuts.ui:80
 msgctxt "shortcut window"
 msgid "Show Process Options"
 msgstr "İşlem Seçeneklerini Göster"
@@ -888,7 +893,7 @@ msgstr "Arama alanını aç/kapat"
 
 #. Translator credits. Replace "translator-credits" with your name/username, and optionally an email or URL.
 #. One name per line, please do not remove previous names.
-#: src/application.rs:297
+#: src/application.rs:309
 msgid "translator-credits"
 msgstr ""
 "Sabri Ünal <yakushabb@gmail.com>\n"
@@ -954,12 +959,12 @@ msgstr "Şarj Edilebilir Alkalin Manganez"
 #: src/devices/gpu/mod.rs:279 src/devices/gpu/mod.rs:289
 #: src/devices/link/mod.rs:54 src/devices/link/wifi.rs:167
 #: src/devices/npu/mod.rs:260 src/devices/npu/mod.rs:266
-#: src/ui/dialogs/app_dialog.rs:155 src/ui/dialogs/process_dialog.rs:133
+#: src/ui/dialogs/app_dialog.rs:145 src/ui/dialogs/process_dialog.rs:133
 #: src/ui/dialogs/process_dialog.rs:137 src/ui/dialogs/process_dialog.rs:146
 #: src/ui/dialogs/process_dialog.rs:148 src/ui/dialogs/process_dialog.rs:171
 #: src/ui/dialogs/process_dialog.rs:178 src/ui/dialogs/process_dialog.rs:185
-#: src/ui/dialogs/process_dialog.rs:192 src/ui/pages/applications/mod.rs:466
-#: src/ui/pages/applications/mod.rs:494 src/ui/pages/battery.rs:208
+#: src/ui/dialogs/process_dialog.rs:192 src/ui/pages/applications/mod.rs:459
+#: src/ui/pages/applications/mod.rs:489 src/ui/pages/battery.rs:208
 #: src/ui/pages/battery.rs:228 src/ui/pages/battery.rs:234
 #: src/ui/pages/battery.rs:237 src/ui/pages/battery.rs:272
 #: src/ui/pages/cpu.rs:246 src/ui/pages/cpu.rs:261 src/ui/pages/cpu.rs:281
@@ -976,9 +981,9 @@ msgstr "Şarj Edilebilir Alkalin Manganez"
 #: src/ui/pages/network.rs:276 src/ui/pages/network.rs:286
 #: src/ui/pages/network.rs:295 src/ui/pages/network.rs:304
 #: src/ui/pages/network.rs:383 src/ui/pages/network.rs:397
-#: src/ui/pages/processes/mod.rs:574 src/ui/pages/processes/mod.rs:589
-#: src/ui/pages/processes/mod.rs:604 src/ui/pages/processes/mod.rs:619
-#: src/ui/pages/processes/mod.rs:743 src/ui/pages/processes/mod.rs:745
+#: src/ui/pages/processes/mod.rs:545 src/ui/pages/processes/mod.rs:560
+#: src/ui/pages/processes/mod.rs:575 src/ui/pages/processes/mod.rs:590
+#: src/ui/pages/processes/mod.rs:714 src/ui/pages/processes/mod.rs:716
 #: src/utils/units.rs:354
 msgid "N/A"
 msgstr "Bilinmiyor"
@@ -1163,74 +1168,74 @@ msgstr "Ağ Arayüzü"
 msgid "CPU {}"
 msgstr "İşlemci {}"
 
-#: src/ui/pages/applications/application_entry.rs:188
-#: src/ui/pages/processes/process_entry.rs:211
+#: src/ui/pages/applications/application_entry.rs:161
+#: src/ui/pages/processes/process_entry.rs:186
 msgid "No"
 msgstr "Hayır"
 
-#: src/ui/pages/applications/application_entry.rs:189
-#: src/ui/pages/processes/process_entry.rs:212
+#: src/ui/pages/applications/application_entry.rs:162
+#: src/ui/pages/processes/process_entry.rs:187
 msgid "Yes (AppImage)"
 msgstr "Evet (AppImage)"
 
-#: src/ui/pages/applications/application_entry.rs:190
-#: src/ui/pages/processes/process_entry.rs:213
+#: src/ui/pages/applications/application_entry.rs:163
+#: src/ui/pages/processes/process_entry.rs:188
 msgid "Yes (Flatpak)"
 msgstr "Evet (Flatpak)"
 
 #. Translators: "Portable" is the name of the containerization method used, please keep it as is
-#: src/ui/pages/applications/application_entry.rs:192
-#: src/ui/pages/processes/process_entry.rs:215
+#: src/ui/pages/applications/application_entry.rs:165
+#: src/ui/pages/processes/process_entry.rs:190
 msgid "Yes (Portable)"
 msgstr "Evet (Portable)"
 
-#: src/ui/pages/applications/application_entry.rs:193
-#: src/ui/pages/processes/process_entry.rs:216
+#: src/ui/pages/applications/application_entry.rs:166
+#: src/ui/pages/processes/process_entry.rs:191
 msgid "Yes (Snap)"
 msgstr "Evet (Snap)"
 
-#: src/ui/pages/applications/mod.rs:848
+#: src/ui/pages/applications/mod.rs:850
 #, rust-format
 msgid "Running Apps: {}"
 msgstr "Çalışan Uygulamalar: {}"
 
-#: src/ui/pages/applications/mod.rs:888 src/ui/pages/processes/mod.rs:1172
+#: src/ui/pages/applications/mod.rs:890 src/ui/pages/processes/mod.rs:1143
 msgid "Cancel"
 msgstr "İptal"
 
-#: src/ui/pages/applications/mod.rs:934
+#: src/ui/pages/applications/mod.rs:936
 msgid "App"
 msgstr "Uygulama"
 
 # Konumu gereği başlık düzeni kullanıldı
-#: src/ui/pages/applications/mod.rs:990 src/ui/pages/processes/mod.rs:1281
+#: src/ui/pages/applications/mod.rs:1027 src/ui/pages/processes/mod.rs:1287
 #, rust-format
 msgid "End {}?"
 msgstr "{} Sonlandırılsın Mı?"
 
 # Konumu gereği başlık düzeni kullanıldı
-#: src/ui/pages/applications/mod.rs:991 src/ui/pages/processes/mod.rs:1282
+#: src/ui/pages/applications/mod.rs:1028 src/ui/pages/processes/mod.rs:1288
 #, rust-format
 msgid "Halt {}?"
 msgstr "{} Durdurulsun Mu?"
 
 # Konumu gereği başlık düzeni kullanıldı
-#: src/ui/pages/applications/mod.rs:992 src/ui/pages/processes/mod.rs:1283
+#: src/ui/pages/applications/mod.rs:1029 src/ui/pages/processes/mod.rs:1289
 #, rust-format
 msgid "Kill {}?"
 msgstr "{} Öldürülsün Mü?"
 
 # Konumu gereği başlık düzeni kullanıldı
-#: src/ui/pages/applications/mod.rs:993 src/ui/pages/processes/mod.rs:1284
+#: src/ui/pages/applications/mod.rs:1030 src/ui/pages/processes/mod.rs:1290
 #, rust-format
 msgid "Continue {}?"
 msgstr "{} Sürdürülsün Mü?"
 
-#: src/ui/pages/applications/mod.rs:999 src/ui/pages/processes/mod.rs:1319
+#: src/ui/pages/applications/mod.rs:1036 src/ui/pages/processes/mod.rs:1325
 msgid "Unsaved work might be lost"
 msgstr "Kaydedilmemiş çalışmalar yitebilir"
 
-#: src/ui/pages/applications/mod.rs:1001
+#: src/ui/pages/applications/mod.rs:1038
 msgid ""
 "Halting an app can come with serious risks such as losing data and security "
 "implications. Use with caution."
@@ -1238,7 +1243,7 @@ msgstr ""
 "Uygulamanın durdurulması, veri yitimi ve güvenlik etkileri gibi ciddi "
 "risklere neden olabilir. Dikkatli kullanın."
 
-#: src/ui/pages/applications/mod.rs:1004
+#: src/ui/pages/applications/mod.rs:1041
 msgid ""
 "Killing an app can come with serious risks such as losing data and security "
 "implications. Use with caution."
@@ -1321,34 +1326,34 @@ msgstr "Alınıyor"
 msgid "Sending"
 msgstr "Gönderiliyor"
 
-#: src/ui/pages/processes/mod.rs:1123
+#: src/ui/pages/processes/mod.rs:1094
 #, rust-format
 msgid "Running Processes: {}"
 msgstr "Çalışan Süreçler: {}"
 
-#: src/ui/pages/processes/mod.rs:1221
+#: src/ui/pages/processes/mod.rs:1192
 msgid "Process"
 msgstr "Süreç"
 
-#: src/ui/pages/processes/mod.rs:1291
+#: src/ui/pages/processes/mod.rs:1297
 #, rust-format
 msgid "End process?"
 msgid_plural "End {} processes?"
 msgstr[0] "{} süreç sonlandırılsın mı?"
 
-#: src/ui/pages/processes/mod.rs:1297
+#: src/ui/pages/processes/mod.rs:1303
 #, rust-format
 msgid "Halt process?"
 msgid_plural "Halt {} processes?"
 msgstr[0] "{} süreç duraklatılsın mı?"
 
-#: src/ui/pages/processes/mod.rs:1303 src/ui/pages/processes/mod.rs:1309
+#: src/ui/pages/processes/mod.rs:1309 src/ui/pages/processes/mod.rs:1315
 #, rust-format
 msgid "Kill process?"
 msgid_plural "Kill {} processes?"
 msgstr[0] "{} süreç öldürülsün mü?"
 
-#: src/ui/pages/processes/mod.rs:1321
+#: src/ui/pages/processes/mod.rs:1327
 msgid ""
 "Halting a process can come with serious risks such as losing data and "
 "security implications. Use with caution."
@@ -1356,7 +1361,7 @@ msgstr ""
 "Sürecin durdurulması, veri yitimi ve güvenlik etkileri gibi ciddi risklere "
 "neden olabilir. Dikkatli kullanın."
 
-#: src/ui/pages/processes/mod.rs:1324
+#: src/ui/pages/processes/mod.rs:1330
 msgid ""
 "Killing a process can come with serious risks such as losing data and "
 "security implications. Use with caution."
@@ -1364,114 +1369,114 @@ msgstr ""
 "Süreci öldürmek, veri yitimi ve güvenlik etkileri gibi ciddi risklere neden "
 "olabilir. Dikkatli kullanın."
 
-#: src/ui/window.rs:471
+#: src/ui/window.rs:485
 #, rust-format
 msgid "GPU {}"
 msgstr "Ekran Kartı {}"
 
-#: src/ui/window.rs:500
+#: src/ui/window.rs:514
 #, rust-format
 msgid "NPU {}"
 msgstr "YZ Çekirdeği {}"
 
-#: src/ui/window.rs:502
+#: src/ui/window.rs:516
 msgid "NPU"
 msgstr "YZ Çekirdeği"
 
-#: src/ui/window.rs:1200
+#: src/ui/window.rs:1214
 #, rust-format
 msgid "Successfully adjusted {}"
 msgstr "{} başarıyla ayarlandı"
 
-#: src/ui/window.rs:1201
+#: src/ui/window.rs:1215
 #, rust-format
 msgid "There was a problem adjusting {}"
 msgstr "{} ayarlanırken sorun oluştu"
 
-#: src/ui/window.rs:1283
+#: src/ui/window.rs:1297
 #, rust-format
 msgid "Successfully ended {}"
 msgstr "{} sonlandırıldı"
 
-#: src/ui/window.rs:1284
+#: src/ui/window.rs:1298
 #, rust-format
 msgid "Successfully halted {}"
 msgstr "{} durduruldu"
 
-#: src/ui/window.rs:1285
+#: src/ui/window.rs:1299
 #, rust-format
 msgid "Successfully killed {}"
 msgstr "{} öldürüldü"
 
-#: src/ui/window.rs:1286
+#: src/ui/window.rs:1300
 #, rust-format
 msgid "Successfully continued {}"
 msgstr "{} sürdürüldü"
 
-#: src/ui/window.rs:1293
+#: src/ui/window.rs:1307
 #, rust-format
 msgid "Successfully ended the process"
 msgid_plural "Successfully ended {} processes"
 msgstr[0] "{} süreç sonlandırıldı"
 
-#: src/ui/window.rs:1299
+#: src/ui/window.rs:1313
 #, rust-format
 msgid "Successfully halted the process"
 msgid_plural "Successfully halted {} processes"
 msgstr[0] "{} süreç durduruldu"
 
-#: src/ui/window.rs:1305
+#: src/ui/window.rs:1319
 #, rust-format
 msgid "Successfully killed the process"
 msgid_plural "Successfully killed {} processes"
 msgstr[0] "{} süreç öldürüldü"
 
-#: src/ui/window.rs:1311
+#: src/ui/window.rs:1325
 #, rust-format
 msgid "Successfully continued the process"
 msgid_plural "Successfully continued {} processes"
 msgstr[0] "{} süreç sürdürüldü"
 
-#: src/ui/window.rs:1322
+#: src/ui/window.rs:1336
 #, rust-format
 msgid "There was a problem ending a process"
 msgid_plural "There were problems ending {} processes"
 msgstr[0] "{} süreci sonlandırmakta sorun vardı"
 
-#: src/ui/window.rs:1328
+#: src/ui/window.rs:1342
 #, rust-format
 msgid "There was a problem halting a process"
 msgid_plural "There were problems halting {} processes"
 msgstr[0] "{} süreci durdurmakta sorun vardı"
 
-#: src/ui/window.rs:1334
+#: src/ui/window.rs:1348
 #, rust-format
 msgid "There was a problem killing a process"
 msgid_plural "There were problems killing {} processes"
 msgstr[0] "{} süreci öldürmekte sorun vardı"
 
-#: src/ui/window.rs:1340
+#: src/ui/window.rs:1354
 #, rust-format
 msgid "There was a problem continuing a process"
 msgid_plural "There were problems continuing {} processes"
 msgstr[0] "{} süreci sürdürmekte sorun vardı"
 
-#: src/ui/window.rs:1350
+#: src/ui/window.rs:1364
 #, rust-format
 msgid "There was a problem ending {}"
 msgstr "{} sonlandırmakta sorun vardı"
 
-#: src/ui/window.rs:1351
+#: src/ui/window.rs:1365
 #, rust-format
 msgid "There was a problem halting {}"
 msgstr "{} durdurmakta sorun vardı"
 
-#: src/ui/window.rs:1352
+#: src/ui/window.rs:1366
 #, rust-format
 msgid "There was a problem killing {}"
 msgstr "{} sürdürmekte sorun vardı"
 
-#: src/ui/window.rs:1353
+#: src/ui/window.rs:1367
 #, rust-format
 msgid "There was a problem continuing {}"
 msgstr "{} sürdürmekte sorun vardı"

@@ -32,6 +32,7 @@ use super::pages::applications;
 use super::pages::gpu::ResGPU;
 use super::pages::network::ResNetwork;
 use super::pages::npu::ResNPU;
+use super::pages::processes;
 
 #[derive(Debug, Clone)]
 pub enum Action {
@@ -259,6 +260,7 @@ impl MainWindow {
             self.init_gpu_pages(&gpus);
         }
 
+        imp.resources_sidebar.add_separator_after(processes::TAB_ID);
         imp.resources_sidebar.set_stack(&imp.content_stack);
 
         if ARGS.disable_process_monitoring {
@@ -438,6 +440,18 @@ impl MainWindow {
             if selected.len() == 1 {
                 imp.processes.open_info_dialog(&selected[0]);
             }
+        }
+    }
+
+    pub fn shortcut_information_context_menu(&self) {
+        let imp = self.imp();
+
+        let selected_page = self.get_selected_page().unwrap();
+
+        if selected_page.is::<ResApplications>() {
+            imp.apps.show_context_menu_for_focus();
+        } else if selected_page.is::<ResProcesses>() {
+            imp.processes.show_context_menu_for_focus();
         }
     }
 

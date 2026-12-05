@@ -219,7 +219,7 @@ impl Process {
             executable_path,
             executable_name,
             data: process_data,
-            icon: ThemedIcon::new("generic-process").into(),
+            icon: ThemedIcon::new("generic-process-symbolic").into(),
             cpu_time_last: 0,
             timestamp_last: 0,
             read_bytes_last,
@@ -457,38 +457,31 @@ impl Process {
         }
     }
 
+    fn time_delta_ms(&self) -> Option<u64> {
+        if self.timestamp_last == 0 {
+            return None;
+        }
+
+        self.data
+            .timestamp
+            .checked_sub(self.timestamp_last)
+            .filter(|delta| *delta > 0)
+    }
+
+    fn io_speed(&self, bytes: Option<u64>, bytes_last: Option<u64>) -> Option<f64> {
+        let (bytes, bytes_last) = bytes.zip(bytes_last)?;
+
+        Some(bytes_per_second(bytes, bytes_last, self.time_delta_ms()))
+    }
+
     #[must_use]
     pub fn read_speed(&self) -> Option<f64> {
-        if let (Some(read_bytes), Some(read_bytes_last)) =
-            (self.data.read_bytes, self.read_bytes_last)
-        {
-            if self.timestamp_last == 0 {
-                Some(0.0)
-            } else {
-                let bytes_delta = read_bytes.saturating_sub(read_bytes_last) as f64;
-                let time_delta = self.data.timestamp.saturating_sub(self.timestamp_last) as f64;
-                Some((bytes_delta / time_delta) * 1000.0)
-            }
-        } else {
-            None
-        }
+        self.io_speed(self.data.read_bytes, self.read_bytes_last)
     }
 
     #[must_use]
     pub fn write_speed(&self) -> Option<f64> {
-        if let (Some(write_bytes), Some(write_bytes_last)) =
-            (self.data.write_bytes, self.write_bytes_last)
-        {
-            if self.timestamp_last == 0 {
-                Some(0.0)
-            } else {
-                let bytes_delta = write_bytes.saturating_sub(write_bytes_last) as f64;
-                let time_delta = self.data.timestamp.saturating_sub(self.timestamp_last) as f64;
-                Some((bytes_delta / time_delta) * 1000.0)
-            }
-        } else {
-            None
-        }
+        self.io_speed(self.data.write_bytes, self.write_bytes_last)
     }
 
     #[must_use]
@@ -592,4 +585,12 @@ impl Process {
             Some(cmdline.replace('\0', " "))
         }
     }
+}
+
+fn bytes_per_second(bytes: u64, bytes_last: u64, time_delta_ms: Option<u64>) -> f64 {
+    let Some(time_delta_ms) = time_delta_ms.filter(|delta| *delta > 0) else {
+        return 0.0;
+    };
+
+    (bytes.saturating_sub(bytes_last) as f64 / time_delta_ms as f64 * 1000.0).finite_or_default()
 }

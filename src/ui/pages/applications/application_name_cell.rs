@@ -1,6 +1,8 @@
 use adw::{glib::property::PropertySet, prelude::*, subclass::prelude::*};
-use gtk::{gio::Icon, glib};
+use gtk::{ListItem, gio::Icon, glib};
 use log::trace;
+
+use crate::ui::icon_is_symbolic;
 
 mod imp {
     use std::cell::{Cell, RefCell};
@@ -28,8 +30,7 @@ mod imp {
         tooltip: Cell<glib::GString>,
         #[property(get = Self::icon, set = Self::set_icon, type = Icon)]
         icon: RefCell<Icon>,
-        #[property(get, set = Self::set_symbolic)]
-        symbolic: Cell<bool>,
+        pub list_item: glib::WeakRef<ListItem>,
     }
 
     impl Default for ResApplicationNameCell {
@@ -39,8 +40,8 @@ mod imp {
                 inscription: Default::default(),
                 name: Default::default(),
                 tooltip: Default::default(),
-                icon: RefCell::new(ThemedIcon::new("generic-process").into()),
-                symbolic: Default::default(),
+                icon: RefCell::new(ThemedIcon::new("generic-process-symbolic").into()),
+                list_item: Default::default(),
             }
         }
     }
@@ -75,7 +76,7 @@ mod imp {
         pub fn icon(&self) -> Icon {
             let icon = self
                 .icon
-                .replace_with(|_| ThemedIcon::new("generic-process").into());
+                .replace_with(|_| ThemedIcon::new("generic-process-symbolic").into());
             self.icon.set(icon.clone());
 
             icon
@@ -84,7 +85,9 @@ mod imp {
         pub fn set_icon(&self, icon: &Icon) {
             let current_icon = self
                 .icon
-                .replace_with(|_| ThemedIcon::new("generic-process").into());
+                .replace_with(|_| ThemedIcon::new("generic-process-symbolic").into());
+
+            self.apply_icon_style(icon);
 
             if &current_icon == icon {
                 self.icon.set(current_icon);
@@ -96,10 +99,8 @@ mod imp {
             self.icon.set(icon.clone());
         }
 
-        pub fn set_symbolic(&self, symbolic: bool) {
-            self.symbolic.set(symbolic);
-
-            if symbolic {
+        fn apply_icon_style(&self, icon: &Icon) {
+            if icon_is_symbolic(icon) {
                 self.image.set_css_classes(&["bubble"]);
                 self.image.set_pixel_size(16);
             } else {
@@ -165,5 +166,13 @@ impl ResApplicationNameCell {
         trace!("Creating ResApplicationNameCell GObject…");
 
         glib::Object::new::<Self>()
+    }
+
+    pub fn set_list_item(&self, item: &ListItem) {
+        self.imp().list_item.set(Some(item));
+    }
+
+    pub fn list_item(&self) -> Option<ListItem> {
+        self.imp().list_item.upgrade()
     }
 }

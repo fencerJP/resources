@@ -10,8 +10,8 @@ msgstr ""
 "Project-Id-Version: resources-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/Incubator/resources/"
 "issues/\n"
-"POT-Creation-Date: 2026-10-16 17:39+0000\n"
-"PO-Revision-Date: 2026-10-19 08:07+0800\n"
+"POT-Creation-Date: 2026-11-28 00:29+0000\n"
+"PO-Revision-Date: 2026-11-28 10:15+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -23,7 +23,7 @@ msgstr ""
 
 #: data/org.gnome.Resources.desktop.in.in:2
 #: data/org.gnome.Resources.metainfo.xml.in.in:4 data/resources/ui/window.ui:22
-#: src/application.rs:284
+#: src/application.rs:296
 msgid "Resources"
 msgstr "资源"
 
@@ -61,8 +61,8 @@ msgstr "处理器"
 #: data/resources/ui/dialogs/settings_dialog.ui:118
 #: data/resources/ui/dialogs/settings_dialog.ui:210
 #: data/resources/ui/window.ui:175 data/resources/ui/window.ui:182
-#: src/ui/pages/applications/mod.rs:427 src/ui/pages/memory.rs:166
-#: src/ui/pages/memory.rs:252 src/ui/pages/processes/mod.rs:532
+#: src/ui/pages/applications/mod.rs:417 src/ui/pages/memory.rs:166
+#: src/ui/pages/memory.rs:252 src/ui/pages/processes/mod.rs:503
 msgid "Memory"
 msgstr "内存"
 
@@ -71,8 +71,8 @@ msgstr "内存"
 #: data/resources/ui/dialogs/process_dialog.ui:118
 #: data/resources/ui/dialogs/settings_dialog.ui:148
 #: data/resources/ui/dialogs/settings_dialog.ui:240
-#: src/ui/pages/applications/mod.rs:517 src/ui/pages/gpu.rs:124
-#: src/ui/pages/processes/mod.rs:628 src/ui/window.rs:473
+#: src/ui/pages/applications/mod.rs:507 src/ui/pages/gpu.rs:124
+#: src/ui/pages/processes/mod.rs:599 src/ui/window.rs:485
 msgid "GPU"
 msgstr "显卡"
 
@@ -150,8 +150,8 @@ msgstr "占用"
 #: data/resources/ui/dialogs/settings_dialog.ui:123
 #: data/resources/ui/dialogs/settings_dialog.ui:215
 #: data/resources/ui/window.ui:144 data/resources/ui/window.ui:151
-#: src/ui/pages/applications/mod.rs:441 src/ui/pages/cpu.rs:131
-#: src/ui/pages/processes/mod.rs:547 src/ui/window.rs:286
+#: src/ui/pages/applications/mod.rs:431 src/ui/pages/cpu.rs:131
+#: src/ui/pages/processes/mod.rs:518 src/ui/window.rs:286
 msgid "Processor"
 msgstr "处理器"
 
@@ -159,8 +159,8 @@ msgstr "处理器"
 #: data/resources/ui/dialogs/process_dialog.ui:73
 #: data/resources/ui/dialogs/settings_dialog.ui:168
 #: data/resources/ui/dialogs/settings_dialog.ui:280
-#: src/ui/pages/applications/mod.rs:573 src/ui/pages/memory.rs:258
-#: src/ui/pages/processes/mod.rs:756
+#: src/ui/pages/applications/mod.rs:563 src/ui/pages/memory.rs:258
+#: src/ui/pages/processes/mod.rs:727
 msgid "Swap"
 msgstr "交换空间"
 
@@ -168,7 +168,7 @@ msgstr "交换空间"
 #: data/resources/ui/dialogs/process_dialog.ui:78
 #: data/resources/ui/dialogs/settings_dialog.ui:128
 #: data/resources/ui/dialogs/settings_dialog.ui:220
-#: src/ui/pages/applications/mod.rs:461 src/ui/pages/processes/mod.rs:568
+#: src/ui/pages/applications/mod.rs:451 src/ui/pages/processes/mod.rs:539
 msgid "Drive Read"
 msgstr "驱动器读取"
 
@@ -176,7 +176,7 @@ msgstr "驱动器读取"
 #: data/resources/ui/dialogs/process_dialog.ui:87
 #: data/resources/ui/dialogs/settings_dialog.ui:133
 #: data/resources/ui/dialogs/settings_dialog.ui:225
-#: src/ui/pages/applications/mod.rs:475 src/ui/pages/processes/mod.rs:583
+#: src/ui/pages/applications/mod.rs:465 src/ui/pages/processes/mod.rs:554
 msgid "Drive Read Total"
 msgstr "驱动器总读取量"
 
@@ -184,7 +184,7 @@ msgstr "驱动器总读取量"
 #: data/resources/ui/dialogs/process_dialog.ui:96
 #: data/resources/ui/dialogs/settings_dialog.ui:138
 #: data/resources/ui/dialogs/settings_dialog.ui:230
-#: src/ui/pages/applications/mod.rs:489 src/ui/pages/processes/mod.rs:598
+#: src/ui/pages/applications/mod.rs:479 src/ui/pages/processes/mod.rs:569
 msgid "Drive Write"
 msgstr "驱动器写入"
 
@@ -192,7 +192,7 @@ msgstr "驱动器写入"
 #: data/resources/ui/dialogs/process_dialog.ui:105
 #: data/resources/ui/dialogs/settings_dialog.ui:143
 #: data/resources/ui/dialogs/settings_dialog.ui:235
-#: src/ui/pages/applications/mod.rs:503 src/ui/pages/processes/mod.rs:613
+#: src/ui/pages/applications/mod.rs:493 src/ui/pages/processes/mod.rs:584
 msgid "Drive Write Total"
 msgstr "驱动器总写入量"
 
@@ -200,7 +200,7 @@ msgstr "驱动器总写入量"
 #: data/resources/ui/dialogs/process_dialog.ui:127
 #: data/resources/ui/dialogs/settings_dialog.ui:153
 #: data/resources/ui/dialogs/settings_dialog.ui:245
-#: src/ui/pages/applications/mod.rs:531 src/ui/pages/processes/mod.rs:643
+#: src/ui/pages/applications/mod.rs:521 src/ui/pages/processes/mod.rs:614
 msgid "Video Memory"
 msgstr "显存"
 
@@ -208,7 +208,7 @@ msgstr "显存"
 #: data/resources/ui/dialogs/process_dialog.ui:136
 #: data/resources/ui/dialogs/settings_dialog.ui:158
 #: data/resources/ui/dialogs/settings_dialog.ui:250
-#: src/ui/pages/applications/mod.rs:545 src/ui/pages/processes/mod.rs:658
+#: src/ui/pages/applications/mod.rs:535 src/ui/pages/processes/mod.rs:629
 msgid "Video Encoder"
 msgstr "视频编码器"
 
@@ -216,7 +216,7 @@ msgstr "视频编码器"
 #: data/resources/ui/dialogs/process_dialog.ui:145
 #: data/resources/ui/dialogs/settings_dialog.ui:163
 #: data/resources/ui/dialogs/settings_dialog.ui:255
-#: src/ui/pages/applications/mod.rs:559 src/ui/pages/processes/mod.rs:673
+#: src/ui/pages/applications/mod.rs:549 src/ui/pages/processes/mod.rs:644
 msgid "Video Decoder"
 msgstr "视频解码器"
 
@@ -255,37 +255,37 @@ msgstr "进程信息"
 
 #: data/resources/ui/dialogs/process_dialog.ui:154
 #: data/resources/ui/dialogs/settings_dialog.ui:260
-#: src/ui/pages/processes/mod.rs:688
+#: src/ui/pages/processes/mod.rs:659
 msgid "Total CPU Time"
 msgstr "总处理器时间"
 
 #: data/resources/ui/dialogs/process_dialog.ui:163
 #: data/resources/ui/dialogs/settings_dialog.ui:265
-#: src/ui/pages/processes/mod.rs:702
+#: src/ui/pages/processes/mod.rs:673
 msgid "User CPU Time"
 msgstr "用户处理器时间"
 
 #: data/resources/ui/dialogs/process_dialog.ui:172
 #: data/resources/ui/dialogs/settings_dialog.ui:270
-#: src/ui/pages/processes/mod.rs:716
+#: src/ui/pages/processes/mod.rs:687
 msgid "System CPU Time"
 msgstr "系统处理器时间"
 
 #: data/resources/ui/dialogs/process_dialog.ui:186
 #: data/resources/ui/dialogs/settings_dialog.ui:200
-#: src/ui/pages/processes/mod.rs:504
+#: src/ui/pages/processes/mod.rs:475
 msgid "Process ID"
 msgstr "进程 ID"
 
 #: data/resources/ui/dialogs/process_dialog.ui:204
 #: data/resources/ui/dialogs/settings_dialog.ui:290
-#: src/ui/pages/processes/mod.rs:786
+#: src/ui/pages/processes/mod.rs:757
 msgid "Commandline"
 msgstr "命令行"
 
 #: data/resources/ui/dialogs/process_dialog.ui:213
 #: data/resources/ui/dialogs/settings_dialog.ui:205
-#: src/ui/pages/processes/mod.rs:518
+#: src/ui/pages/processes/mod.rs:489
 msgid "User"
 msgstr "用户"
 
@@ -315,7 +315,7 @@ msgstr "进程的优先级由友好度决定。友好度数值越低，优先级
 
 #: data/resources/ui/dialogs/process_options_dialog.ui:86
 #: data/resources/ui/dialogs/settings_dialog.ui:275
-#: src/ui/pages/processes/mod.rs:730
+#: src/ui/pages/processes/mod.rs:701
 msgid "Priority"
 msgstr "优先级"
 
@@ -461,7 +461,7 @@ msgstr "如果启用，所有核心的总占用会除以核心数量"
 
 #: data/resources/ui/dialogs/settings_dialog.ui:112
 #: data/resources/ui/window.ui:64 data/resources/ui/window.ui:71
-#: src/ui/pages/applications/mod.rs:140
+#: src/ui/pages/applications/mod.rs:138
 msgid "Apps"
 msgstr "应用"
 
@@ -472,13 +472,13 @@ msgstr "信息栏"
 
 #: data/resources/ui/dialogs/settings_dialog.ui:173
 #: data/resources/ui/dialogs/settings_dialog.ui:285
-#: src/ui/pages/applications/mod.rs:587 src/ui/pages/processes/mod.rs:771
+#: src/ui/pages/applications/mod.rs:577 src/ui/pages/processes/mod.rs:742
 msgid "Combined Memory"
 msgstr "聚合内存"
 
 #: data/resources/ui/dialogs/settings_dialog.ui:183
 #: data/resources/ui/window.ui:104 data/resources/ui/window.ui:111
-#: src/ui/pages/processes/mod.rs:182
+#: src/ui/pages/processes/mod.rs:180
 msgid "Processes"
 msgstr "进程"
 
@@ -523,25 +523,25 @@ msgstr "虚拟网络接口指的是如网桥或 VPN 隧道等"
 
 #: data/resources/ui/pages/applications.ui:6
 #: data/resources/ui/pages/applications.ui:26
-#: src/ui/pages/applications/mod.rs:1014
+#: src/ui/pages/applications/mod.rs:1043
 msgid "Kill App"
 msgstr "杀死应用"
 
 #: data/resources/ui/pages/applications.ui:10
 #: data/resources/ui/pages/applications.ui:30
-#: src/ui/pages/applications/mod.rs:1013
+#: src/ui/pages/applications/mod.rs:1042
 msgid "Halt App"
 msgstr "暂停应用"
 
 #: data/resources/ui/pages/applications.ui:14
 #: data/resources/ui/pages/applications.ui:34
-#: src/ui/pages/applications/mod.rs:1015
+#: src/ui/pages/applications/mod.rs:1044
 msgid "Continue App"
 msgstr "继续应用"
 
 #: data/resources/ui/pages/applications.ui:22
 #: data/resources/ui/pages/applications.ui:101
-#: src/ui/pages/applications/mod.rs:1012
+#: src/ui/pages/applications/mod.rs:1041
 msgid "End App"
 msgstr "结束应用"
 
@@ -745,17 +745,17 @@ msgid "Memory Frequency"
 msgstr "内存频率"
 
 #: data/resources/ui/pages/processes.ui:6
-#: data/resources/ui/pages/processes.ui:42 src/ui/pages/processes/mod.rs:1334
+#: data/resources/ui/pages/processes.ui:42 src/ui/pages/processes/mod.rs:1344
 msgid "Kill Process"
 msgstr "杀死进程"
 
 #: data/resources/ui/pages/processes.ui:10
-#: data/resources/ui/pages/processes.ui:46 src/ui/pages/processes/mod.rs:1333
+#: data/resources/ui/pages/processes.ui:46 src/ui/pages/processes/mod.rs:1343
 msgid "Halt Process"
 msgstr "暂停进程"
 
 #: data/resources/ui/pages/processes.ui:14
-#: data/resources/ui/pages/processes.ui:50 src/ui/pages/processes/mod.rs:1335
+#: data/resources/ui/pages/processes.ui:50 src/ui/pages/processes/mod.rs:1345
 msgid "Continue Process"
 msgstr "继续进程"
 
@@ -775,12 +775,12 @@ msgid "Continue Processes"
 msgstr "继续进程"
 
 #: data/resources/ui/pages/processes.ui:38
-#: data/resources/ui/pages/processes.ui:162 src/ui/pages/processes/mod.rs:821
-#: src/ui/pages/processes/mod.rs:1332
+#: data/resources/ui/pages/processes.ui:162 src/ui/pages/processes/mod.rs:792
+#: src/ui/pages/processes/mod.rs:1342
 msgid "End Process"
 msgstr "结束进程"
 
-#: data/resources/ui/pages/processes.ui:70 src/ui/pages/processes/mod.rs:825
+#: data/resources/ui/pages/processes.ui:70 src/ui/pages/processes/mod.rs:796
 msgid "End Processes"
 msgstr "结束进程"
 
@@ -813,42 +813,47 @@ msgctxt "shortcut window"
 msgid "Toggle Sidebar"
 msgstr "切换侧边栏"
 
-#: data/resources/ui/shortcuts.ui:35
+#: data/resources/ui/shortcuts.ui:33
+msgctxt "shortcut window"
+msgid "Open Context Menu"
+msgstr "打开上下文菜单"
+
+#: data/resources/ui/shortcuts.ui:41
 msgctxt "shortcut window"
 msgid "Apps/Processes"
 msgstr "应用/进程"
 
-#: data/resources/ui/shortcuts.ui:38
+#: data/resources/ui/shortcuts.ui:44
 msgctxt "shortcut window"
 msgid "Toggle Search Field"
 msgstr "切换搜索栏"
 
-#: data/resources/ui/shortcuts.ui:44
+#: data/resources/ui/shortcuts.ui:50
 msgctxt "shortcut window"
 msgid "End App/Process"
 msgstr "结束应用/进程"
 
-#: data/resources/ui/shortcuts.ui:50
+#: data/resources/ui/shortcuts.ui:56
 msgctxt "shortcut window"
 msgid "Kill App/Process"
 msgstr "杀死应用/进程"
 
-#: data/resources/ui/shortcuts.ui:56
+#: data/resources/ui/shortcuts.ui:62
 msgctxt "shortcut window"
 msgid "Halt App/Process"
 msgstr "暂停应用/进程"
 
-#: data/resources/ui/shortcuts.ui:62
+#: data/resources/ui/shortcuts.ui:68
 msgctxt "shortcut window"
 msgid "Continue App/Process"
 msgstr "继续应用/进程"
 
-#: data/resources/ui/shortcuts.ui:68
+#: data/resources/ui/shortcuts.ui:74
 msgctxt "shortcut window"
 msgid "Show Information for App/Process"
 msgstr "显示应用/进程信息"
 
-#: data/resources/ui/shortcuts.ui:74
+#: data/resources/ui/shortcuts.ui:80
 msgctxt "shortcut window"
 msgid "Show Process Options"
 msgstr "显示进程选项"
@@ -879,7 +884,7 @@ msgstr "切换搜索栏"
 
 #. Translator credits. Replace "translator-credits" with your name/username, and optionally an email or URL.
 #. One name per line, please do not remove previous names.
-#: src/application.rs:297
+#: src/application.rs:309
 msgid "translator-credits"
 msgstr ""
 "Alex3236 <awa@alex3236.top>, 2024.\n"
@@ -950,8 +955,8 @@ msgstr "可充电碱性"
 #: src/ui/dialogs/process_dialog.rs:137 src/ui/dialogs/process_dialog.rs:146
 #: src/ui/dialogs/process_dialog.rs:148 src/ui/dialogs/process_dialog.rs:171
 #: src/ui/dialogs/process_dialog.rs:178 src/ui/dialogs/process_dialog.rs:185
-#: src/ui/dialogs/process_dialog.rs:192 src/ui/pages/applications/mod.rs:466
-#: src/ui/pages/applications/mod.rs:494 src/ui/pages/battery.rs:208
+#: src/ui/dialogs/process_dialog.rs:192 src/ui/pages/applications/mod.rs:456
+#: src/ui/pages/applications/mod.rs:484 src/ui/pages/battery.rs:208
 #: src/ui/pages/battery.rs:228 src/ui/pages/battery.rs:234
 #: src/ui/pages/battery.rs:237 src/ui/pages/battery.rs:272
 #: src/ui/pages/cpu.rs:246 src/ui/pages/cpu.rs:261 src/ui/pages/cpu.rs:281
@@ -968,9 +973,9 @@ msgstr "可充电碱性"
 #: src/ui/pages/network.rs:276 src/ui/pages/network.rs:286
 #: src/ui/pages/network.rs:295 src/ui/pages/network.rs:304
 #: src/ui/pages/network.rs:383 src/ui/pages/network.rs:397
-#: src/ui/pages/processes/mod.rs:574 src/ui/pages/processes/mod.rs:589
-#: src/ui/pages/processes/mod.rs:604 src/ui/pages/processes/mod.rs:619
-#: src/ui/pages/processes/mod.rs:743 src/ui/pages/processes/mod.rs:745
+#: src/ui/pages/processes/mod.rs:545 src/ui/pages/processes/mod.rs:560
+#: src/ui/pages/processes/mod.rs:575 src/ui/pages/processes/mod.rs:590
+#: src/ui/pages/processes/mod.rs:714 src/ui/pages/processes/mod.rs:716
 #: src/utils/units.rs:354
 msgid "N/A"
 msgstr "不可用"
@@ -1181,50 +1186,50 @@ msgstr "是（Portable）"
 msgid "Yes (Snap)"
 msgstr "是（Snap）"
 
-#: src/ui/pages/applications/mod.rs:848
+#: src/ui/pages/applications/mod.rs:838
 #, rust-format
 msgid "Running Apps: {}"
 msgstr "正在运行的应用：{}"
 
-#: src/ui/pages/applications/mod.rs:888 src/ui/pages/processes/mod.rs:1172
+#: src/ui/pages/applications/mod.rs:878 src/ui/pages/processes/mod.rs:1143
 msgid "Cancel"
 msgstr "取消"
 
-#: src/ui/pages/applications/mod.rs:934
+#: src/ui/pages/applications/mod.rs:924
 msgid "App"
 msgstr "应用"
 
-#: src/ui/pages/applications/mod.rs:990 src/ui/pages/processes/mod.rs:1281
+#: src/ui/pages/applications/mod.rs:1019 src/ui/pages/processes/mod.rs:1291
 #, rust-format
 msgid "End {}?"
 msgstr "结束 {}？"
 
-#: src/ui/pages/applications/mod.rs:991 src/ui/pages/processes/mod.rs:1282
+#: src/ui/pages/applications/mod.rs:1020 src/ui/pages/processes/mod.rs:1292
 #, rust-format
 msgid "Halt {}?"
 msgstr "暂停 {}？"
 
-#: src/ui/pages/applications/mod.rs:992 src/ui/pages/processes/mod.rs:1283
+#: src/ui/pages/applications/mod.rs:1021 src/ui/pages/processes/mod.rs:1293
 #, rust-format
 msgid "Kill {}?"
 msgstr "杀死 {}？"
 
-#: src/ui/pages/applications/mod.rs:993 src/ui/pages/processes/mod.rs:1284
+#: src/ui/pages/applications/mod.rs:1022 src/ui/pages/processes/mod.rs:1294
 #, rust-format
 msgid "Continue {}?"
 msgstr "继续 {}？"
 
-#: src/ui/pages/applications/mod.rs:999 src/ui/pages/processes/mod.rs:1319
+#: src/ui/pages/applications/mod.rs:1028 src/ui/pages/processes/mod.rs:1329
 msgid "Unsaved work might be lost"
 msgstr "可能会丢失未保存的工作"
 
-#: src/ui/pages/applications/mod.rs:1001
+#: src/ui/pages/applications/mod.rs:1030
 msgid ""
 "Halting an app can come with serious risks such as losing data and security "
 "implications. Use with caution."
 msgstr "暂停应用可能会带来严重的风险，例如数据丢失和安全问题。请谨慎使用。"
 
-#: src/ui/pages/applications/mod.rs:1004
+#: src/ui/pages/applications/mod.rs:1033
 msgid ""
 "Killing an app can come with serious risks such as losing data and security "
 "implications. Use with caution."
@@ -1305,153 +1310,153 @@ msgstr "正在接收"
 msgid "Sending"
 msgstr "正在发送"
 
-#: src/ui/pages/processes/mod.rs:1123
+#: src/ui/pages/processes/mod.rs:1094
 #, rust-format
 msgid "Running Processes: {}"
 msgstr "正在运行的进程：{}"
 
-#: src/ui/pages/processes/mod.rs:1221
+#: src/ui/pages/processes/mod.rs:1192
 msgid "Process"
 msgstr "进程"
 
-#: src/ui/pages/processes/mod.rs:1291
+#: src/ui/pages/processes/mod.rs:1301
 #, rust-format
 msgid "End process?"
 msgid_plural "End {} processes?"
 msgstr[0] "结束 {} 个进程？"
 
-#: src/ui/pages/processes/mod.rs:1297
+#: src/ui/pages/processes/mod.rs:1307
 #, rust-format
 msgid "Halt process?"
 msgid_plural "Halt {} processes?"
 msgstr[0] "暂停 {} 个进程？"
 
-#: src/ui/pages/processes/mod.rs:1303 src/ui/pages/processes/mod.rs:1309
+#: src/ui/pages/processes/mod.rs:1313 src/ui/pages/processes/mod.rs:1319
 #, rust-format
 msgid "Kill process?"
 msgid_plural "Kill {} processes?"
 msgstr[0] "杀死 {} 个进程？"
 
-#: src/ui/pages/processes/mod.rs:1321
+#: src/ui/pages/processes/mod.rs:1331
 msgid ""
 "Halting a process can come with serious risks such as losing data and "
 "security implications. Use with caution."
 msgstr "暂停进程可能会带来严重的风险，例如数据丢失和安全问题。请谨慎使用。"
 
-#: src/ui/pages/processes/mod.rs:1324
+#: src/ui/pages/processes/mod.rs:1334
 msgid ""
 "Killing a process can come with serious risks such as losing data and "
 "security implications. Use with caution."
 msgstr "杀死进程可能会带来严重的风险，例如数据丢失和安全问题。请谨慎使用。"
 
-#: src/ui/window.rs:471
+#: src/ui/window.rs:483
 #, rust-format
 msgid "GPU {}"
 msgstr "显卡 {}"
 
-#: src/ui/window.rs:500
+#: src/ui/window.rs:512
 #, rust-format
 msgid "NPU {}"
 msgstr "NPU {}"
 
-#: src/ui/window.rs:502
+#: src/ui/window.rs:514
 msgid "NPU"
 msgstr "NPU"
 
-#: src/ui/window.rs:1200
+#: src/ui/window.rs:1212
 #, rust-format
 msgid "Successfully adjusted {}"
 msgstr "已成功调整 {}"
 
-#: src/ui/window.rs:1201
+#: src/ui/window.rs:1213
 #, rust-format
 msgid "There was a problem adjusting {}"
 msgstr "调整 {} 时出现问题"
 
-#: src/ui/window.rs:1283
+#: src/ui/window.rs:1295
 #, rust-format
 msgid "Successfully ended {}"
 msgstr "已成功结束 {}"
 
-#: src/ui/window.rs:1284
+#: src/ui/window.rs:1296
 #, rust-format
 msgid "Successfully halted {}"
 msgstr "已成功暂停 {}"
 
-#: src/ui/window.rs:1285
+#: src/ui/window.rs:1297
 #, rust-format
 msgid "Successfully killed {}"
 msgstr "已成功杀死 {}"
 
-#: src/ui/window.rs:1286
+#: src/ui/window.rs:1298
 #, rust-format
 msgid "Successfully continued {}"
 msgstr "已成功继续 {}"
 
-#: src/ui/window.rs:1293
+#: src/ui/window.rs:1305
 #, rust-format
 msgid "Successfully ended the process"
 msgid_plural "Successfully ended {} processes"
 msgstr[0] "已成功结束 {} 个进程"
 
-#: src/ui/window.rs:1299
+#: src/ui/window.rs:1311
 #, rust-format
 msgid "Successfully halted the process"
 msgid_plural "Successfully halted {} processes"
 msgstr[0] "已成功暂停 {} 个进程"
 
-#: src/ui/window.rs:1305
+#: src/ui/window.rs:1317
 #, rust-format
 msgid "Successfully killed the process"
 msgid_plural "Successfully killed {} processes"
 msgstr[0] "已成功杀死 {} 个进程"
 
-#: src/ui/window.rs:1311
+#: src/ui/window.rs:1323
 #, rust-format
 msgid "Successfully continued the process"
 msgid_plural "Successfully continued {} processes"
 msgstr[0] "已成功继续 {} 个进程"
 
-#: src/ui/window.rs:1322
+#: src/ui/window.rs:1334
 #, rust-format
 msgid "There was a problem ending a process"
 msgid_plural "There were problems ending {} processes"
 msgstr[0] "结束 {} 个进程时出现问题"
 
-#: src/ui/window.rs:1328
+#: src/ui/window.rs:1340
 #, rust-format
 msgid "There was a problem halting a process"
 msgid_plural "There were problems halting {} processes"
 msgstr[0] "暂停 {} 个进程时出现问题"
 
-#: src/ui/window.rs:1334
+#: src/ui/window.rs:1346
 #, rust-format
 msgid "There was a problem killing a process"
 msgid_plural "There were problems killing {} processes"
 msgstr[0] "杀死 {} 个进程时出现问题"
 
-#: src/ui/window.rs:1340
+#: src/ui/window.rs:1352
 #, rust-format
 msgid "There was a problem continuing a process"
 msgid_plural "There were problems continuing {} processes"
 msgstr[0] "继续 {} 个进程时出现问题"
 
-#: src/ui/window.rs:1350
+#: src/ui/window.rs:1362
 #, rust-format
 msgid "There was a problem ending {}"
 msgstr "结束 {} 时出现问题"
 
-#: src/ui/window.rs:1351
+#: src/ui/window.rs:1363
 #, rust-format
 msgid "There was a problem halting {}"
 msgstr "暂停 {} 时出现问题"
 
-#: src/ui/window.rs:1352
+#: src/ui/window.rs:1364
 #, rust-format
 msgid "There was a problem killing {}"
 msgstr "杀死 {} 时出现问题"
 
-#: src/ui/window.rs:1353
+#: src/ui/window.rs:1365
 #, rust-format
 msgid "There was a problem continuing {}"
 msgstr "继续 {} 时出现问题"

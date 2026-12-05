@@ -15,7 +15,7 @@ use crate::nvidia::NvidiaSnapshot;
 use crate::pci_slot::PciSlot;
 use crate::proc_files::{IoFields, StatFields, StatusFields};
 use crate::pss::{self};
-use crate::util::{read_parsed, unix_as_millis};
+use crate::util::{monotonic_as_millis, read_parsed};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[cfg_attr(feature = "cli", derive(clap::ValueEnum))]
@@ -362,7 +362,7 @@ impl ProcessData {
             }
         }
 
-        let timestamp = unix_as_millis();
+        let timestamp = monotonic_as_millis();
 
         trace!("Process {pid} done");
 

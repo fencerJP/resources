@@ -23,11 +23,11 @@ const AMDXDNA_SENSOR_TYPE_COLUMN_UTILIZATION: u8 = 1;
 const IOC_WRITE: u32 = 1;
 const IOC_READ: u32 = 2;
 
-const fn ioc(dir: u32, ty: u8, nr: u8, size: usize) -> libc::c_ulong {
-    ((dir << 30) | ((ty as u32) << 8) | (nr as u32) | ((size as u32) << 16)) as libc::c_ulong
+const fn ioc(dir: u32, ty: u8, nr: u8, size: usize) -> libc::Ioctl {
+    ((dir << 30) | ((ty as u32) << 8) | (nr as u32) | ((size as u32) << 16)) as libc::Ioctl
 }
 
-const fn iowr<T>(ty: u8, nr: u8) -> libc::c_ulong {
+const fn iowr<T>(ty: u8, nr: u8) -> libc::Ioctl {
     ioc(IOC_READ | IOC_WRITE, ty, nr, std::mem::size_of::<T>())
 }
 

@@ -1,9 +1,9 @@
 use crate::config::DEVLOPMENT_BUILD;
+use crate::ui::icon_is_symbolic;
 use crate::ui::pages::applications::application_entry::ApplicationEntry;
 use crate::utils::i18n::i18n;
 use crate::utils::units::{convert_fraction, convert_speed, convert_storage};
 use adw::{prelude::*, subclass::prelude::*};
-use gtk::gio::ThemedIcon;
 use gtk::glib;
 use log::trace;
 
@@ -116,26 +116,16 @@ impl ResAppDialog {
 
         let imp = self.imp();
 
-        if app.id().is_none() // this will be the case for System Processes
-            || app
-                .icon()
-                .downcast_ref::<ThemedIcon>()
-                .is_some_and(|themed_icon| {
-                    themed_icon
-                        .names()
-                        .iter()
-                        .all(|name| name.ends_with("-symbolic"))
-                        || themed_icon
-                            .names()
-                            .iter()
-                            .all(|name| name.contains("generic-process"))
-                })
-        {
+        let icon = app.icon();
+
+        if icon_is_symbolic(&icon) {
             imp.icon.set_pixel_size(imp.icon.pixel_size() / 2);
             imp.icon.set_css_classes(&["big-bubble"]);
+        } else {
+            imp.icon.set_css_classes(&["icon-dropshadow"]);
         }
 
-        imp.icon.set_from_gicon(&app.icon());
+        imp.icon.set_from_gicon(&icon);
 
         imp.name.set_label(&app.name());
 

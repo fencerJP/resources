@@ -36,6 +36,8 @@ mod imp {
         pub rows: RefCell<HashMap<gtk::ListBoxRow, gtk::StackPage>>,
 
         pub populating: Cell<bool>,
+
+        pub separator_after: RefCell<Vec<GString>>,
     }
 
     impl Default for ResStackSidebar {
@@ -46,6 +48,7 @@ mod imp {
                 pages: RefCell::new(Rc::new(SingleSelection::new(None::<gio::ListStore>).into())),
                 rows: Default::default(),
                 populating: Default::default(),
+                separator_after: Default::default(),
             }
         }
     }
@@ -273,6 +276,18 @@ impl ResStackSidebar {
         }
     }
 
+    pub fn add_separator_after<S: AsRef<str>>(&self, tab_id: S) {
+        let imp = self.imp();
+        imp.separator_after
+            .borrow_mut()
+            .push(GString::from(tab_id.as_ref()));
+        imp.list_box.invalidate_headers();
+    }
+
+    pub fn n_rows(&self) -> usize {
+        self.imp().rows.borrow().len()
+    }
+
     pub fn set_stack(&self, stack: &gtk::Stack) {
         let imp = self.imp();
 
@@ -297,6 +312,40 @@ impl ResStackSidebar {
                 Ordering::Equal
             }
         });
+
+        imp.list_box.set_header_func(clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |row, before| {
+                let follows_separator = before.is_some_and(|before| {
+                    before
+                        .child()
+                        .and_downcast::<ResStackSidebarItem>()
+                        .is_some_and(|item| {
+                            let tab_id = item.property::<GString>("tab_id");
+                            this.imp()
+                                .separator_after
+                                .borrow()
+                                .iter()
+                                .any(|id| id.as_str() == tab_id.as_str())
+                        })
+                });
+
+                if !follows_separator {
+                    if row.header().is_some() {
+                        row.set_header(None::<&gtk::Widget>);
+                    }
+                    return;
+                }
+
+                if row.header().is_none() {
+                    let separator = gtk::Separator::new(gtk::Orientation::Horizontal);
+                    separator.set_margin_top(2);
+                    separator.set_margin_bottom(2);
+                    row.set_header(Some(&separator));
+                }
+            }
+        ));
 
         imp.list_box.connect_selected_rows_changed(clone!(
             #[weak(rename_to = this)]

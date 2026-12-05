@@ -1,4 +1,5 @@
 use adw::{ActionRow, prelude::ActionRowExt};
+use gtk::{IconLookupFlags, IconTheme, TextDirection, gdk, gio, prelude::*};
 
 use crate::{
     ui::widgets::stack_sidebar_item::UsageLabels,
@@ -120,6 +121,42 @@ fn gpu_npu_usage_string(
     }
 
     labels
+}
+
+pub fn icon_is_symbolic(icon: &gio::Icon) -> bool {
+    const SYMBOLIC_SUFFIXES: [&str; 4] = [
+        "-symbolic.svg",
+        "-symbolic-ltr.svg",
+        "-symbolic-rtl.svg",
+        ".symbolic.png",
+    ];
+
+    let display = gtk::is_initialized_main_thread()
+        .then(gdk::Display::default)
+        .flatten();
+
+    let Some(display) = display else {
+        return icon
+            .downcast_ref::<gio::ThemedIcon>()
+            .is_some_and(|themed| {
+                themed
+                    .names()
+                    .iter()
+                    .any(|name| name.ends_with("-symbolic"))
+            });
+    };
+
+    // IconPaintable::is_symbolic() is deprecated unfortunately
+    IconTheme::for_display(&display)
+        .lookup_by_gicon(icon, 16, 1, TextDirection::None, IconLookupFlags::empty())
+        .file()
+        .and_then(|file| file.basename())
+        .is_some_and(|filename| {
+            let filename = filename.to_string_lossy();
+            SYMBOLIC_SUFFIXES
+                .iter()
+                .any(|suffix| filename.ends_with(suffix))
+        })
 }
 
 pub mod dialogs;

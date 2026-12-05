@@ -25,6 +25,22 @@ pub fn unix_as_secs_f64() -> f64 {
         .as_secs_f64()
 }
 
+#[must_use]
+pub fn monotonic_as_millis() -> u64 {
+    let mut timespec = libc::timespec {
+        tv_sec: 0,
+        tv_nsec: 0,
+    };
+
+    // safety: CLOCK_MONOTONIC is a valid clock id and timespec points to a
+    // live, writable timespec on this stack frame.
+    if unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut timespec) } != 0 {
+        return 0;
+    }
+
+    timespec.tv_sec as u64 * 1000 + timespec.tv_nsec as u64 / 1_000_000
+}
+
 pub fn read_parsed<T: FromStr>(path: impl AsRef<Path>) -> Result<T>
 where
     <T as FromStr>::Err: std::error::Error + Send + Sync + 'static,
