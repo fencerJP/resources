@@ -44,6 +44,8 @@ mod imp {
         #[template_child]
         pub vram_usage: TemplateChild<ResGraphBox>,
         #[template_child]
+        pub gtt_usage: TemplateChild<ResGraphBox>,
+        #[template_child]
         pub temperature: TemplateChild<ResGraphBox>,
         #[template_child]
         pub power_usage: TemplateChild<ResPowerRow>,
@@ -107,6 +109,7 @@ mod imp {
                 encode_decode_usage: Default::default(),
                 encode_decode_combined_usage: Default::default(),
                 vram_usage: Default::default(),
+                gtt_usage: Default::default(),
                 temperature: Default::default(),
                 power_usage: Default::default(),
                 gpu_clockspeed: Default::default(),
@@ -239,6 +242,8 @@ impl ResGPU {
 
         imp.vram_usage.set_title_label(&i18n("Video Memory Usage"));
         imp.vram_usage.graph().set_graph_color(0xc0, 0x1c, 0x28);
+        imp.gtt_usage.set_title_label(&i18n("GTT Memory Usage"));
+        imp.gtt_usage.graph().set_graph_color(0xc0, 0x1c, 0x28);
 
         imp.temperature.set_title_label(&i18n("Temperature"));
         imp.temperature.graph().set_graph_color(0xa5, 0x1d, 0x2d);
@@ -287,6 +292,8 @@ impl ResGPU {
             decode_fraction,
             total_vram,
             used_vram,
+            used_gtt_mem,
+            total_gtt_mem,
             clock_speed,
             vram_speed,
             temperature,
@@ -345,6 +352,8 @@ impl ResGPU {
 
         imp.vram_usage.add_storage_point(*used_vram, *total_vram);
 
+        imp.gtt_usage.add_storage_point(*used_gtt_mem, *total_gtt_mem);
+
         imp.power_usage.set_watts_with_cap(*power_usage, *power_cap);
 
         if power_state != PowerState::Unknown
@@ -370,12 +379,33 @@ impl ResGPU {
                 power_state.to_string(),
             ));
         } else {
-            self.set_tab_usage_labels(gpu_npu_usage_string(
+            let mut tab_usage_labels = gpu_npu_usage_string(
                 *usage_fraction,
                 *used_vram,
                 *total_vram,
                 *temperature,
-            ));
+            );
+
+            if let (Some(used_gtt_mem), Some(total_gtt_mem)) =
+                (*used_gtt_mem, *total_gtt_mem)
+            {
+                tab_usage_labels.add_with_icon(
+                    "memory-symbolic",
+                    i18n("GTT Memory Usage"),
+                    convert_fraction(
+                        used_gtt_mem as f64 / total_gtt_mem as f64,
+                        true,
+                    ),
+                );
+            } else if let Some(used_gtt_mem) = *used_gtt_mem {
+                tab_usage_labels.add_with_icon(
+                    "memory-symbolic",
+                    i18n("GTT Memory Usage"),
+                    crate::utils::units::convert_storage(used_gtt_mem as f64, true),
+                );
+            }
+
+            self.set_tab_usage_labels(tab_usage_labels);
         }
     }
 }

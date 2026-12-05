@@ -225,6 +225,14 @@ impl GpuImpl for IntelGpu {
             })
     }
 
+    fn used_gtt_mem(&self) -> Result<u64> {
+        self.drm_gtt_used_mem().map(|usage| usage as u64)
+    }
+
+    fn total_gtt_mem(&self) -> Result<u64> {
+        self.drm_gtt_total_mem().map(|usage| usage as u64)
+    }
+
     fn temperature(&self) -> Result<f64> {
         match self.driver {
             IntelGpuDriver::Xe => read_parsed::<f64>(self.hwmon_path()?.join("temp2_input"))
